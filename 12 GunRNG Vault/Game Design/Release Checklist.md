@@ -1,0 +1,11 @@
+# Release Checklist
+- [ ] [[Version 3 Changes]] tests pass
+- [ ] Group or personal owner chosen; private published copy works
+- [ ] Creator Dashboard: make the products and passes, paste IDs into RNGConfig.Products and RNGConfig.Passes
+- [ ] Test a purchase in Studio (test purchases are free)
+- [ ] Choose sounds you may use; paste IDs into RNGConfig.WeaponSounds
+- [ ] Questionnaire: answer honestly about guns, violence and random items
+- [ ] Requirements for under-16 reach, see [[Roblox Rules]]
+- [ ] Icon and 2-5 thumbnails
+- [ ] BuildCodeDevArena only appears in Studio; confirm the DEV portal is gone live
+- [ ] Friend playtests with [[Playtest Template]]
