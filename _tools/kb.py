@@ -795,7 +795,7 @@ def new_note(ix, title, folder, tags, status, kind, body=None, force=False):
     if existing:
         raise ValueError(f'A note titled "{title}" already exists: {ix.note_row(existing[0])["path"]}. Update it instead.')
     similar = Searcher(ix).search(title, k=5)
-    close = [h for h in similar if any(r.startswith('meaning') and float(r.split()[-1]) > 0.8 for r in h['why'])]
+    close = [h for h in similar if any((m := re.fullmatch(r'meaning (\d+(?:\.\d+)?)', r)) and float(m.group(1)) > 0.8 for r in h['why'])]
     if close and not force:
         names = ', '.join(f"{h['title']} ({h['path']})" for h in close)
         raise ValueError(f'Very similar notes exist: {names}. Update one of them, or pass --force.')
