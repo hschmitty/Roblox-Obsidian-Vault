@@ -39,6 +39,26 @@ Rules from mistakes seen more than once. None yet: a rule is promoted here, and 
 - **Related files:** `13 Market Research/New Niche Concepts 2026-12.md`, `Roblox-Market-Intel/rmi.py`
 - **Status:** Confirmed (user's Roblox search screenshot, 2026-12-04)
 
+### M-003: Marked tasks done without testing them in play
+- **Date:** 2026-12-04
+- **Task:** Clean the Party! animation, R15, first-person and tutorial overhaul.
+- **What happened:** Several requested items were marked complete after the code was synced but before any playtest. The user said a ton had been skipped.
+- **Root cause:** Treated "code synced without errors" as "feature works".
+- **Previous assumption:** A clean sync plus code review is enough to call a UI or feel task done.
+- **Correct understanding:** Only a playtest screenshot, video or replicated-state probe proves it. Untested items must be listed as untested.
+- **Solution:** Re-ran every step in play (tutorial steps 1-6, SKIP, all 8 tool tiers, first person, 2 device sizes).
+- **Prevention rule:** Before ticking a task, name the playtest evidence for it. With no evidence, it stays open.
+- **Related files:** `non-Slop  Roblox Game #1/CLEAN_THE_PARTY_MISTAKE_LOG.md` (CTP-018)
+- **Status:** Resolved
+
+### M-004: Clicked with screenshot coordinates in Studio MCP
+- **Date:** 2026-12-04
+- **What happened:** user_mouse_input clicks missed the buttons; the coordinates were read off a downscaled screenshot (1920 wide) while the viewport was 3125 wide.
+- **Root cause:** Assumed screenshot pixels equal input pixels.
+- **Correct understanding:** Scale by viewportWidth / screenshotWidth (check `workspace.CurrentCamera.ViewportSize`) and subtract the GUI inset for y.
+- **Prevention rule:** Read ViewportSize before the first click in a session.
+- **Status:** Resolved
+
 ### M-003: Blender material cache keyed by name only
 - **Date:** 2026-12-04
 - **Task:** Clean the Party! headless Blender model script (40 pets, 7 rooms, truck)
@@ -120,6 +140,16 @@ Rules from mistakes seen more than once. None yet: a rule is promoted here, and 
 - **Limits:**
 - **Project standard?** yes / no
 -->
+
+### P-003: Studio-only debug bindable for reaching late-game states
+- **What worked:** A `BindableFunction` in ServerStorage, created only when `RunService:IsStudio()`, that sets one profile field and re-applies the character. The command bar can't reach live module state (separate require copies), but it can invoke this.
+- **When to reuse:** Testing any progression tier (tools, rebirths) in Studio without grinding.
+- **Limits:** Must never exist in live servers (the IsStudio guard); use it only for test shortcuts and say so in the report.
+- **Project standard?** Yes, for Clean the Party!
+
+### P-004: Device check of the tutorial with the Device Simulator
+- **What worked:** Set the device in Edit (`StudioDeviceSimulatorService:SetDeviceAsync`), then play and screenshot the first tutorial step on the shortest phone (Galaxy A06, 705x338 viewport) and a large tablet. `StopSimulationAsync()` afterwards.
+- **Limits:** Setters fail on the Server datamodel; SetOrientationAsync errors unless a phone or tablet is active.
 
 ## References
 
