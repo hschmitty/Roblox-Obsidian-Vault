@@ -115,3 +115,49 @@ Read:
 - **Cleaning is the only theme where many different games succeed** (17 games above 500 players, and the leader holds only a third). That makes it a working genre rather than one hit with followers. Bakery is mostly one game (57%).
 - **A truly empty niche cannot be proven with data:** demand only shows up once someone has shipped a game. The data-backed choice is a working genre (cleaning) plus a setting nobody has done yet, with the egg, pet and spin stack built in from the start. A theme that is empty by itself is the riskier bet.
 - **None of the concepts above is recommended as written.** The next step is to find unused cleaning settings and confirm with the user before any prototype.
+
+## Update 2026-12-04: which cleaning settings are untouched
+
+Source: Roblox omni-search on 2026-12-04, 14 queries for cleaning words (clean, wash, vacuum, mop, sweep, scrub, tidy), then one "clean the X" query for each of 24 candidate settings. Pass prices and descriptions come from the tracker DB.
+
+**Supply:** at least **182 cleaning games** exist, with about 56.8K players combined. 119 of them have fewer than 30 players.
+
+**Settings already used.** Winners have 500+ players:
+
+| Status | Settings |
+|---|---|
+| Winners | Ballpit 15.6K, museum 6.0K, bugs 5.2K, moon 3.7K (also about 10 copies), stadium 2.4K, leaves 1.7K, superstore 1.4K, car wash, library, farm, painting, pool, popcorn, zombies, squishies |
+| Copied with few players | ship, aquarium, backrooms, house, supermarket, carpets, kitchen, ark, junkyard, keyboard, plane, desert, glitter, zoo, reef, skyscraper, snow, mall, beach, school, slime, toy store, candy shop, dragon, ghosts, giant |
+
+**Settings with no cleaning game found:** playground, bouncy castle, water park, theme park (only as one Ballpit map), birthday party, cereal, donut, volcano, castle, dog park, Christmas presents, chocolate, bricks.
+
+**What winners share** (from their descriptions):
+- Thousands of small, colourful physical objects to pick up.
+- A tool, bag and sell loop with tool upgrades.
+- Co-op in small servers (6-20 players).
+- A finite "100% clean" goal, sometimes with a secret or story.
+- A new map with each update.
+
+**What winners lack:** an egg and pet loop. Ballpit has 3 passes (39, 99 and 240 R$), Stadium has 3, Bugs and Moon have 8 each, and none of their descriptions mentions eggs or pets. Since 100% clean is a finite goal, a collection loop is both the missing retention and the missing micro-transaction layer.
+
+**Caution:** candy shop, slime, toy store, school and beach cleaning games all exist with 0-24 players. The setting alone does not carry a game; how satisfying it feels and how often it updates matter more. Settings with no attempts are untested, not proven.
+
+### Recommended (needs approval): Clean the Party! (working title)
+
+- **Premise:** a giant birthday party just ended, and confetti, sprinkles, candy, popped balloons and cake cover everything. Clean it to 100% before the next party starts.
+- **Why this setting:**
+  - No cleaning game uses it.
+  - Kids everywhere recognise it.
+  - It naturally produces thousands of colourful pieces, the trait every winner shares.
+  - It contains the other untouched settings as future update maps: bouncy castle, playground, water park, theme park, and a Christmas party for the season.
+- **The gap it fills:** cleaning reveals **Surprise Presents (eggs)** that hatch **Party Pets** (balloon dog, cake cat and so on). Pets follow the player, clean automatically and add multipliers. This gives the finite cleaning loop endless progression, plus Gems, a free hourly spin, tool and pet skins sold directly, and passes. The monetization rules are the same as in the Dino Dig section: odds shown before purchase, a `PolicyService` gate, a free coin path, and grant-and-save before `PurchaseGranted`.
+- **Kid-safe:** Minimal maturity label, not a hangout, nothing depends on chat.
+- **Confidence: 8/10 on the pick**:
+  - Verified: the genre has many winners.
+  - Verified: the setting has no cleaning game.
+  - Observed from passes and descriptions: the monetization gap.
+  - Unproven: whether this game will be satisfying and well made. A prototype must show it before any full build.
+- **Risks:**
+  - Performance: thousands of physical pieces. Handle pickups on each player's client and have the server check counts.
+  - Copy speed: a new map every week is the defence.
+  - Precedent: Clean the Candy Shop flopped. Execution is what decides it.
