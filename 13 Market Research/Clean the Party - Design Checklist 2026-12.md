@@ -165,3 +165,25 @@ Source: `LF/32 Case Studies of Top Roblox Games/Cross-Game Patterns - Thumbnails
 3. Will the Christmas room make launch, or launch as the first update?
 
 **Prototype success test:** a new player cleans within 5 s, hatches within 2 min, reaches a 100% room within about 10 min, and wants another go. Real playtests with kids decide the rest.
+
+## Polish review 2026-12-04 (5 / 10 / 15-year-old pass)
+The review checked §2, §3, §7 and the mute test against a Studio playtest. Each finding was fixed and checked again in a playtest.
+
+| Viewer | Finding | Fix | Verified |
+|---|---|---|---|
+| 5-year-old | The first action was explained only in text | A drawn gold chevron and a pulsing ring over the nearest confetti, then over the truck and the present (an emoji hand doesn't render in FredokaOne) | Exists and enabled in play; the capture tools don't show BillboardGuis |
+| 5-year-old | "Follow the arrow" pointed to a beam that was nearly invisible (sparkle texture) | Solid gold-to-orange ribbon, widening toward the goal | Screenshot |
+| 10-year-old | Hatch had no build-up (§7 says shake, then burst, then reveal) | "?" card shakes, flips, then the rarity card bounces in, with sparkles; cannon confetti for Legendary and above | Video |
+| 10-year-old | Coins flew from the wrong place (UI scale) | Positions divided by the root UIScale | Code fix; seen in video |
+| Teen | "+2 coins!!!!" read as spam | Combo shows "xN" from a streak of 3, and the popup grows and shifts colour | Code |
+| Teen | Big banner text overlapped the tutorial banner; the stroke stayed behind after fade | Moved; the fade covers the strokes | Video |
+| All | Mute test | Every sound has a matching popup, coin fly, confetti, toast or big text | Code review |
+
+**Rating (developer, not a playtest): about 7.5 to 8 out of 10 for the first 10 s.** A player cleans within about 3 s, gets coins at once, fills the bag in about 4 s, and is guided to the truck.
+
+Still open:
+- Real playtests with kids.
+- Audio listened to in context.
+- An 8-button left menu is busy for a 5-year-old (§3, "icons first").
+- Red notification dots on Spin and Daily pull attention during the tutorial.
+- The time label overlaps the world room sign.
