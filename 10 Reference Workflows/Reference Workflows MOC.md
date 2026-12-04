@@ -55,6 +55,7 @@ The reviewed izzyfrm repository is a media collection, not an installable plugin
 - [[Vault Tools and Evidence]] — searchable notes and automated structural checks.
 - [[Troubleshooting Index]] — symptom-based starting points with uncertainty preserved.
 - [[Evidence and Quality Review]] · [[Evidence Record]] — explicit evidence and acceptance results.
+- [[Agent Mistakes and Lessons]] — Claude's cross-project mistake log, prevention rules and working patterns.
 
 
 Links: [[Reference Workflows MOC]] · [[Visual References MOC]] · [[00 Home]]
