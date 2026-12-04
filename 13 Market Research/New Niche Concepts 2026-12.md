@@ -96,3 +96,22 @@ Sources: `11 LihFolk V2/49 Roblox Platform Features/Policy and Age Rules 2026.md
 - **Risk: the mix is unproven.** No one has shipped this exact combination. That is the opportunity and also the risk.
 
 **Status: withdrawn, see the correction at the top. No development has started.**
+
+## Update 2026-12-04: supply check in Roblox search
+
+The same check that withdrew Dino Dig (lesson M-002 in [[Agent Mistakes and Lessons]]) was run on every concept. Source: Roblox omni-search API, 4-5 keyword variants per concept, keeping only games whose names fit the theme. Player counts are live on 2026-12-04. Search returns about 40 results per query and favours bigger games, so game counts are lower limits and success rates are, if anything, too high.
+
+| Theme | Games found | Players | Games with 500+ players | Games with <20 | Leader |
+|---|---|---|---|---|---|
+| Cleaning (any) | 82 | 45.7K | **17 (21%)** | 30 | Clean The Ballpit! 15.6K (34%) |
+| Bakery / cooking | 41 | 47.7K | 6 (15%) | 24 | Build a Bakery 27.2K (57%) |
+| Tiny / shrink | 50 | 10.6K | 7 (14%) | 29 | Tiny Snipers 2.8K |
+| Melt / frozen | 56 | 29.5K | 6 (11%) | 37 | Melt & Steal an Egg 14.6K |
+| Dinosaur / fossil | 59 | 14.4K | 5 (8%) | 34 | Melt Ice for Dinos 6.6K |
+| **Cleaning + pets/eggs in the name** | 11 | 0.3K | **0** | 9 | Clean Carpets Tycoon 246 |
+
+Read:
+- **None of the remaining concepts is an empty niche.** Every combination already has copies, and the combos (cleaning with pets, dinosaur digging) show the "many tries, no players" pattern.
+- **Cleaning is the only theme where many different games succeed** (17 games above 500 players, and the leader holds only a third). That makes it a working genre rather than one hit with followers. Bakery is mostly one game (57%).
+- **A truly empty niche cannot be proven with data:** demand only shows up once someone has shipped a game. The data-backed choice is a working genre (cleaning) plus a setting nobody has done yet, with the egg, pet and spin stack built in from the start. A theme that is empty by itself is the riskier bet.
+- **None of the concepts above is recommended as written.** The next step is to find unused cleaning settings and confirm with the user before any prototype.
