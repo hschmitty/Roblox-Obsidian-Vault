@@ -27,6 +27,18 @@ Rules from mistakes seen more than once. None yet: a rule is promoted here, and 
 - **Related files:** `AGENTS.md`, `_tools/kb.py`, `~/.claude/skills/game-knowledge/SKILL.md`
 - **Status:** Resolved (`kb.py search` returns the note; `vault.py check` run after the move)
 
+### M-002: Called a theme "close to empty" from tracker data alone
+- **Date:** 2026-12-04
+- **Task:** Find an underground Roblox niche for young players ([[New Niche Concepts 2026-12]]).
+- **What happened:** Recommended "Dino Dig Clean-Up" because dinosaur, fossil and museum games looked nearly empty in the tracker. A Roblox search for "dino dig" showed 25+ such games (Dig to Dino, Dig For Fossils, Dig Up Dinosaurs with a spray bottle, Dig Your Dinos with a museum display), several of them paying for ads. Almost all had 0-18 players; the best were Dig For Eggs (947) and Pull a Dino (386).
+- **Root cause:** Treated "few games in the tracker" as "few games exist". The tracker only follows games that already have players, so it measures demand, not supply.
+- **Previous assumption:** A low tracker count means low competition.
+- **Correct understanding:** Supply has to be checked in Roblox's own search. Many copies with no players is a warning sign: either the demand is weak or the format already failed.
+- **Solution:** Withdrew the recommendation and added a correction to the concept note.
+- **Prevention rule:** Before calling any niche underground or uncontested, search Roblox for 3-4 keyword variants and count the games and their players.
+- **Related files:** `13 Market Research/New Niche Concepts 2026-12.md`, `Roblox-Market-Intel/rmi.py`
+- **Status:** Confirmed (user's Roblox search screenshot, 2026-12-04)
+
 <!-- Template
 ### M-00X: short title
 - **Date:**

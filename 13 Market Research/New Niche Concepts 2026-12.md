@@ -7,6 +7,9 @@ status: researched
 
 # New Niche Concepts 2026-12
 
+> [!warning] Correction 2026-12-04: Dino Dig Clean-Up is withdrawn
+> A Roblox search for "dino dig" turned up 25+ dinosaur dig games (fossil digging, egg hatching, a spray-bottle cleaning thumbnail, a museum display), some of them running ads. Almost all had 0-18 players; the best were Dig For Eggs (947) and Pull a Dino (386). The theme is **crowded with copies that found no players**, not empty: the tracker only follows games that already have players, so it missed them. Before choosing a concept, check every remaining one with a Roblox search. Lesson: [[Agent Mistakes and Lessons]] M-002.
+
 The aim: a **new, fairly underground niche** for **young players** (the age group that plays and spends most), built on the parts every big game has (a one-line premise, numbers that go up, collecting, currency, eggs/pets, skins, spins). Hub: [[Roblox - Market Intelligence Hub]]. Builds on [[Emerging Niches 2026-12]] and [[Game Concepts and Opportunity Scores 2026-12]].
 
 **Data:** tracker DB, 7,563 games, rollups to 2026-12-02. The last CCU check was 2026-12-04. Kid-safe means a Minimal or Mild label. Niche counts come from keyword matches on game names and are approximate. **No revenue figure here is confirmed:** Roblox does not publish earnings.
@@ -92,4 +95,4 @@ Sources: `11 LihFolk V2/49 Roblox Platform Features/Policy and Age Rules 2026.md
 - **Risk: thin dig data.** The dig and museum numbers are small samples. The CCU of the top games is observed data; whether the niche grows is an inference.
 - **Risk: the mix is unproven.** No one has shipped this exact combination. That is the opportunity and also the risk.
 
-**Status: waiting for the user's approval. No development starts before approval.**
+**Status: withdrawn, see the correction at the top. No development has started.**
