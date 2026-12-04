@@ -73,6 +73,10 @@ Open [[Vault Tools and Evidence]] for local search, section reading and validati
 
 [[MomentumCash - Creator Knowledge Hub]] collects 60 analyzed TikTok videos of Claude-agent prompts for Roblox development. It includes seven topic notes (agent workflows, polish, onboarding, marketing, 3D and animation, research, performance), one record per video, and a claims-versus-verification note.
 
+## Creator research — OddBlock Studios
+
+[[OddBlock Studios - Creator Knowledge Hub]] collects 60 analyzed TikTok videos from a two-brother studio building Roblox games with Claude agents. It has seven topic notes (subagent QA tests, reference-driven 3D models, sound design, agent memory, thumbnails and icons, analytics and platform rules, a shipping case study), one record per video, and a claims-versus-verification note. [[AI Roblox Dev Playbook - MomentumCash and OddBlock]] merges both creators into one prompt checklist by build phase.
+
 ## LihFolk V2 library
 
 The `11 LihFolk V2` folder adds about 1,300 third-party notes (CC BY 4.0). Start at [00 Start Here](11%20LihFolk%20V2/00%20Start%20Here.md) or look up a bug in [SYMPTOMS](11%20LihFolk%20V2/SYMPTOMS.md).

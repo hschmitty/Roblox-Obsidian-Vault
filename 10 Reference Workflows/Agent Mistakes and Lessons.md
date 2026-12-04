@@ -63,6 +63,18 @@ Rules from mistakes seen more than once. None yet: a rule is promoted here, and 
 - **Related files:** `tools/blender/make_promo.py`
 - **Status:** Resolved (final render checked)
 
+### M-005: Treated every TikTok post as a video
+- **Date:** 2026-12-04
+- **Task:** Download the 60 most recent @oddblockstudios posts for creator research
+- **What happened:** Five downloads failed with "unknown error" and empty stderr; the batch reported them as broken instead of different.
+- **Root cause:** Assumed every post in a profile feed is a video, and swallowed an empty error message instead of inspecting the post.
+- **Previous assumption:** A failed download means a network or extractor problem.
+- **Correct understanding:** TikTok photo slideshows expose only the audio track and a cover image publicly; there is no video stream to download.
+- **Solution:** `research.py` detects slideshows, keeps the audio and cover (`frames/cover.jpg`), and flags the record `photo_slideshow` with status needs review.
+- **Prevention rule:** When one item in a batch fails, run `yt-dlp -F <url>` on it to list its formats before retrying; never treat empty stderr as an explanation.
+- **Related files:** `creator-research/research.py`, `creator-research/make_notes.py`
+- **Status:** Resolved (all 60 posts processed; 5 marked as slideshows)
+
 <!-- Template
 ### M-00X: short title
 - **Date:**
@@ -92,6 +104,13 @@ Rules from mistakes seen more than once. None yet: a rule is promoted here, and 
 - **When to reuse:** Any batch-generated 3D or 2D asset set.
 - **Limits:** Shows shape and colour, not how Roblox's importer treats scale or materials.
 - **Project standard?** Yes, for generated asset batches.
+
+### P-003: Creator research pipeline for short-video creators
+- **What worked:** yt-dlp (public posts, no login) → faster-whisper transcript → ffmpeg frames → a hand-written analysis module per creator → `make_notes.py` generates one record per video plus an index; topic notes and a claims note are written by hand.
+- **Why:** Generated records keep 60 notes consistent; hand-written topic notes hold the judgement; a separate claims note keeps the creator's claims apart from checked facts.
+- **When to reuse:** Any new creator: add a `creators/<name>.toml` and `analysis/<name>.py`. Used for MomentumCash and OddBlock Studios.
+- **Limits:** On-screen prompt text is often unreadable in sampled frames; photo slideshows give audio and cover only (M-005). Results shown in videos are rarely enough to verify.
+- **Project standard?** Yes, for creator research.
 
 <!-- Template
 ### P-00X: short title
