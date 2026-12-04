@@ -14,10 +14,10 @@ This brief turns the MomentumCash and market research into design decisions for 
 - **Why it works:** an action that gets an instant reply feels like it caused something. Cleaning is the action players repeat most, so it needs the most juice.
 - **How it applies:**
   - Done: a cleaned piece hops, spins and shrinks into the player, and the bag bar bumps; the +N popup already existed.
-  - Not done yet:
-    - A pitched pop sound.
+  - Done (playtested 2026-12-04):
+    - A pitched pop sound on every clean.
     - On a sale, coins fly to the counter and it ticks up.
-    - A confetti cannon when a room hits 100%.
+  - Not done yet: a confetti cannon when a room hits 100%.
 - **Worth doing:** yes, it's the core loop.
 - **How to test:** play muted and check you can still tell each action happened. Then play with sound and check that repeating sounds don't get annoying (pitch varies 0.92–1.08, rate-limited).
 
@@ -29,6 +29,7 @@ This brief turns the MomentumCash and market research into design decisions for 
   - The banner now hides while a panel is open (it used to cover the panel title).
 - **Worth doing:** yes.
 - **How to test:** play as a new player. Time how long until the first clean, the first sale and the first upgrade. Targets: under 10 s, 60 s and 120 s.
+- **Result 2026-12-04:** at first nothing was within reach of the spawn (nearest piece 7.2 studs, Broom reach 6). Fixed: the spawn now always has 3 pieces within reach, so the first clean is under 2 s from spawn.
 
 ### 3. Readable world, no clutter
 - **Observed:** use a living map, Pixar-style colour to direct attention, and a screenshot test (would a thumbnail of this read at a glance?).
@@ -66,7 +67,7 @@ Walk through the game as four players:
 
 ## Open questions
 - Is a level/XP system or a quest bar the better "always a bar moving" feature? A simple level is planned first.
-- Sound ids need Studio connected (Creator Store search) or Open Cloud uploads of CC0 files.
+- ~~Sound ids~~ Resolved: 11 sounds from Roblox's Pro Sound Effects library (licensed for any experience). Search pattern: `Word (SFX)`. All play through one "SFX" SoundGroup.
 
 ## References
 - [[Clean the Party - Design Checklist 2026-12]]
