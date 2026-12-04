@@ -68,6 +68,10 @@ Start with [[Feature Triage and Build Contract]] and [[Feature Build Contract]].
 
 Open [[Vault Tools and Evidence]] for local search, section reading and validation commands. [[Troubleshooting Index]] maps symptoms to reference notes; [[Evidence and Quality Review]] and [[Evidence Record]] help track what was actually checked.
 
+## Creator research — MomentumCash
+
+[[MomentumCash - Creator Knowledge Hub]] collects 60 analyzed TikTok videos of Claude-agent prompts for Roblox development. It includes seven topic notes (agent workflows, polish, onboarding, marketing, 3D and animation, research, performance), one record per video, and a claims-versus-verification note.
+
 ## LihFolk V2 library
 
 The `11 LihFolk V2` folder adds about 1,300 third-party notes (CC BY 4.0). Start at [00 Start Here](11%20LihFolk%20V2/00%20Start%20Here.md) or look up a bug in [SYMPTOMS](11%20LihFolk%20V2/SYMPTOMS.md).
