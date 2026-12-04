@@ -60,6 +60,15 @@ Which Roblox niches are growing, which are saturating, and where demand is high 
 | Multiplayer | Medium | Medium (small servers) | High | High |
 | Update potential | High (new props, zones) | High (new zones) | High (new biomes, nights) | Medium |
 
+## Update 2026-12-04 05:24Z: wave timing check
+
+- **Clone decay (observed):** of 41 physics/ragdoll games created since 09-01 that peaked ≥10K CCU, only **8 still hold ≥50% of their peak** (latest tracker reading vs all-time peak, different hours, so rough). Holders have a distinct hook: Hyper Realistic Ragdoll, Crash Engine (cars), Realistic Ragdoll Traps, Ragdoll MMA Club, Blood Lab, BAD Ragdoll City, Mechs vs Kaiju, untitled ragdoll game. Generic "Ragdoll Physics/Engine" clones fell to 0–12%.
+- **Supply is slowing:** new physics/ragdoll games per week 14–16 (Oct) → 9 → 6 (mid-Nov).
+- **Niche still above early November:** Physics Sim group 194K (11-10) → 264K (12-02); distance-collect 178K → 292K; whole market flat. Both are off their 11-28 weekend highs.
+- **Launch-for-distance already exists at small scale:** Launch a Lucky Block (created 2026-06-30, 12M visits, 270 playing live), Launch Your CAR (66), Launch a Wheel (26). The plain version has peaked and faded; a new entry needs a stronger hook.
+- **Evergreen signal:** Fling Things and People (2021) still 21K live, so multiplayer physics play outlasts single waves.
+- *Analysis:* wave games reward speed and a distinct hook; a late generic clone fades within weeks.
+
 ## Missing data
 
 - No session length, retention, or revenue for any game. Roblox does not publish them.
