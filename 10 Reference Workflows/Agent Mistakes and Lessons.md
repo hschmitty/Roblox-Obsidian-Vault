@@ -39,6 +39,30 @@ Rules from mistakes seen more than once. None yet: a rule is promoted here, and 
 - **Related files:** `13 Market Research/New Niche Concepts 2026-12.md`, `Roblox-Market-Intel/rmi.py`
 - **Status:** Confirmed (user's Roblox search screenshot, 2026-12-04)
 
+### M-003: Blender material cache keyed by name only
+- **Date:** 2026-12-04
+- **Task:** Clean the Party! headless Blender model script (40 pets, 7 rooms, truck)
+- **What happened:** Pets after the first reused its colours; materials cached across scene resets pointed at purged data.
+- **Root cause:** Assumed a material name identifies a material. Here one name ("Body") meant a different colour per pet, and the reset purged orphan materials the cache still held.
+- **Previous assumption:** Same name, same material; purging orphans between models is harmless.
+- **Correct understanding:** A cache key must include every property that differs (name, colour, metal, roughness, emission), and nothing a cache references may be purged.
+- **Solution:** Key the cache by (name, rgb, metal, rough, emit); stop purging materials in reset().
+- **Prevention rule:** Whenever you cache generated assets, write down what makes two entries different and put all of it in the key.
+- **Related files:** `tools/blender/make_models.py` (Clean the Party! project)
+- **Status:** Resolved (re-export and preview contact sheet show distinct pet colours)
+
+### M-004: Rotated FBX imports with rotation_euler and placed pets by pivot
+- **Date:** 2026-12-04
+- **Task:** Clean the Party! promo renders (icon, thumbnail) from exported FBX
+- **What happened:** Pets faced away from the camera, then sat half underground; two re-renders were spent on lighting before the placement was fixed.
+- **Root cause:** Assumed imported FBX roots have identity rotation and a ground-level pivot. The importer adds an axis rotation, so adding to rotation_euler.z spun them about the wrong axis, and the pet pivot is mid-body.
+- **Previous assumption:** Imported objects behave like objects created in the scene.
+- **Correct understanding:** Inspect imported objects (bounds, rotation) before placing them; transform in world space.
+- **Solution:** `obj.matrix_world = T @ Rz @ S @ obj.matrix_world`; lift pets by the pivot height (1.15 × scale).
+- **Prevention rule:** When a render looks wrong, print the bounds of the imported objects first instead of tweaking the camera or lighting.
+- **Related files:** `tools/blender/make_promo.py`
+- **Status:** Resolved (final render checked)
+
 <!-- Template
 ### M-00X: short title
 - **Date:**
@@ -61,6 +85,13 @@ Rules from mistakes seen more than once. None yet: a rule is promoted here, and 
 - **When to reuse:** Every new vault note.
 - **Limits:** It writes a placeholder body; replace it, then add the note to its folder MOC by hand.
 - **Project standard?** Yes (already required by `AGENTS.md`).
+
+### P-002: Preview contact sheet for generated models
+- **What worked:** Rendering a Workbench PNG per exported model and pasting them into one contact sheet (PIL) to inspect 49 models in a single image.
+- **Why:** One image read instead of 49; it shows broken geometry, wrong colours and wrong facing at a glance.
+- **When to reuse:** Any batch-generated 3D or 2D asset set.
+- **Limits:** Shows shape and colour, not how Roblox's importer treats scale or materials.
+- **Project standard?** Yes, for generated asset batches.
 
 <!-- Template
 ### P-00X: short title
