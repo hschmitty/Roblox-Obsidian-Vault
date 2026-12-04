@@ -56,6 +56,7 @@ Central map for Roblox market research: what is big, what is rising, which niche
 - [[Top Games Analysis 2026-12]]: why 30 games work, monetization and UI research
 - [[Emerging Niches 2026-12]]: classifications, underserved niches, criteria
 - [[Game Concepts and Opportunity Scores 2026-12]]: 12 concepts, scores, top 5 visuals, MVP roadmap
+- [[New Niche Concepts 2026-12]]: underground kid niche + micro-transaction stack; recommends Dino Dig Clean-Up (awaiting approval)
 - [[Screenshot Reference Index 2026-12]]: 88 icons and gallery images (local only, research reference)
 
 ## Related vault notes
