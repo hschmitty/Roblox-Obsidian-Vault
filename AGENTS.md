@@ -10,6 +10,16 @@ This vault is a reference library for building Roblox games with AI. It collects
 4. Code in this vault is reference material. Notes marked `status: untested` have not been run in Studio — test before shipping.
 5. Chart numbers (CCU, visits) are snapshots. The dated chart note says when they were pulled.
 
+## Search before you build
+
+Before planning or writing a game system, look in the vault first:
+
+1. `python _tools/kb.py search "<what you are about to build>"`. Add `--project "<game>"` for project notes and `--engine Roblox` so other engines' code stays out. For larger tasks, run `python _tools/kb.py brief "<task>" --project "<game>"`.
+2. Open the useful results with `python _tools/kb.py note "<title>"` and check their confidence: `stub` is a gap, `experimental` is untested, `deprecated` is not to be followed. Prefer project notes over general ones when they disagree, and say which you used.
+3. Reuse ideas across engines, not code. Do not copy Unity C# into Luau.
+4. After the work, record what was learned: update the existing note if one covers it, otherwise `python _tools/kb.py new "<title>" --folder "<folder>"` (it refuses duplicates), add the note to its MOC, and link related notes you actually used. Never invent sources or links.
+5. Run `python _tools/vault.py check` and `python _tools/build_plugins.py`. `python _tools/kb.py health` lists cleanup suggestions; ask the user before deleting, merging or moving anything.
+
 ## Writing to the vault
 
 After changing notes, run `python _tools/build_plugins.py` so the Claude Code plugins in `.plugins/` match. New notes join a plugin only if they match a glob in its `PLUGINS` entry.

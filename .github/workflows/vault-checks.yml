@@ -16,6 +16,8 @@ jobs:
           python-version: '3.12'
       - name: Regression tests
         run: python -m unittest discover -s _tools -p test_vault.py
+      - name: Knowledge search tests (keyword and graph; meaning tests skip without the model)
+        run: python -m unittest discover -s _tools -p test_kb.py
       - name: Note links, metadata, embeds and media checksums
         run: python _tools/vault.py check
       - name: Plugins match notes
