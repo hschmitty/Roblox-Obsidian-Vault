@@ -184,6 +184,6 @@ The review checked §2, §3, §7 and the mute test against a Studio playtest. Ea
 Still open:
 - Real playtests with kids.
 - Audio listened to in context.
-- An 8-button left menu is busy for a 5-year-old (§3, "icons first").
-- Red notification dots on Spin and Daily pull attention during the tutorial.
+- ~~An 8-button left menu is busy for a 5-year-old~~ Fixed 2026-12-04: progressive menu. Only Store + ⚙️ show at first; Upgrades unlocks at step 2, Pets at 3, the rest at 4, each with a bounce and toast. Verified in a Studio playtest.
+- ~~Red notification dots pull attention during the tutorial~~ Fixed: hidden until the tutorial is done. Verified.
 - The time label overlaps the world room sign.
