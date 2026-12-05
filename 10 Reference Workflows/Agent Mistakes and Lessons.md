@@ -212,7 +212,7 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **What worked:** Hash each local file (fnv of the file with CRLF→LF). In the Edit datamodel, replace snippets in `.Source` (sent as Luau long strings). Assert each old snippet matches exactly once, the result equals the local hash, and `loadstring` succeeds, then write. Finish with one call that compares every script's hash to local.
 - **Why:** A bad patch is refused before it lands, and drift between disk and Studio is visible in one line ("ALL 25 MATCH").
 - **When to reuse:** Any Studio MCP project where Rojo/HTTP sync is unavailable.
-- **Limits:** Long patches must fit one execute_luau call. On a mismatch, diff per-line hashes to find the line.
+- **Limits:** Long patches must fit one execute_luau call. On a mismatch, diff per-line hashes to find the line. Re-hash Studio into the line-hash file right before every patch build: a stale base (seen 2026-12-04, Clean the Party CTP-050) produced 36 hunks for a 13-hunk change. Far more hunks than edits means stop.
 - **Project standard?** Yes, for Clean the Party!
 
 ### P-007: Same look from the id on server and client
