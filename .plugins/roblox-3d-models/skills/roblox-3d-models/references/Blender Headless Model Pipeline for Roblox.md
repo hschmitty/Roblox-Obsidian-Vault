@@ -31,6 +31,17 @@ the previews and promo renders look right; **the Roblox import (scale, colours) 
   - The "Standard" view transform with a moderate sun (≈2.5) and world (≈0.45) gave brighter, more saturated
     toy colours than AgX for this style.
 
+- **Hero-quality pass (Clean the Party, 2026-12-04):** see `hero_models.py`.
+  - Bevel modifier (2–3 segments, angle limit 30°, harden normals, miter arc) on all-smooth faces: big faces
+    stay flat and every edge catches light. This alone removes most of the "primitive" look.
+  - Put boolean modifiers first in the stack so the cut edges are bevelled too.
+  - Organic parts (frosting, cushions): smooth by angle in bmesh, sharp edges above the limit.
+  - Export with `mesh_smooth_type='OFF'` so the custom normals survive, triangulate (BEAUTY) before joining.
+  - Save the .blend with modifiers still live, then apply and export, so the source stays editable.
+  - Workbench sheets render whites and beiges grey: check colour in Studio or Eevee, not Workbench.
+  - Open Cloud FBX upload needs the folder approved by the user in Assistant Settings → MCP Permissions.
+    Ask at the start of the task. Do not copy files elsewhere to get round it.
+
 ## References
 
 - Project files: `tools/blender/make_models.py`, `tools/blender/make_promo.py` in the Clean the Party! project.
