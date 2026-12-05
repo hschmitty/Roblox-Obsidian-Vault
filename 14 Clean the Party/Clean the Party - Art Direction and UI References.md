@@ -54,3 +54,12 @@ What this could mean for our UI later:
 ## References
 - Project file: `ART_DIRECTION.md` and `tools/blender/hero_models.py` in the Clean the Party! project.
 - [[Blender Headless Model Pipeline for Roblox]] · [[Clean the Party - Research to Design Brief]]
+
+## Style change: soft & chunky (direction A, 2026-12-05)
+The user rejected the toy-primitive look ("just NOT it"). From three references (soft and chunky, hand-painted, clean low-poly) they picked **soft and chunky**. Sample: the sofa, waiting for approval and not yet in the game.
+- Why the old models failed: they were stacked primitives with no lead shape, everything was ruler-straight, the bevels were too small (the edges read as boxes), and each flat colour had no value shading.
+- New rules: a few big rounded masses with a corner radius of 15–35 % of the part's smallest size, smooth shading, and soft parts that puff, sag, lean or flare and overlap the frame. Use one accent prop in a contrasting colour, and a darker base so the cushions read separately.
+- Shading without textures: Cycles AO is baked into a greyscale vertex-colour layer (remapped 0.45–1, times a 10 % height gradient). Roblox multiplies vertex colours with `Color`, so the shading survives recolouring. **Unconfirmed in Studio**: the import has not been tested yet.
+- Budget: the sofa is 4,560 tris (the old one was 1,536). Soft shapes need more vertices, so keep furniture at or under 5k and small props at or under 2k.
+- Source: `tools/blender/soft_models.py` (the `soft_box` rounded-box generator, `bake_shading`, a Cycles `beauty` render). Outputs go to `assets/models/soft/`. It keeps the old footprint, pivot and facing.
+- Preview pitfall: AgX desaturates and Standard overexposes at high light levels. For previews, use Standard with world strength 0.5 and sun 2.2.
