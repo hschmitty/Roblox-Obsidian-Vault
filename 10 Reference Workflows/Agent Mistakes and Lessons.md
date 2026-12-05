@@ -60,7 +60,7 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **Date:** 2026-12-04
 - **What happened:** user_mouse_input clicks missed the buttons; the coordinates were read off a downscaled screenshot (1920 wide) while the viewport was 3125 wide.
 - **Root cause:** Assumed screenshot pixels equal input pixels.
-- **Correct understanding:** Scale by viewportWidth / screenshotWidth (check `workspace.CurrentCamera.ViewportSize`) and subtract the GUI inset for y.
+- **Correct understanding:** Scale by viewportWidth / screenshotWidth (check `workspace.CurrentCamera.ViewportSize`) and subtract the GUI inset for y. user_mouse_input x/y are GUI space, the same space as `AbsolutePosition`: pass `AbsolutePosition + AbsoluteSize/2` as it is and never add the inset to it, because the tool adds the inset itself (Clean the Party! CTP-060, 2026-12-05).
 - **Prevention rule:** Read ViewportSize before the first click in a session.
 - **Status:** Resolved
 
