@@ -11,7 +11,12 @@ Status labels: **Confirmed** (tested or reliable evidence), **Probable**, **Unco
 
 ## Prevention rules (promoted)
 
-Rules from mistakes seen more than once. None yet: a rule is promoted here, and into CLAUDE.md, the second time its mistake appears.
+Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, which is loaded every session, because a rule that lives only in a log was not read at the moment it mattered (M-008).
+
+1. **Done means seen.** Tick a task only with named playtest evidence (screenshot, video, remote probe). Untested items are listed as untested. (M-003; repeated across the Clean the Party! passes)
+2. **Roblox clicks come from the GUI, not the image.** Read `AbsolutePosition + AbsoluteSize/2` in the Client datamodel before every user_mouse_input click. A dead click means "wrong coordinates" before "broken feature". (M-004; repeated 3 times)
+3. **Roblox emoji: Unicode 12 or older only.** 🪙 🪶 🛝 🦭 render as boxes. Run an automated check (Clean the Party!: `tools/lint_emoji.py`) before syncing UI text. (M-009; repeated)
+4. **execute_luau `require` returns a separate module copy.** Inspect instances or GUI, or call the real remotes; never read module tables for live state. (M-010; repeated)
 
 ## Mistakes
 
@@ -59,7 +64,7 @@ Rules from mistakes seen more than once. None yet: a rule is promoted here, and 
 - **Prevention rule:** Read ViewportSize before the first click in a session.
 - **Status:** Resolved
 
-### M-003: Blender material cache keyed by name only
+### M-006: Blender material cache keyed by name only
 - **Date:** 2026-12-04
 - **Task:** Clean the Party! headless Blender model script (40 pets, 7 rooms, truck)
 - **What happened:** Pets after the first reused its colours; materials cached across scene resets pointed at purged data.
@@ -71,7 +76,7 @@ Rules from mistakes seen more than once. None yet: a rule is promoted here, and 
 - **Related files:** `tools/blender/make_models.py` (Clean the Party! project)
 - **Status:** Resolved (re-export and preview contact sheet show distinct pet colours)
 
-### M-004: Rotated FBX imports with rotation_euler and placed pets by pivot
+### M-007: Rotated FBX imports with rotation_euler and placed pets by pivot
 - **Date:** 2026-12-04
 - **Task:** Clean the Party! promo renders (icon, thumbnail) from exported FBX
 - **What happened:** Pets faced away from the camera, then sat half underground; two re-renders were spent on lighting before the placement was fixed.
@@ -94,6 +99,45 @@ Rules from mistakes seen more than once. None yet: a rule is promoted here, and 
 - **Prevention rule:** When one item in a batch fails, run `yt-dlp -F <url>` on it to list its formats before retrying; never treat empty stderr as an explanation.
 - **Related files:** `creator-research/research.py`, `creator-research/make_notes.py`
 - **Status:** Resolved (all 60 posts processed; 5 marked as slideshows)
+
+### M-008: Repeated logged mistakes because the rule was not checked at action time
+- **Date:** 2026-12-04
+- **Task:** Clean the Party! expansion pass (quests, store tabs, rooms panel)
+- **What happened:** Three mistakes that were already in the project log happened again in one session: a 🪙 emoji (CTP-006), clicks at screenshot coordinates (CTP-022), and reading module state through execute_luau (lessons file).
+- **Root cause:** The log was read once at the start of the task. The rules were not in front of me when I typed an emoji, picked a click point, or probed state. Knowing a rule is not the same as having it at the point of action.
+- **Previous assumption:** Writing a lesson down prevents the repeat.
+- **Correct understanding:** Prevention has to sit where the action happens: an automated check (a lint in the sync path), a rule in the always-loaded CLAUDE.md, or a short "read first" list at the top of the project log.
+- **Solution:** Added `tools/lint_emoji.py`, a "Read before any work" list in the project's `mistakes_and_lessons.md`, and promoted rules here and in CLAUDE.md.
+- **Prevention rule:** Whenever a mistake repeats, add a mechanical check if one is possible. Otherwise promote the rule into CLAUDE.md the same day. A second log entry is not enough.
+- **Related files:** `non-Slop  Roblox Game #1/mistakes_and_lessons.md`, `CLEAN_THE_PARTY_MISTAKE_LOG.md` (CTP-025, 026, 031), `tools/lint_emoji.py`
+- **Status:** Confirmed (the lint flags all 4 known-broken emoji; src is clean)
+
+### M-009: Used an emoji Roblox can't render (twice)
+- **Date:** 2026-12-04
+- **What happened:** 🪙 showed as an empty box, first in prices (CTP-006) and again in a new quest row (CTP-025).
+- **Root cause:** Assumed any emoji renders; Roblox's fonts lag behind Unicode 13+.
+- **Prevention rule:** Unicode 12 or older only; run the lint before syncing; check new UI text in a screenshot.
+- **Status:** Resolved (💰 renders; lint passes)
+
+### M-010: Read live state through a module required from execute_luau
+- **Date:** 2026-12-04
+- **What happened:** `PlayerData.Profiles` came back empty and `ClientState.Data` nil, although the game was running fine.
+- **Root cause:** execute_luau has its own module cache, so `require` builds a fresh copy with no live data.
+- **Prevention rule:** Probe instances, PlayerGui, or the real remotes (`Request:InvokeServer`); use a Studio-only debug bindable (P-005) when server state must change.
+- **Status:** Resolved
+
+### M-011: Verified the config, not the symptom the user reported
+- **Date:** 2026-12-04
+- **What happened:** "Fixed the avatar" was checked as R15 plus a scale clamp. The user's complaint was how the body looks, and a bundle body still looks bulky.
+- **Root cause:** Checked the setting that should cause the fix instead of the thing the user sees.
+- **Prevention rule:** Verify the user's own words: take a screenshot of the exact symptom (a character like theirs) before saying it is fixed.
+- **Status:** Confirmed (still open in the project; needs the user's choice)
+
+### M-012: UI copy that names a role instead of an action
+- **Date:** 2026-12-04
+- **What happened:** The tutorial line "You're a party cleaner" made the user ask what it meant.
+- **Prevention rule:** Every player-facing line is a verb plus a target ("Clean the mess", "Go to the truck"). Read it as a 10-year-old first.
+- **Status:** Resolved
 
 <!-- Template
 ### M-00X: short title
@@ -141,7 +185,7 @@ Rules from mistakes seen more than once. None yet: a rule is promoted here, and 
 - **Project standard?** yes / no
 -->
 
-### P-003: Studio-only debug bindable for reaching late-game states
+### P-005: Studio-only debug bindable for reaching late-game states
 - **What worked:** A `BindableFunction` in ServerStorage, created only when `RunService:IsStudio()`, that sets one profile field and re-applies the character. The command bar can't reach live module state (separate require copies), but it can invoke this.
 - **When to reuse:** Testing any progression tier (tools, rebirths) in Studio without grinding.
 - **Limits:** Must never exist in live servers (the IsStudio guard); use it only for test shortcuts and say so in the report.
@@ -150,6 +194,13 @@ Rules from mistakes seen more than once. None yet: a rule is promoted here, and 
 ### P-004: Device check of the tutorial with the Device Simulator
 - **What worked:** Set the device in Edit (`StudioDeviceSimulatorService:SetDeviceAsync`), then play and screenshot the first tutorial step on the shortest phone (Galaxy A06, 705x338 viewport) and a large tablet. `StopSimulationAsync()` afterwards.
 - **Limits:** Setters fail on the Server datamodel; SetOrientationAsync errors unless a phone or tablet is active.
+
+### P-006: Hash-verified source patching into Studio (no Rojo, no HTTP)
+- **What worked:** Hash each local file (fnv of the file with CRLF→LF). In the Edit datamodel, replace snippets in `.Source` (sent as Luau long strings). Assert each old snippet matches exactly once, the result equals the local hash, and `loadstring` succeeds, then write. Finish with one call that compares every script's hash to local.
+- **Why:** A bad patch is refused before it lands, and drift between disk and Studio is visible in one line ("ALL 25 MATCH").
+- **When to reuse:** Any Studio MCP project where Rojo/HTTP sync is unavailable.
+- **Limits:** Long patches must fit one execute_luau call. On a mismatch, diff per-line hashes to find the line.
+- **Project standard?** Yes, for Clean the Party!
 
 ## References
 
