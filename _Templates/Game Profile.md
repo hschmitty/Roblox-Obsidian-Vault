@@ -52,6 +52,18 @@ Signature effects, rarity effects, combat effects. → [[VFX of Top Games]]
 ## Systems and code worth studying
 Notable technical systems and how one would build them. → [[Coding MOC]]
 
+## Evidence level
+Played / observed (store page, clips, marketing) / assumed. Say which parts were actually seen.
+
+## Weaknesses and player complaints
+What players complain about (reviews, forum threads, comments), with sources.
+
+## Do not copy
+Content, names, art and any unfair patterns (fake urgency, pay walls, forced ads).
+
+## Opportunities
+What this game does badly or leaves out that an original game could do better.
+
 ## Lessons to steal (patterns, not content)
 - Bullet list of concrete, reusable takeaways.
 

@@ -41,6 +41,7 @@ Map of the `02 Game Design/` folder: what makes top Roblox games spread, loop, r
 | [[Social Features and Multiplayer Hooks]] | Trading, invites, social proof, server size, anti-grief |
 | [[What Every Roblox Game Needs]] | Eleven-section go/no-go launch checklist |
 | [[Genre Playbooks]] | 13 genre playbooks with exemplars, loops, monetization and risks |
+| [[Hit vs Average Roblox Games]] | What separates hits from average games in six areas, with evidence labels, and what "slop" means to players |
 | [[Game Design References]] | Link library by source type |
 
 ## Related areas

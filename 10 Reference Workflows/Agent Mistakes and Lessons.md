@@ -155,13 +155,16 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 <!-- Template
 ### M-00X: short title
 - **Date:**
+- **Project:**
+- **Category:** (Studio, Luau, gameplay, 3D, environment, UI, animation, sound, economy, monetization, retention, performance, multiplayer, QA, research)
 - **Task:**
 - **What happened:**
 - **Root cause:** (the reasoning failure, not just the error text)
-- **Previous assumption:**
-- **Correct understanding:**
+- **Previous assumption / failed approach:**
+- **Correct understanding / correct approach:**
 - **Solution:**
-- **Prevention rule:**
+- **Prevention rule:** (seen twice: promote to CLAUDE.md and add a mechanical check)
+- **Reusable knowledge:** (what any future project should take from this)
 - **Related files:**
 - **Status:** Confirmed / Probable / Unconfirmed / Resolved
 -->

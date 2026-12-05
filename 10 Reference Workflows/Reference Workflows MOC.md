@@ -56,6 +56,10 @@ The reviewed izzyfrm repository is a media collection, not an installable plugin
 - [[Troubleshooting Index]] — symptom-based starting points with uncertainty preserved.
 - [[Evidence and Quality Review]] · [[Evidence Record]] — explicit evidence and acceptance results.
 - [[Agent Mistakes and Lessons]] — Claude's cross-project mistake log, prevention rules and working patterns.
+- [[Development Intelligence System]] — hub: how Claude learns between projects (layers, feature workflow, Adapt or Die loop).
+- [[Capability Self-Assessment]] — honest 15-category scores with evidence and a dated history.
+- [[Roblox Quality Standard]] — feature rubric, score anchors and caps, no-slop gate, project scoreboard.
+- [[Roblox Development Principles]] — short rules drawn from logged mistakes, each with its evidence.
 
 
 Links: [[Reference Workflows MOC]] · [[Visual References MOC]] · [[00 Home]]
