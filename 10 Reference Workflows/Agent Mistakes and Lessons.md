@@ -124,7 +124,7 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **What happened:** `PlayerData.Profiles` came back empty and `ClientState.Data` nil, although the game was running fine.
 - **Root cause:** execute_luau has its own module cache, so `require` builds a fresh copy with no live data.
 - **Prevention rule:** Probe instances, PlayerGui, or the real remotes (`Request:InvokeServer`); use a Studio-only debug bindable (P-005) when server state must change.
-- **Status:** Resolved
+- **Status:** Resolved. Repeated a third time on 2026-12-04 (`require(WorldBuilder).Rooms` was nil); the project now has a client audit script instead of ad-hoc probes.
 
 ### M-011: Verified the config, not the symptom the user reported
 - **Date:** 2026-12-04
@@ -137,6 +137,19 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **Date:** 2026-12-04
 - **What happened:** The tutorial line "You're a party cleaner" made the user ask what it meant.
 - **Prevention rule:** Every player-facing line is a verb plus a target ("Clean the mess", "Go to the truck"). Read it as a 10-year-old first.
+- **Status:** Resolved
+
+### M-013: Sized props against real life, not against the avatar
+- **Date:** 2026-12-04
+- **What happened:** New party-trash models were true-to-life sizes and read as specks next to the avatar in the first playtest screenshot (Clean the Party! CTP-040).
+- **Root cause:** Judged scale in Blender instead of at the game's camera.
+- **Prevention rule:** Check every new prop's scale in a playtest screenshot beside the character before tuning anything else. Keep one SCALE constant that gameplay radii also read.
+- **Status:** Resolved
+
+### M-014: Hand-placed circle blockers for spawn exclusion
+- **Date:** 2026-12-04
+- **What happened:** Random spawns landed inside a 16-stud bench and a 30-stud counter. Circle blockers written for placeholder props could not cover long or swapped-in models (CTP-041).
+- **Prevention rule:** Derive spawn exclusion from the room's real parts (oriented boxes in a height band), and audit with `GetPartBoundsInBox` from the client: 0 inside props, 0 overlaps, in every room.
 - **Status:** Resolved
 
 <!-- Template
@@ -201,6 +214,14 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **When to reuse:** Any Studio MCP project where Rojo/HTTP sync is unavailable.
 - **Limits:** Long patches must fit one execute_luau call. On a mismatch, diff per-line hashes to find the line.
 - **Project standard?** Yes, for Clean the Party!
+
+### P-007: Same look from the id on server and client
+- **What worked:** `Random.new(id)` picks a piece's model variant, colours, yaw and scale. The server spaces pieces using the real footprint, and every client draws the same thing, with only the id and position sent.
+- **When to reuse:** Any many-object spawner (trash, coins, pickups) with cosmetic variety.
+
+### P-008: Measure drawn parts per room before trusting a cull distance
+- **What worked:** Teleport into each room, count rendered parts, and set the cull distance from room geometry. 110 studs drew three rooms (5,100 parts); 35 drew one (760 to 1,860).
+- **When to reuse:** Any client-side culling or streaming radius.
 
 ## References
 
