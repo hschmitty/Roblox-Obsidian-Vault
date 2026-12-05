@@ -131,7 +131,7 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **What happened:** "Fixed the avatar" was checked as R15 plus a scale clamp. The user's complaint was how the body looks, and a bundle body still looks bulky.
 - **Root cause:** Checked the setting that should cause the fix instead of the thing the user sees.
 - **Prevention rule:** Verify the user's own words: take a screenshot of the exact symptom (a character like theirs) before saying it is fixed.
-- **Status:** Confirmed (still open in the project; needs the user's choice)
+- **Status:** Resolved: the user chose default body parts; checked with a front screenshot of the spawned avatar, not the config.
 
 ### M-012: UI copy that names a role instead of an action
 - **Date:** 2026-12-04
