@@ -45,6 +45,12 @@ What this could mean for our UI later:
 - Keep icons big and the text short. Same palette family across shop, wheel and daily rewards.
 - More screenshots are coming from the user; update this list before any UI work.
 
+## UI restyle applied (2026-12-04)
+- Shared `gloss()` UIGradient (white to grey, 90 degrees) on buttons, title bar, panel and rows; thicker strokes; lavender panel with a dark purple edge.
+- `badge()` pill for honest labels only: "ONE TIME ONLY" (one-time Starter Pack), "MOST GEMS" (largest pack). No "BEST VALUE" or "LIMITED" claim without data.
+- A UIGradient also tints its parent's text; keep the dark end light enough that white text stays readable.
+- Seven mess models built (cup, cake slice, streamer, candy, token, disco, glitter), 80 to 572 tris each, one recolourable mesh per kind.
+
 ## References
 - Project file: `ART_DIRECTION.md` and `tools/blender/hero_models.py` in the Clean the Party! project.
 - [[Blender Headless Model Pipeline for Roblox]] · [[Clean the Party - Research to Design Brief]]
