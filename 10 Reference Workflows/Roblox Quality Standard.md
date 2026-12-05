@@ -53,6 +53,11 @@ A feature is **done** when every category has evidence, none is below 6, and the
 
 Copy [[Project Scoreboard]] into each project and update it at each milestone. Categories: Gameplay, Visuals, UI/UX, Audio, Progression, Performance, Technical quality, Originality, Overall polish. Each row has the score, the evidence label and the benchmark used.
 
+## Use log
+
+- 2026-12-05, first use: [[Clean the Party - Scoreboard]] (overall 5, gate failed). It surfaced two problems that earlier checks had missed: Store cards cut off at the panel edge, and store-page art far below the benchmarks.
+- Gap found: the benchmark screenshots in `13 Market Research/Screenshots/` are marketing art. They support marketing-art comparisons only. An in-game score of 8 needs gameplay captures at the same framing, and the vault has none yet.
+
 ## References
 
 - [[Evidence and Quality Review]] — evidence labels · base of the evidence rule

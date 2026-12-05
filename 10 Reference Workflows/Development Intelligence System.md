@@ -47,7 +47,8 @@ How Claude learns between Roblox projects. Claude's weights do not change, so "t
 
 ## Not done yet
 
-- No project has been scored with the new standard yet. Clean the Party! is the first candidate.
+- Clean the Party! was scored first on 2026-12-05 ([[Clean the Party - Scoreboard]]: overall 5, gate failed). No other project has been scored yet.
+- The benchmark library holds marketing art only. Gameplay captures are needed before any in-game score can reach 8.
 - No benchmark game has been played. All gameplay research is Observed at best.
 - Multi-client tests, real-device tests and real retention data are still missing ([[Capability Self-Assessment]]).
 
