@@ -92,11 +92,68 @@ No feature is "done": every category needs evidence and a 6 or higher.
   4. Import the 10 soft models (a user step) so one style holds.
   5. Close the evidence gaps: a 2-client test, a save test with API access on, a Device Simulator phone pass, listening to the sounds in context, one real new player.
 
+## Re-score: monetization and phone pass (2026-12-05, evening)
+
+Scored by the session that owns the server, the Robux store and the Shop Room. The UI, world, pets and audio session re-scores Visuals, UI/UX on desktop and Audio after its voxel pass. Those rows are unchanged here. **Overall: still 5/10, and the gate still fails.** The weakest categories set the score, no category has a side-by-side gameplay benchmark (cap 7), and fun and retention have no real players (cap 6).
+
+| Category | Previous | Current | Evidence label | Evidence |
+|---|---|---|---|---|
+| Technical quality | 5 | 6 | Tested · Pending (real save, multiplayer) | Real `ProcessReceipt` run on made-up receipts through a Studio-only hook: all 10 products grant once, a repeated PurchaseId grants nothing, all 7 passes apply. Every save now checks that the data is storable by a DataStore: a granted receipt saved with 0 warnings. Console: only the engine's avatar-rule lines and `203785492`. Real DataStore (Studio API access off) and 2+ players still untested |
+| UI/UX | 5 | 5 | Tested (Device Simulator, iPhone 17 Pro 750x381 and Galaxy A06 705x338) | Fixed and seen: the Shop Room's Back button sat under Roblox's top bar on every device. It now sits below it; arrows flank the item card; screenshots on both phones and desktop. Open, all measured in Play: Roblox's jump button covers CLEAN and SELL on both phones (jump 655,233 70x70 over CLEAN 658,196 82x82). The Store panel is cut off by 17 px on the A06. Store hero text is 8 px on the iPhone. The gem + button is 20x20 px. Sent to the UI session |
+| Performance | 5 | 5 | Observed | Device Simulator checks layout, not speed. No MicroProfiler or real-phone run |
+| Progression | 5 | 5 | Simulated (model calibrated on one bot run) | `tools/pacing_sim.py`, solo, no pets, rebirths or boosts. Saving for rooms first reaches room 2 at 4 min, room 4 at 23 min, room 6 at 81 min, room 8 at 4.6 h and room 10 at 19 h. Buying the cheapest upgrade first doubles the early times (room 2 at 9 min), because in the model every room's mess runs out each party: tools and bags past the first ones add no coins solo. Not measured with players |
+| Gameplay, Progression, Originality, Visuals, Audio, Overall polish | — | unchanged | — | No new evidence in this pass |
+
+| Feature | Func | Visual | UX | Perf | Rel | Cons | Pres | Evidence |
+|---|---|---|---|---|---|---|---|---|
+| Robux products and passes (was 1) | 6 | 6 | 5 | n/a | 6 | 6 | 5 | 10 products and 7 passes live with icons (`ROBUX_PRODUCTS.md`). Grants tested through the real handler, not the real purchase dialog. Live prices read per player, so the strike and "-50%" stay true. Phone: Store hero text too small |
+| Shop Room (camera space) | 6 | 6 | 6 | p | p | 6 | 6 | Desktop, iPhone and A06 screenshots after the layout fix. Gems & Perks opens the Store and returns the camera to the player |
+
+Gate changes: Q5 (low-end phone) goes from Unverified to **Partial**: layouts checked on two simulated phones, and one high issue (the jump button over CLEAN) is open. Q6 (fair) stays **Yes**: the starter price window runs 24 h from first sight and is saved, the struck price is the real regular price, offers wait 180 s/300 s with a cooldown, and paid random items are hidden for players whose policy restricts them.
+
+**Phone re-check (later the same evening).**
+
+The UI session fixed the four phone issues. This session re-checked them independently with `tools/audit_touch.luau` on the HUD and the Store, on the iPhone 17 Pro and the Galaxy A06, both in Play. Screenshots: Recheck_iPhone_HUD, Recheck_iPhone_Store, Recheck_A06_HUD, Recheck_A06_Store.
+
+Results:
+- Roblox's top-bar buttons: 0 overlaps.
+- Jump button: 0 overlaps. CLEAN and SELL now sit left of it.
+- Off-screen: 0. The Store spans 92 to 332 px on the A06's 338 px screen.
+- Text under 10 px: 0.
+
+UI/UX on phones goes **5 → 6** (Tested in the simulator). What remains: the Store tabs are 20 px tall, the gem Buy buttons 24 px, the Store close button 33 px and SELL 30 px, all under Roblox's suggested ~44 px. A real phone in hand is untested.
+
+Gate Q5 stays **Partial**. Its high issue is closed, but no real low-end phone was run and the frame rate was not measured. Overall stays **5**: the other weak categories (Gameplay, Retention, Originality and Performance) have no new evidence.
+
+**Tap targets re-checked (second re-check, A06, in Play).**
+
+The UI session added TapArea children to the small buttons. On the HUD and the Store, audit_touch now reports 0 for top bar, jump, screen and small; the HUD also reports 0 tiny. The Store tabs are now 64x38 px and Close is 50x50. Next to each other, the tabs' tap areas touch edge to edge with at most 1 px of overlap, so no tab takes another tab's tap. Screenshot: Recheck2_A06_Store. Console: no script errors, only the known lines (Studio API access off, the avatar rules, `203785492`).
+
+Performance note, from the same run: 309 parts under 4 studs still cast shadows. Most are cake tiers (101), the kitchen (23) and the trucks (15 in each room). Sent to the world session.
+
+What would move the overall score: one save test with Studio API access on; a 2-player test; the first real players' day-1 retention and session length after publishing; the sounds heard in context. Studio alone cannot reach 8, because the caps need real players and gameplay benchmarks.
+
+## Re-score: voxel pass, world, UI and audio (2026-12-05, late evening)
+
+Scored by the session that owns the UI, world, pets and audio. **Overall: still 5/10** (the other weak categories set it). No category can pass 7 without a side-by-side gameplay benchmark of a named hit at the same framing, and the vault has none yet (the market screenshots are marketing art).
+
+| Category | Previous | Current | Evidence label | Evidence |
+|---|---|---|---|---|
+| Visuals | 5 | 7 | Tested (screenshots in Play) | Voxel style everywhere: Map round parts 0 and sphere meshes 0 (Play probe); pets voxelized at a 0.2-stud grid, with golden pets in two-tone gold. All 10 rooms walked with a pinned camera. The gaps found were fixed and seen again: Room 4 had only its four towers, and now has the bouncy castle body (walk-through, MoveTo crossed it in 3.6 s); Rooms 5–7 had an empty half by the next door, and now have small themed sets; the corridor walls were plain white, and now use the next room's colour and bricks. Side by side against the user's reference screenshots earlier the same day. Not 8: no named-hit benchmark at the same framing |
+| UI/UX | 6 (phones) | 7 | Tested (Device Simulator, iPhone 17 Pro and Galaxy A06, Play) | All of the phone session's issues are closed: jump-button overlap 0, the Store fits, the hero text is readable, the menu moves clear of the thumbstick circle. Every small target has a TapArea: tabs 64x38, grid Buy 104x45, hero Buy 102x48, Close 50x51, + and SKIP 46x46. A tap just above a tab switches tabs (seen). Independent re-check by the other session: 0 issues. Open: the tutorial card slightly overlaps the multiplier text on the A06; no real phone in hand |
+| Audio | 5 | 6 | Observed (probes; not heard) | Background music added: 4 APM tracks (Roblox-licensed), shuffled, at volume 0.18 in a Music group, with 2 s fades and a dip under the big stingers. Probe: a track loaded, 131 s, playing at 0.18; mute via the Setting remote → 0.000 (still playing) → back to 0.18 on unmute. All 4 ids fetch successfully. Mute test: every SFX has a visual counterpart. Stays at 6 until someone listens in context |
+| Performance | 5 | 5 | Tested (one probe) | Small parts under 4 studs no longer cast shadows: 3,082 small map parts, 0 with shadows (Play probe; was 309). No MicroProfiler or real-phone frame rate yet, so the score is unchanged |
+
+Gate: Q2 (feedback on every action) gains music ducking and click and bounce feedback on every TapArea; Q3 (looks like it belongs) is **Yes** for the world, with the voxel rules now in `ART_DIRECTION.md`.
+
 ## History
 
 | Date | Milestone | Overall | What changed |
 |---|---|---|---|
 | 2026-12-05 | First scoring with the Quality Standard | 5 | Baseline |
+| 2026-12-05 (evening) | Monetization live and phone pass | 5 | Technical quality 5→6; Robux row 1→6; Shop Room fixed for phones; 4 phone UI issues found and handed over |
+| 2026-12-05 (late evening) | Phone fixes re-checked | 5 | UI/UX on phones 5→6: no overlaps, no off-screen buttons and no tiny text on 2 simulated phones; small tap targets in the Store remain |
+| 2026-12-05 (late evening) | Voxel world, tap targets, music | 5 | Visuals 5→7, UI/UX 6→7, Audio 5→6: rooms 4–7 dressed, corridors themed, every small target enlarged, background music with mute; small-part shadows off |
 
 ## References
 
