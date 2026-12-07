@@ -44,6 +44,8 @@ Columns: Functionality, Visual quality, User experience, Performance, Reliabilit
 | Store-page icon | n/a | 4 | n/a | n/a | n/a | 4 | 4 | Side by side: one large subject (good), but a washed-out background and flat lighting |
 | Store-page thumbnail | n/a | 3 | n/a | n/a | n/a | 3 | 3 | Side by side: no action, no big number or title, a flat sand background, and the old bevelled truck |
 | Robux products and passes | 1 | p | p | n/a | p | p | p | Every id is 0, so the Gems and Deals tabs are hidden |
+| Hatch: the present opens (2026-12-06) | 6 | 6 | 6 | p | p | 6 | 6 | Tested: recordings of a single Rare, a triple gem with a Legendary ball pet, and an A06 triple with a Secret; HUD hidden during it and restored after. Not tested: tap-skip, Reduced Motion, phone frame rate. Sound beats wired, unheard |
+| Studs on every block (2026-12-06) | 6 | 6 | n/a | p | p | 6 | 6 | Tested: 16,021 textures; no plain part 0.3 studs or wider except neon, glass and see-through by design; captures of Rooms 1–2. Not tested: low-end phone cost, streaming back in |
 
 No feature is "done": every category needs evidence and a 6 or higher.
 
@@ -171,6 +173,7 @@ Ages (my walkthroughs, not real players; fun capped at 6): age 5 **6** (bright, 
 | 2026-12-05 (late evening) | Phone fixes re-checked | 5 | UI/UX on phones 5→6: no overlaps, no off-screen buttons and no tiny text on 2 simulated phones; small tap targets in the Store remain |
 | 2026-12-05 (late evening) | Voxel world, tap targets, music | 5 | Visuals 5→7, UI/UX 6→7, Audio 5→6: rooms 4–7 dressed, corridors themed, every small target enlarged, background music with mute; small-part shadows off |
 | 2026-12-06 | Full playthrough, 13 fixes, ages 5/10/16 | 5 (average 5.8) | Gameplay 5→6, Overall polish 5→6; a one-tap rebirth wipe and an overpaying wheel fixed; phone audit gains a thumbstick check |
+| 2026-12-06 (night) | Hatch animation and studs on every surface | 5 (average 5.8) | Two feature rows added (6s, phone cost pending). No category moves: Visuals stays at its cap of 7 until a side-by-side benchmark. Lessons CTP-085 to CTP-087 |
 
 ## References
 
