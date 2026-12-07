@@ -11,6 +11,7 @@ Map of content for the 3D Assets and Models folder: how top Roblox games look, w
 
 ## Notes
 
+- [[Modeling and Asset Pipeline Master Guide]]: the 10-step pipeline, budgets and the asset-quality checklist (2026-12)
 - [[Fidelity Tiers Low to High]] — five tiers from Part-built to realistic with tri counts, textures and example packs
 - [[Art Styles of Top Games]] — game-by-game art direction, proportions, Parts vs MeshParts
 - [[When to Use Which Fidelity]] — decision guide for hero vs background, mobile, collectibles, horror

@@ -62,6 +62,7 @@ Why 30 of today's leading and fastest-rising Roblox games work: loop, progressio
 - New formula games launch with only 2–7 passes (Throw Food 2, Snipe 2, Cast For Fish 7). They earn mainly through developer products, which we cannot see.
 - Common pass types (tracker tags): multiplier, luck, speed, auto, storage, VIP. Cosmetic passes appear in PvP and horror (Half Punch, Dandy's World).
 - Fair-design rules from [[Monetization Patterns]] and `12 GunRNG Vault/Lessons/Market Research 2026-12` apply: show odds on paid random items, no PvP power for sale, no shop pop-up on join.
+- Pass counts in the tables above include off-sale passes (Murder Mystery 2 lists 73 but sells 3). On-sale counts, price points, ladders and pass types for 6,305 games are in [[Game Pass Market Analysis 2026-12]]; the guide built on them is [[Monetization Master Guide]].
 
 ## UI and visual research (from 30 icons + 60 marketing images, see [[Screenshot Reference Index 2026-12]])
 

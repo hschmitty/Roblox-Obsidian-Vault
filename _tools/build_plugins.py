@@ -15,6 +15,7 @@ from vault import ROOT, notes
 OUT = '.plugins'
 MARKETPLACE = 'roblox-obsidian-vault'
 L = '11 LihFolk V2/'
+D = '16 Roblox Development Intelligence/'
 
 # name: (description that triggers the skill, note globs, start-here notes)
 PLUGINS = {
@@ -38,7 +39,7 @@ PLUGINS = {
         'Roblox UI/GUI reference: top-game UI studies, HUDs, shops, inventories, popups, responsive layout, '
         'Figma-to-Studio handoff and Luau UI code. Use for any Roblox UI design or implementation task.',
         ['04 UI and GUI/*', L + '05 UI and UX/*', L + '21 LihFolk UI Design System/*', L + 'Skill - Roblox UI Builder.md',
-         '09 Visual References/Game UI Screenshot Board*.md'],
+         '09 Visual References/Game UI Screenshot Board*.md', D + '04 Master Guides/UI UX and UFX Master Guide.md'],
         ['UI MOC', 'Roblox UI Patterns from the Top 30', 'Skill - Roblox UI Builder']),
     'roblox-top-games': (
         'Profiles and teardowns of the most-played Roblox games (loops, UI, art, monetization). '
@@ -53,7 +54,10 @@ PLUGINS = {
          L + '27 Marketing and Growth/*', L + '33 Level Design/*', L + '36 Narrative and Worldbuilding/*',
          L + '38 Live Ops Deep Dive/*', L + '43 Genre Systems End to End/*', L + '47 Game Feel and Juice/*',
          L + '48 Economy Design Deep Dive/*', L + '58 Player QoL and Game Tweaks/*', L + '61 Thumbnails and CTR/*',
-         L + 'Skill - Roblox Monetization Compliance.md'],
+         L + 'Skill - Roblox Monetization Compliance.md', D + '04 Master Guides/Monetization Master Guide.md',
+         D + '04 Master Guides/Hooks Retention and Replayability Master Guide.md',
+         D + '04 Master Guides/Game Development Workflow Master Guide.md', D + '03 Monetization Research/*',
+         D + '06 Gameplay Loop Concepts/*', D + '07 Quality Scorecard/*'],
         ['Game Design MOC', 'What Every Roblox Game Needs']),
     'roblox-3d-models': (
         'Roblox 3D art: fidelity tiers, art styles, Blender modeling, stylised and voxel modelling, materials, '
@@ -62,7 +66,8 @@ PLUGINS = {
          L + '44 Materials and Surfaces/*', L + '45 Procedural Blender Assets/*', L + '53 Voxel Modelling Deep Dive/*',
          L + '54 Untextured Stylised Modelling/*', L + '55 Modelling Nuance and Readability/*',
          L + 'Skill - Roblox Asset Import.md', '09 Visual References/*Model*Board*.md',
-         '09 Visual References/Game Towns*.md', '09 Visual References/Horror Environment*.md'],
+         '09 Visual References/Game Towns*.md', '09 Visual References/Horror Environment*.md',
+         D + '04 Master Guides/Modeling and Asset Pipeline Master Guide.md'],
         ['3D Assets MOC', 'Fidelity Tiers Low to High']),
     'roblox-animation': (
         'Roblox animation: locomotion, combat, emotes, Moon Animator, Blender, cutscenes, cameras and Animator code. '
@@ -88,7 +93,8 @@ PLUGINS = {
          L + '22 Anti-Exploit and Security/*', L + '23 Debugging Deep Dives/*', L + '25 Physics and Vehicles/*',
          L + '29 Luau Cookbook/*', L + '35 Advanced Luau/*', L + '41 Multiplayer Services/*',
          L + '49 Roblox Platform Features/*', L + '57 API and Concept Atlas/*', L + '62 Engine Reference Cards/*',
-         L + 'Skill - Roblox [ADPSD]*.md', L + 'SYMPTOMS.md'],
+         L + 'Skill - Roblox [ADPSD]*.md', L + 'SYMPTOMS.md', D + '04 Master Guides/Roblox Engineering Guide.md',
+         D + '02 GitHub Research/*'],
         ['Coding MOC', 'SYMPTOMS']),
     'voxel-models': (
         'Voxel and blocky "brainrot" Roblox models: voxel, Part-built and low-poly flat styles, palettes, stud scale, '

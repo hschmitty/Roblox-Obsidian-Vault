@@ -38,6 +38,8 @@ These original Markdown guides and blank worksheets add feature planning, asset 
 | [[Device and Multiplayer Test Plan]] | [[Playtest Record]] | Actual environment, reproducible scenarios and pass/fail/pending evidence |
 | [[Release and Rollback Runbook]] | [[Release Record]] | Candidate revision, readiness, recovery scope and actual outcome |
 
+Phase checklists and a weighted 100-point score: [[Development Checklists]] and [[Roblox Game Quality Scorecard]]. The end-to-end process with evidence gates is in [[Game Development Workflow Master Guide]].
+
 Reuse [[Evidence Record]] for the overall evidence log. These worksheets do not establish runtime correctness or guarantee third-party safety. Their planning ideas credit the reviewed AshExplained sources in each guide; no upstream skills or setup block are installed.
 
 ## Plugin status

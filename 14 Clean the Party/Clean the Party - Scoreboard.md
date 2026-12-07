@@ -184,4 +184,4 @@ Ages (my walkthroughs, not real players; fun capped at 6): age 5 **6** (bright, 
 - [[Clean the Party - Model Integration and Asset Library]] — soft restyle status
 - [[Clean the Party - Art Direction and UI References]] — the style sheet the visuals are judged against
 
-Links: [[Project Scoreboard]] · [[Development Intelligence System]] · [[00 Home]]
+Links: [[Project Scoreboard]] · [[Development Intelligence System]] · [[Clean the Party - Research-Backed Improvements]] · [[00 Home]]

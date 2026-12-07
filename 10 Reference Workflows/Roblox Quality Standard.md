@@ -63,5 +63,6 @@ Copy [[Project Scoreboard]] into each project and update it at each milestone. C
 - [[Evidence and Quality Review]] — evidence labels · base of the evidence rule
 - [[What Every Roblox Game Needs]] — launch gate · release checklist
 - [[Hit vs Average Roblox Games]] — what the benchmarks do · where the bar sits
+- [[Roblox Game Quality Scorecard]] — a weighted 100-point total built on these anchors, labels and caps · first used on Clean the Party 2026-12-07
 
 Links: [[Reference Workflows MOC]] · [[Development Intelligence System]] · [[00 Home]]

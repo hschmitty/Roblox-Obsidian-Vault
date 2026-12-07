@@ -18,6 +18,11 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 3. **Roblox emoji: Unicode 12 or older only.** 🪙 🪶 🛝 🦭 render as boxes. Run an automated check (Clean the Party!: `tools/lint_emoji.py`) before syncing UI text. (M-009; repeated)
 4. **execute_luau `require` returns a separate module copy.** Inspect instances or GUI, or call the real remotes; never read module tables for live state. (M-010; repeated)
 5. **Never judge a Roblox prompt or AlwaysOnTop billboard from an MCP capture.** MCP `screen_capture` leaves them out, and a prompt hides while its anchor is off screen or the camera is Scriptable. Probe the prompt's bubble in PlayerGui (Clean the Party!: `tools/probe_prompt.luau`) or take a real desktop screenshot. (M-015; repeated)
+6. **Define a data measure before publishing it.** Before publishing a number from a dataset, tracker or detector:
+   - write in one line what a row, count or score actually measures;
+   - spot-check it against one case you know.
+
+   (M-002, M-026, M-028: three cases of reading a data source at face value)
 
 ## Mistakes
 
@@ -197,6 +202,7 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **Reusable knowledge:** A string lint is about 80 lines of Python. It must understand `--` comments, `--[[ ]]` blocks, `[[ ]]` / `[=[ ]=]` long strings and escapes.
 - **Related files:** Clean the Party! `tools/lint_strings.py`, `CLEAN_THE_PARTY_MISTAKE_LOG.md` CTP-084, `mistakes_and_lessons.md` rules 11-12.
 - **Status:** Resolved
+- **Recurred 2026-12-07:** VideoIntelligence VI-L018. A Windows path in a Markdown patch lost its doubled backslashes; the output was right only because the path had no `\n` or `\t`. Per-project lints don't cover new projects, so the general guard is a Claude Code PreToolUse hook that rejects Bash commands combining `python`, a heredoc and a backslash. Proposed to the user, not installed.
 
 ### M-018: A phone layout fix moved a button onto the thumbstick
 - **Date:** 2026-12-06
@@ -303,6 +309,81 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **Related files:** Clean the Party! `src/server/Main.server.luau` (CTPDebug), `CLEAN_THE_PARTY_MISTAKE_LOG.md` CTP-090.
 - **Status:** Resolved
 
+### M-025: Trusted the GitHub API's licence field when choosing a dependency
+- **Date:** 2026-12-06
+- **Project:** VideoIntelligence (`OneDrive/Desktop/making money pls/VideoIntelligence`)
+- **Category:** research
+- **Task:** Rank and clone open-source repositories for video research.
+- **What happened:** IQA-PyTorch was selected; the API reported `NOASSERTION`, but the LICENSE file is PolyForm **Noncommercial** (plus a non-commercial S-Lab licence). The project's channels are monetized.
+- **Root cause:** Treated API metadata as the licence check.
+- **Previous assumption / failed approach:** `license.spdx_id` is enough.
+- **Correct understanding / correct approach:** Read LICENSE and LICENSE-* files (and model cards for weights) before selecting anything.
+- **Solution:** Rejected it; measured the same image properties with OpenCV instead.
+- **Prevention rule:** A dependency is not "selected" until its licence file's first line has been read; VideoIntelligence `tools/audit_repos.py` prints it for every clone.
+- **Reusable knowledge:** Unauthenticated GitHub API = 60 requests/hour.
+- **Related files:** VideoIntelligence `knowledge_base/lessons_learned/ADAPT_OR_DIE.md` VI-L001
+- **Status:** Resolved
+
+### M-026: Built statistics on a detector I had not validated, an hour after writing the rule to validate first
+- **Date:** 2026-12-06
+- **Project:** VideoIntelligence
+- **Category:** research, QA (same family as M-008 and M-011)
+- **Task:** Cross-creator thumbnail statistics.
+- **What happened:** OpenCV Haar face counts went into a published table; a spot check showed it missed a half-frame face (Veritasium "0% faces") and found two false faces on a MrBeast thumbnail. The project's rule "validate a detector on ground truth first" had been written for cut detection the same hour.
+- **Root cause:** The rule lived in a document, not in the code path that produced the numbers.
+- **Previous assumption / failed approach:** A standard OpenCV detector is good enough.
+- **Correct understanding / correct approach:** Hand-label a small set with a contact sheet (P-002), score detectors against it, and make the aggregator refuse to run without a fresh passing validation. YuNet scored 12/12, Haar 83% presence / 42% count.
+- **Solution:** `validate_thumbs.py` + a guard in `aggregate_creators.py` (checks the validation is newer than the detector code and above threshold).
+- **Prevention rule:** Seen twice in one project, so it became a mechanical guard: statistics scripts check a saved validation before running.
+- **Reusable knowledge:** Guard the aggregator, not the analyst: a rule the code checks holds even when nobody remembers it.
+- **Related files:** VideoIntelligence `tools/validate_thumbs.py`, `tools/aggregate_creators.py`, VI-L007, VI-L012
+- **Status:** Resolved (guard tested: blocked, then passed)
+
+### M-027: Wikilinked into the read-only LihFolk folder from new notes
+- **Date:** 2026-12-06
+- **Project:** Roblox Development Intelligence (vault section `16 Roblox Development Intelligence`)
+- **Category:** research
+- **Task:** Write about 20 research notes and connect them to related vault notes.
+- **What happened:** 12 new or rewritten notes carried about 38 `[[...]]` links to LihFolk V2 notes (for example Declarative UI - React-Lua and Fusion). `vault.py check` then failed with "missing link/embed" for each one.
+- **Root cause:** I assumed any title in the vault is a valid wikilink target, and I didn't run the checker until many notes were written. `kb.py search` shows LihFolk "See also" lines in `[[...]]` form, which invites copying them.
+- **Previous assumption / failed approach:** Obsidian resolves any title, so the link is fine.
+- **Correct understanding / correct approach:** `vault.py` treats `11 LihFolk V2` and `12 GunRNG Vault` as vendored, so they are not link targets. Reference them as backtick paths (`` `11 LihFolk V2/<folder>/<note>.md` ``), like the existing notes do.
+- **Solution:** A script rewrote each wikilink whose title exists only in LihFolk into its backtick path and reported ambiguous titles (`C:\Users\Hayde\Roblox-Dev-Research\tools\fix_vendored_links.py`). The check then passed, apart from planned forward links.
+- **Prevention rule:** Run `vault.py check` after every 2–3 new notes. Never wikilink into a vendored folder. Related to M-001 (same folder, different mistake): if it repeats, promote it.
+- **Reusable knowledge:** The checker strips inline code before checking links, so backtick paths are the house style for cross-references to read-only notes.
+- **Related files:** `_tools/vault.py` (`VENDORED`), the script above
+- **Status:** Resolved (check passes)
+
+### M-028: Counted listed game passes as passes on sale (third case of trusting what a dataset seems to measure)
+- **Date:** 2026-12-06
+- **Project:** Market research (`Roblox-Market-Intel`, [[Top Games Analysis 2026-12]])
+- **Category:** research, monetization (same family as M-002 and M-026)
+- **Task:** Analyze game-pass pricing across the tracker's 7.5K games.
+- **What happened:** The earlier analysis reported 73 passes for Murder Mystery 2 and 26 for Adopt Me. Only 3 and 5 are on sale. 25% of all listed passes (17,475 of 71,065) have no price.
+- **Root cause:** I took a table's row count as the quantity I wanted, without defining the measure or spot-checking one known game. This is the third time a data source was read at face value: M-002 (tracker coverage read as market supply) and M-026 (an unvalidated detector) are the other two.
+- **Previous assumption / failed approach:** One row in `passes` is one pass a game sells.
+- **Correct understanding / correct approach:** Define every metric in one line (on sale = price above 0) and spot-check it against one known case before publishing.
+- **Solution:** `pass_analysis.py` filters `price > 0` ([[Game Pass Market Analysis 2026-12]]). A note in Top Games Analysis now flags the old counts.
+- **Prevention rule:** Promoted, as the third case of the family: rule 6 above, and in the global CLAUDE.md.
+- **Reusable knowledge:** In the trend tracker, a pass with no price is off sale, or possibly a fetch gap. Big games keep retired passes listed.
+- **Related files:** `C:\Users\Hayde\Roblox-Dev-Research\tools\pass_analysis.py`
+- **Status:** Resolved (recounted with the filter)
+
+### M-029: Converted a project's score from its first table and missed three later re-scores
+- **Date:** 2026-12-07
+- **Project:** Clean the Party (vault: [[Clean the Party - Scoreboard]], [[Clean the Party - Research-Backed Improvements]])
+- **Category:** QA, research
+- **Task:** Convert the project scoreboard into the new 100-point [[Roblox Game Quality Scorecard]].
+- **What happened:** I read only the first 60 lines of the 187-line scoreboard and converted its 2026-12-05 baseline table to 39.5/100, with 20 points pending. Three dated re-scores further down had moved Gameplay, UI/UX, Visuals, Audio and Technical quality up, and the receipt handler had been tested. With the latest evidence, the conversion is 57.5. I caught it while linking the hubs, before commit.
+- **Root cause:** I took the top of a living document as its current state. The token-saving rule "read only what you need" was applied to a note whose later sections changed the answer.
+- **Previous assumption / failed approach:** The first scoreboard table is the current score.
+- **Correct understanding / correct approach:** A note with dated sections (re-scores, history, updates) is current only at its latest entry. Read the History table or the last dated section first.
+- **Solution:** Re-converted from the latest re-scores and noted the correction in the scorecard's use log.
+- **Prevention rule:** Before quoting a score, status or count from a vault note, `grep -n "^## "` for dated sections and read the newest one. If this repeats, add it to the promoted rules.
+- **Reusable knowledge:** Project scoreboards here are append-only logs. The newest re-score and the History table hold the current state.
+- **Related files:** `14 Clean the Party/Clean the Party - Scoreboard.md`
+- **Status:** Resolved (corrected before commit)
+
 <!-- Template
 ### M-00X: short title
 - **Date:**
@@ -340,7 +421,7 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **What worked:** yt-dlp (public posts, no login) → faster-whisper transcript → ffmpeg frames → a hand-written analysis module per creator → `make_notes.py` generates one record per video plus an index; topic notes and a claims note are written by hand.
 - **Why:** Generated records keep 60 notes consistent; hand-written topic notes hold the judgement; a separate claims note keeps the creator's claims apart from checked facts.
 - **When to reuse:** Any new creator: add a `creators/<name>.toml` and `analysis/<name>.py`. Used for MomentumCash and OddBlock Studios.
-- **Limits:** On-screen prompt text is often unreadable in sampled frames; photo slideshows give audio and cover only (M-005). Results shown in videos are rarely enough to verify.
+- **Limits:** On-screen prompt text is often unreadable in sampled frames; photo slideshows give audio and cover only (M-005). Results shown in videos are rarely enough to verify. **2026-12-06:** yt-dlp now gets "Your IP address is blocked" on public TikTok posts unless it impersonates a browser (curl_cffi). That is anti-bot bypass, so don't add it; use TikTok's Research API, the creator's own exports, or a manual log (VideoIntelligence VI-L002, `tools/tiktok_research.py`).
 - **Project standard?** Yes, for creator research.
 
 <!-- Template
@@ -400,6 +481,47 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **Why:** Real rolls rarely give the edge cases, and buying costs saved currency.
 - **When to reuse:** Any client-only presentation driven by one server event (rewards, hatches, unlock reveals).
 - **Limits:** It skips the server path (cost, odds, saving); test that separately with a real purchase.
+
+### P-013: Long-form video research by rubric, not views
+- **What worked:** A pipeline in `C:\Users\Hayde\Roblox-Dev-Research\tools`:
+  1. `yt_search.py` and `yt_channel.py` find candidates.
+  2. `yt_meta.py` fetches metadata only (no video downloads).
+  3. An 8-criterion rubric (/40) ranks them, with ties broken by applicability, then credibility, then modernity.
+  4. `tx_fetch.py` gets caption transcripts.
+  5. One hand-written note per video gives timestamps, takeaways, weaknesses and a confidence label ([[Top 20 Roblox Development Videos]]).
+- **Why:** Views mislead. The top 5 by rubric averaged about 37K views and the bottom 5 about 147K. Timestamps make every claim checkable.
+- **When to reuse:** Any topic research from talks and tutorials.
+- **Limits:**
+  - **Rate limits.** Caption downloads hit HTTP 429. Stop, retry once later with the same plain client, then record the video as blocked. Never switch clients or impersonate a browser to get around it (see P-003).
+  - **Encoding.** `python -I` ignores `PYTHONIOENCODING`, so use `-X utf8` on Windows.
+  - **Copyright.** Keep transcripts outside the vault, and paraphrase.
+- **Project standard?** Yes, for research.
+
+### P-014: Vet a GitHub library without running it
+- **What worked:**
+  1. Fetch unauthenticated REST metadata (`gh_meta.py`; 60 requests an hour, so stop early).
+  2. Score each repo /100 against a written rubric.
+  3. Shallow-clone only the top picks.
+  4. Read the LICENSE file (M-025).
+  5. Grep for red flags: install scripts, `curl | sh`, network calls.
+  6. Read the key sources.
+  7. Build the library modules into a test place with Rojo (31 modules built).
+- **Why:** It finds licence traps and broken layouts with no untrusted code executed.
+- **When to reuse:** Before adding any dependency.
+- **Limits:** A build proves layout, not behaviour; runtime tests in Studio still need the user's go-ahead.
+- **Project standard?** Yes.
+
+### P-015: Master guides that link instead of copying
+- **What worked:** Each guide is short and has the same parts:
+  1. An order of work.
+  2. Rules with an evidence label on each.
+  3. A small budget or checklist.
+  4. An "Apply to <project>" table with file and line references.
+
+  Depth stays in the existing notes, which the guide links ([[Roblox Development Intelligence - Master Index]]).
+- **Why:** No duplicate knowledge to drift. The evidence labels show what is official, sourced, observed or a guess. The apply table turns research into a work list.
+- **When to reuse:** Any new research area or project audit.
+- **Limits:** A guide goes stale when its linked notes change. Re-check its numbers against them when you update it.
 
 ## References
 

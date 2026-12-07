@@ -1,15 +1,15 @@
 # roblox-coding note index
 
-- [Code Performance and Optimization](<Code Performance and Optimization.md>) [stub] — **Stub — not researched yet.** Scope: MicroProfiler, Parallel Luau, pooling, frame budgets, memory.
-- [Coding MOC](<Coding MOC.md>) [researched] — Code architecture and genre systems. Data saving, networking, security and the coding reference route were researched against official documentation on 2026-11-02. Ten notes remain stubs; none of this
+- [Code Performance and Optimization](<Code Performance and Optimization.md>) [researched] — Measure first, then fix the biggest category. Most Roblox performance problems fall into three types:
+- [Coding MOC](<Coding MOC.md>) [researched] — Code architecture and genre systems. Data saving, networking, security and the coding reference route were researched against official documentation on 2026-11-02. Seven notes remain stubs; none of th
 - [Coding References](<Coding References.md>) [researched] — Start with the owning Roblox documentation and distinguish API research from working code. The sources below were opened during this batch on 2026-11-02. This is a curated reading route, not a library
 - [Combat Systems](<Combat Systems.md>) [stub] — **Stub — not researched yet.** Scope: Hitboxes, M1 combos, stuns and state machines, knockback, server validation with client feel.
 - [Data Saving and Player Profiles](<Data Saving and Player Profiles.md>) [researched] — Persistent profiles need explicit ownership, failure handling and recovery. This note summarizes official documentation checked on 2026-11-02 and proposes acceptance tests; no profile module was insta
 - [Fishing Systems](<Fishing Systems.md>) [stub] — **Stub — not researched yet.** Scope: Cast, bite and reel minigames.
 - [Networking and Remotes](<Networking and Remotes.md>) [researched] — Design each remote as a small, documented request across a trust boundary. The transport choice does not establish permission to change game state. Reviewed against official documentation on 2026-11-0
-- [Open Source Libraries](<Open Source Libraries.md>) [stub] — **Stub — not researched yet.** Scope: Curated list of community libraries with links and licenses.
+- [Open Source Libraries](<Open Source Libraries.md>) [researched] — A curated list of community libraries for Roblox, with licenses, and rules for vetting any library or free model before it goes into a game. Scores, evidence and the install recipe are in [[Roblox Git
 - [Pet Egg and Gacha Systems](<Pet Egg and Gacha Systems.md>) [stub] — **Stub — not researched yet.** Scope: Weighted RNG, pity, luck multipliers, hatching, pet following, rarity tiers.
-- [Project Architecture and Frameworks](<Project Architecture and Frameworks.md>) [stub] — **Stub — not researched yet.** Scope: Script architecture, module loaders, Rojo/Wally, roblox-ts, UI frameworks and ECS.
+- [Project Architecture and Frameworks](<Project Architecture and Frameworks.md>) [researched] — How to structure a Roblox codebase in 2026:
 - [Round-Based and Horror Systems](<Round-Based and Horror Systems.md>) [stub] — **Stub — not researched yet.** Scope: Lobby/intermission/round loops, role assignment, procedural rooms, AI chasers.
 - [Security and Anti-Exploit](<Security and Anti-Exploit.md>) [researched] — Treat client messages as requests for server-owned decisions. Validate before mutating shared state or relaying an effect. This note is researched guidance reviewed 2026-11-02; it is not a tested anti
 - [Steal and Base Systems](<Steal and Base Systems.md>) [stub] — **Stub — not researched yet.** Scope: Plots/bases, income per second, offline earnings, stealing/carrying, locks and defense timers.
@@ -570,3 +570,5 @@
 - [Skill - Roblox Performance Audit](<Skill - Roblox Performance Audit.md>) [unspecified, LihFolk] — **Skill file:** [skills/roblox-performance-audit/SKILL.md](../skills/roblox-performance-audit/SKILL.md) (folder name `roblox-performance-audit`)
 - [Skill - Roblox Secure Remotes](<Skill - Roblox Secure Remotes.md>) [unspecified, LihFolk] — **Skill file:** [skills/roblox-secure-remotes/SKILL.md](../skills/roblox-secure-remotes/SKILL.md) (folder name `roblox-secure-remotes`)
 - [Skill - Roblox System Builder](<Skill - Roblox System Builder.md>) [unspecified, LihFolk] — **Skill file:** [skills/roblox-system-builder/SKILL.md](../skills/roblox-system-builder/SKILL.md) (folder name `roblox-system-builder`)
+- [Roblox GitHub Repository Evaluations](<Roblox GitHub Repository Evaluations.md>) [researched] — 32 open-source Roblox repositories, scored out of 100 on nine criteria, with a recommended stack and install recipe.
+- [Roblox Engineering Guide](<Roblox Engineering Guide.md>) [researched] — How to set up, structure, secure, test and speed up Roblox code. It covers:

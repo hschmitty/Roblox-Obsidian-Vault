@@ -24,6 +24,7 @@ A reference library for making Roblox games with AI. The initial selection cover
 | ✨ VFX | [[VFX MOC]] | Top games' effects, particles/beams/trails, VFX packs, textures, VFX code |
 | 💻 Coding | [[Coding MOC]] | Architecture, data, networking, security, genre systems (combat, eggs, stealing, fishing, TD, horror, trading) |
 | 📈 Market research | [[Roblox - Market Intelligence Hub]] | Live market snapshot, emerging niches, top-game analysis, scored game concepts, MVP roadmap (2026-12) |
+| 🧭 Dev intelligence | [[Roblox Development Intelligence - Master Index]] | Top 20 videos, 32 scored repos, pass-market analysis, 6 master guides, 100-point scorecard, checklists, loop library (2026-12) |
 
 ## Visual reference library
 

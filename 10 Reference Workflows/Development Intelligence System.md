@@ -16,6 +16,7 @@ How Claude learns between Roblox projects. Claude's weights do not change, so "t
 | 3. Research | `01 Games/` profiles, [[Hit vs Average Roblox Games]], `13 Market Research/`, design notes in `02`–`09` | When designing a feature |
 | 4. Standards | [[Roblox Quality Standard]], [[Roblox Development Principles]], [[Capability Self-Assessment]] | When building and before calling anything done |
 | 5. Mechanical checks | In each project: emoji lint, `audit_upright`, `audit_mess`, the `[budget]` line | Before syncing and after every import |
+| 6. Master guides and scorecard | [[Roblox Development Intelligence - Master Index]]: six master guides, [[Roblox Game Quality Scorecard]] (100 points), [[Development Checklists]] | When planning a game, at each milestone and before launch |
 
 ## Workflow for every feature
 

@@ -29,6 +29,9 @@ Map of the `02 Game Design/` folder: what makes top Roblox games spread, loop, r
 
 | Note | One-line description |
 |---|---|
+| [[Monetization Master Guide]] | Rules, observed pass-market data, catalog design, offers without pressure, secure receipt code (2026-12) |
+| [[Hooks Retention and Replayability Master Guide]] | Retention stack, hooks, loop layers, replay sources, social reasons, measuring (2026-12) |
+| [[Original Gameplay Loop Concepts]] | Eleven loop archetypes with every slot filled, an index of the vault's concepts, five new concepts (2026-12) |
 | [[What Makes a Roblox Game Go Viral]] | Eight viral levers plus case studies of Grow a Garden, Steal a Brainrot, Steal An Egg, 99 Nights, Doors, Dress To Impress, Adopt Me |
 | [[Core Gameplay Loops]] | Three nested loops, per-genre diagrams, compulsion mechanics and their limits |
 | [[Steal and Collect Tycoon Formula]] | Buy/hatch -> earn -> upgrade -> steal/defend -> rebirth, with a rarity table and risks |

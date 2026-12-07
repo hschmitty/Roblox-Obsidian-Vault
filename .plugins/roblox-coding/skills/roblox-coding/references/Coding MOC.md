@@ -7,19 +7,21 @@ status: researched
 
 # Coding MOC
 
-Code architecture and genre systems. Data saving, networking, security and the coding reference route were researched against official documentation on 2026-11-02. Ten notes remain stubs; none of this research establishes a tested implementation. Luau reference examples already live in [[UI Implementation in Luau]], [[Animation Implementation in Luau]], [[Audio Implementation in Luau]] and [[VFX Implementation in Luau]].
+Code architecture and genre systems. Data saving, networking, security and the coding reference route were researched against official documentation on 2026-11-02. Seven notes remain stubs; none of this research establishes a tested implementation. Luau reference examples already live in [[UI Implementation in Luau]], [[Animation Implementation in Luau]], [[Audio Implementation in Luau]] and [[VFX Implementation in Luau]].
+
+Master guide: [[Roblox Engineering Guide]] covers tooling, architecture, security, the order of performance fixes and testing. Library scores are in [[Roblox GitHub Repository Evaluations]].
 
 | Note | Status |
 |---|---|
-| [[Code Performance and Optimization]] | stub |
+| [[Code Performance and Optimization]] | researched |
 | [[Coding References]] | researched |
 | [[Combat Systems]] | stub |
 | [[Data Saving and Player Profiles]] | researched |
 | [[Fishing Systems]] | stub |
 | [[Networking and Remotes]] | researched |
-| [[Open Source Libraries]] | stub |
+| [[Open Source Libraries]] | researched |
 | [[Pet Egg and Gacha Systems]] | stub |
-| [[Project Architecture and Frameworks]] | stub |
+| [[Project Architecture and Frameworks]] | researched |
 | [[Round-Based and Horror Systems]] | stub |
 | [[Security and Anti-Exploit]] | researched |
 | [[Steal and Base Systems]] | stub |

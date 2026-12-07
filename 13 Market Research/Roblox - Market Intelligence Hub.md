@@ -62,7 +62,7 @@ Central map for Roblox market research: what is big, what is rising, which niche
 
 ## Related vault notes
 
-[[Games MOC]] · [[Top Games Chart 2026-11-02]] · `12 GunRNG Vault/Lessons/Market Research 2026-12` (third-party revenue sources) · [[Roblox Discovery Algorithm and Metrics]] · [[What Makes a Roblox Game Go Viral]] · [[Genre Playbooks]] · [[Monetization Patterns]] · [[Thumbnails Icons and Titles]] · [[Media Attribution and Reuse]]
+[[Games MOC]] · [[Top Games Chart 2026-11-02]] · `12 GunRNG Vault/Lessons/Market Research 2026-12` (third-party revenue sources) · [[Roblox Discovery Algorithm and Metrics]] · [[What Makes a Roblox Game Go Viral]] · [[Genre Playbooks]] · [[Monetization Patterns]] · [[Thumbnails Icons and Titles]] · [[Media Attribution and Reuse]] · [[Game Pass Market Analysis 2026-12]] · [[Monetization Master Guide]]
 
 ## Sources
 

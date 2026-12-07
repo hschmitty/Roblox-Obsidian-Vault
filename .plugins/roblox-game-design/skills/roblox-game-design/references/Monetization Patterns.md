@@ -127,4 +127,4 @@ Faucets/sinks: use a separate event currency; estimate event EV before launch (t
 - [Dress to Impress (Wikipedia)](https://en.wikipedia.org/wiki/Dress_to_Impress_(video_game)) — encyclopedia · monetization
 - [List of Roblox games (Wikipedia)](https://en.wikipedia.org/wiki/List_of_Roblox_games) — encyclopedia · monetization examples
 
-Links: [[Game Design MOC]] · [[00 Home]]
+Links: [[Game Design MOC]] · [[Monetization Master Guide]] · [[Game Pass Market Analysis 2026-12]] · [[00 Home]]

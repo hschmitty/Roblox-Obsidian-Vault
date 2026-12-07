@@ -10,6 +10,7 @@ status: researched
 Map of content for `04 UI and GUI/`. Start with [[Roblox Top 30 UI Study 2026-11-19]] and [[Roblox Top 50 UI Study Ranks 31-50 2026-11-19]] for gameplay captures and [[Roblox UI Patterns from the Top 30]] to turn the observations into an original interface.
 
 ## Notes
+- [[UI UX and UFX Master Guide]]: order of work, UX rules, UI engineering, the UFX feedback table and a screen checklist (2026-12)
 - [[Roblox Top 30 UI Study 2026-11-19]] — 30 linked gameplay screens, with layout, proportional size, color and a design takeaway per game
 - [[Roblox UI Patterns from the Top 30]] — comparisons by player task, a brief workflow and a Hollow Grand example
 - [[Roblox Top 50 UI Study Ranks 31-50 2026-11-19]] — 20 more chart games (ranks 31–50 and next titles), same per-screen format
