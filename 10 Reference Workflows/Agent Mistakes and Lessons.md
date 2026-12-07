@@ -213,6 +213,51 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **Related files:** Clean the Party! `tools/audit_touch.luau`, `CLEAN_THE_PARTY_MISTAKE_LOG.md` CTP-081 and CTP-083.
 - **Status:** Resolved
 
+### M-019: Fixed a tool bug in the one tool that failed, not in its siblings
+- **Date:** 2026-12-06
+- **Project:** Clean the Party!
+- **Category:** Studio, QA
+- **Task:** Patch a 275k-character client script into Studio with `patch_studio.py`.
+- **What happened:** The write failed with "Provided string length (274852) is greater than or equal to max length (200000)". The same limit had already been fixed in `make_patch.py`, but not in `patch_studio.py` or `sync_full.py`, which write Source the same way.
+- **Root cause:** The first fix treated the failing tool as the bug, when the bug was in the operation all three tools share.
+- **Previous assumption / failed approach:** Fix the tool that broke.
+- **Correct understanding / correct approach:** Grep every tool for the same operation (`grep -n "Source = " tools/*.py`) and fix them together.
+- **Solution:** Each writer uses `Source` under 200k characters and `ScriptEditorService:UpdateSourceAsync(script, function() return src end)` above it.
+- **Prevention rule:** Seen twice: a tooling fix is not done until a grep shows every tool doing the same thing has it.
+- **Reusable knowledge:** Setting `Script.Source` stops at 200,000 characters; `UpdateSourceAsync` from plugin context takes larger sources.
+- **Related files:** Clean the Party! `tools/make_patch.py`, `tools/patch_studio.py`, `tools/sync_full.py`, `CLEAN_THE_PARTY_MISTAKE_LOG.md` CTP-085.
+- **Status:** Resolved
+
+### M-020: Debugged a black world that was a minimized Studio window
+- **Date:** 2026-12-06
+- **Project:** Clean the Party!
+- **Category:** Studio, QA
+- **Task:** Screenshot the map during a playtest.
+- **What happened:** `screen_capture` returned the full HUD over a black screen, twice (the first time I moved on without finding out why). Probes of the camera, Lighting and full-screen GUI were all normal.
+- **Root cause:** Studio was minimized. A minimized Studio stops drawing the 3D view, but the MCP capture still draws the GUI layer.
+- **Previous assumption / failed approach:** A black world means a game bug (lighting, streaming or a cover frame).
+- **Correct understanding / correct approach:** Check the window first: a desktop screenshot showed no Studio window on either monitor, and restoring it from the taskbar fixed every capture.
+- **Solution:** Restore the window, then capture.
+- **Prevention rule:** Seen twice: HUD over black in a capture means take a desktop screenshot before any game debugging.
+- **Reusable knowledge:** MCP captures depend on the Studio window being drawn; minimized or occluded windows give misleading images.
+- **Related files:** Clean the Party! `CLEAN_THE_PARTY_MISTAKE_LOG.md` CTP-086.
+- **Status:** Resolved
+
+### M-021: A new full-screen moment printed its title over the HUD
+- **Date:** 2026-12-06
+- **Project:** Clean the Party!
+- **Category:** UI, QA
+- **Task:** A hatch animation (a 3D present that shakes, opens and lets the pet out) before the pet cards.
+- **What happened:** The reveal's title printed over the tutorial card on desktop. On a Galaxy A06 the reveal filled the screen's height, so the title sat on the coin bar and its hint on the bag bar. It was the second overlay that ignored what was already on screen (the first was a level-up banner landing on the pet card, a timing miss).
+- **Root cause:** Checked the overlay's own pieces, not what lies under its title and footer rows in the states a player is in (tutorial phase, phone).
+- **Previous assumption / failed approach:** A dark backdrop makes whatever is under it not matter.
+- **Correct understanding / correct approach:** A 35% backdrop still shows text through it. Hide the HUD pieces in those rows while the moment runs and restore them through their own refresh functions, so their other show/hide rules still hold.
+- **Solution:** The tutorial card, coin bar, day lines and bottom bars hide while the backdrop exists, driven by `ChildAdded`/`ChildRemoved` on the ScreenGui.
+- **Prevention rule:** Seen twice: before shipping any overlay, look at its title and footer rows on the tutorial-phase screen and on the smallest phone.
+- **Reusable knowledge:** Restore hidden HUD through the code that owns each piece, not from a saved table of Visible values, so its other show/hide rules (open panels, banners) still hold.
+- **Related files:** Clean the Party! `src/client/UI.luau` (hatch reveal, `refreshTutCard`, `bottomHud`), `CLEAN_THE_PARTY_MISTAKE_LOG.md` CTP-075 and CTP-087.
+- **Status:** Resolved
+
 <!-- Template
 ### M-00X: short title
 - **Date:**
@@ -298,6 +343,18 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **Why:** Audits check layout and code paths. They don't ask "is this number sane at this moment" or "what does one careless tap cost".
 - **When to reuse:** Before every launch, and after any economy or reward change. Check rewards at the start, middle and late game.
 - **Limits:** It is still me playing, not real players: fun and retention stay capped at 6.
+
+### P-011: Review an animation from a recording's frame sheet
+- **What worked:** `video_capture` start, trigger the moment, stop, then lay out time-stamped frames from the mp4 with OpenCV (Clean the Party! `tools/video_sheet.py`, which finds the stretch where a backdrop darkens the screen). Three recordings checked a 2-second hatch animation beat by beat (drop, shakes, lid, pet, cards) on desktop and on a phone simulator, and caught a title overlapping the HUD.
+- **Why:** Tool calls are seconds apart, so single captures miss a 2 s animation. The frame sheet shows every beat in one image.
+- **When to reuse:** Any tween or 3D animation under about 10 s: hatches, level-ups, purchases, transitions.
+- **Limits:** The recording includes the latency of the calls around it; anchor times to a visible event (here the backdrop), not to the call.
+
+### P-012: Test client visuals with a crafted remote payload
+- **What worked:** From the Server datamodel, fire the real client remote with a hand-picked payload (Clean the Party!: `HatchResult:FireClient(plr, { present = "gem", pets = {...} })`). It showed a triple hatch, a ball pet with a face overlay, a Secret and the gem box in a few minutes, with no purchase and no save change.
+- **Why:** Real rolls rarely give the edge cases, and buying costs saved currency.
+- **When to reuse:** Any client-only presentation driven by one server event (rewards, hatches, unlock reveals).
+- **Limits:** It skips the server path (cost, odds, saving); test that separately with a real purchase.
 
 ## References
 
