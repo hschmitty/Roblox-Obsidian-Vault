@@ -258,6 +258,51 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **Related files:** Clean the Party! `src/client/UI.luau` (hatch reveal, `refreshTutCard`, `bottomHud`), `CLEAN_THE_PARTY_MISTAKE_LOG.md` CTP-075 and CTP-087.
 - **Status:** Resolved
 
+### M-022: A setting was read everywhere and set nowhere
+- **Date:** 2026-12-06
+- **Project:** Clean the Party!
+- **Category:** UI, Luau
+- **Task:** Test the hatch's Reduced Motion path.
+- **What happened:** A Reduced Motion flag gated the hatch's drop and shakes, pet bursts, spinning props and the dance floor, about 25 reads in three modules. Its only writes were the `= false` defaults, so no player could turn it on and the calm path had never run.
+- **Root cause:** I built the readers of a setting and never its writer. Every effect's review passed because each one did respect the flag.
+- **Previous assumption / failed approach:** An effect that checks the flag means the feature exists.
+- **Correct understanding / correct approach:** A setting is a writer (a UI control or a platform default), storage and readers. Check all three.
+- **Solution:** A Settings row saved on the server, defaulting to Roblox's own `GuiService.ReducedMotionEnabled` when unset, and applied to both modules with the state.
+- **Prevention rule:** For each flag a feature reads, grep for its assignment. A flag set only by its default is dead.
+- **Reusable knowledge:** On Roblox, `GuiService.ReducedMotionEnabled` is readable from a LocalScript; `UserGameSettings().ReducedMotion` is not (capability error).
+- **Related files:** Clean the Party! `src/client/UI.luau` (Settings row, state apply), `src/client/WorldFX.luau`, `CLEAN_THE_PARTY_MISTAKE_LOG.md` CTP-088.
+- **Status:** Resolved
+
+### M-023: A tutorial-gated menu hid what the player got out of order
+- **Date:** 2026-12-06
+- **Project:** Clean the Party!
+- **Category:** UI, retention
+- **Task:** A real present purchase, end to end.
+- **What happened:** A player on tutorial step 1 opened a present. The pet was saved, equipped and followed them, but the Pets button stayed hidden until the tutorial ended.
+- **Root cause:** Menu unlocks keyed only on the tutorial step assume players follow its order; the present stands work at any time. Earlier tests used a finished save or a crafted payload, which never hit the gate.
+- **Previous assumption / failed approach:** New players do things in tutorial order.
+- **Correct understanding / correct approach:** Unlock a menu on what the player has as well as on the step: owning a pet shows Pets.
+- **Solution:** Pets unlocks once a pet is owned, held until the hatch reveal closes, then announced with the usual "New" toast.
+- **Prevention rule:** List what a player can get outside the tutorial order (shops, gifts, codes, prizes) and check each has a way in. Test real purchases as a fresh player.
+- **Reusable knowledge:** Hold an unlock toast until a full-screen moment closes (see M-021).
+- **Related files:** Clean the Party! `src/client/UI.luau` (`refreshMenuUnlocks`), `CLEAN_THE_PARTY_MISTAKE_LOG.md` CTP-089.
+- **Status:** Resolved
+
+### M-024: A debug setter didn't replicate, and a working feature looked broken
+- **Date:** 2026-12-06
+- **Project:** Clean the Party!
+- **Category:** QA, Studio
+- **Task:** Check that Reduced Motion stops the spinning props.
+- **What happened:** After a Studio-only debug call set the save's setting, a 1 s sample still showed a prop spinning. The client only heard of the change at the next 5 s state resend.
+- **Root cause:** The debug setter wrote server data without the dirty mark gameplay writes use. I had trusted it because an earlier change seemed to appear at once; that was the periodic resend.
+- **Previous assumption / failed approach:** A debug write is live on the client immediately.
+- **Correct understanding / correct approach:** Debug writes go through the same replication step as gameplay writes, and a probe confirms the client received the change before judging the feature.
+- **Solution:** The setter now marks the session dirty; the real remote path confirmed the feature works.
+- **Prevention rule:** Same class as M-004, M-010 and M-015: before calling a feature broken, prove the test's input reached it (click landed, state arrived, prompt on screen).
+- **Reusable knowledge:** Log replicated-state arrival times on the client when testing server-driven settings.
+- **Related files:** Clean the Party! `src/server/Main.server.luau` (CTPDebug), `CLEAN_THE_PARTY_MISTAKE_LOG.md` CTP-090.
+- **Status:** Resolved
+
 <!-- Template
 ### M-00X: short title
 - **Date:**
