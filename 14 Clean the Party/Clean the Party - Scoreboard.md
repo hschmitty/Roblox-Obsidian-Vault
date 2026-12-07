@@ -44,7 +44,7 @@ Columns: Functionality, Visual quality, User experience, Performance, Reliabilit
 | Store-page icon | n/a | 4 | n/a | n/a | n/a | 4 | 4 | Side by side: one large subject (good), but a washed-out background and flat lighting |
 | Store-page thumbnail | n/a | 3 | n/a | n/a | n/a | 3 | 3 | Side by side: no action, no big number or title, a flat sand background, and the old bevelled truck |
 | Robux products and passes | 1 | p | p | n/a | p | p | p | Every id is 0, so the Gems and Deals tabs are hidden |
-| Hatch: the present opens (2026-12-06) | 6 | 6 | 6 | p | p | 6 | 6 | Tested: recordings of a single Rare, a triple gem with a Legendary ball pet, and an A06 triple with a Secret; HUD hidden during it and restored after. Not tested: tap-skip, Reduced Motion, phone frame rate. Sound beats wired, unheard |
+| Hatch: the present opens (2026-12-06) | 6 | 6 | 6 | p | p | 6 | 6 | Tested: recordings of a single Rare, a triple gem with a Legendary ball pet, and an A06 triple with a Secret; HUD hidden during it and restored after. A tap 0.27 s into the opening skipped to the cards; a tap 1.2 s after the cards closed them (in-game sampler log). Not tested: Reduced Motion, phone frame rate. Sound beats wired, unheard |
 | Studs on every block (2026-12-06) | 6 | 6 | n/a | p | p | 6 | 6 | Tested: 16,021 textures; no plain part 0.3 studs or wider except neon, glass and see-through by design; captures of Rooms 1–2. Not tested: low-end phone cost, streaming back in |
 
 No feature is "done": every category needs evidence and a 6 or higher.
