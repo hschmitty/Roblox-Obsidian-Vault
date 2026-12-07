@@ -14,7 +14,7 @@ Every improvement for Clean the Party that the December 2026 Roblox Development 
 - the place in the code;
 - the guide that explains it.
 
-**Nothing here has been applied.** The game's code was read on 2026-12-06 and not changed. The order follows the current work order (UI and look first, then core gameplay), with safety items first because they protect players' Robux.
+**Applied so far: P1 items 1, 2, 4 and 5 (2026-12-07, project commit 294d171, project log CTP-091). Item 3 is blocked, and nothing else has been applied.** The game's code was read on 2026-12-06. The order follows the current work order (UI and look first, then core gameplay), with safety items first because they protect players' Robux.
 
 What was already reviewed is not repeated here:
 
@@ -30,13 +30,15 @@ This is a conversion of the latest [[Clean the Party - Scoreboard]] evidence (re
 | Core Gameplay | 15 | Gameplay 6 (Tested full loop; fun is a Hypothesis, capped at 6), Originality 5 (Hypothesis) | 5.5 | 8 |
 | Replayability & Retention | 15 | Progression 5 (Tested systems, Simulated pacing); no retention data | 5 | 7.5 |
 | UI/UX/UFX | 15 | UI/UX 7 (Tested on desktop and the Galaxy A06; no benchmark, so capped at 7) | 7 | 10.5 |
-| Monetization & Economy | 10 | Catalog in the loop 6 (Observed: 10 products and 7 passes live). Fair presentation 6 (Tested: gate Q6 yes, offer cooldowns, a 24-hour starter window). Receipts 6 (Tested with made-up receipts through the real handler; real DataStore and concurrent duplicates pending). Economy 5 (wheel priced against upgrades; pacing only simulated) | 5.75 | 5.5 |
+| Monetization & Economy | 10 | Catalog in the loop 6 (Observed: 10 products and 7 passes live). Fair presentation 6 (Tested: gate Q6 yes, offer cooldowns, a 24-hour starter window). Receipts 6 (Tested through the real handler: made-up receipts, and since 2026-12-07 also overlapping duplicates, failed saves, a rejoin, a purchase during leave and the real test-purchase dialog. Real DataStore pending; capped at 6 without real players). Economy 5 (wheel priced against upgrades; pacing only simulated) | 5.75 | 5.5 |
 | Models & Visual Quality | 10 | Visuals 7 (Tested: voxel pass, all 10 rooms walked; capped at 7) | 7 | 7 |
 | Audio & Animations | 10 | Sound 6 (Observed by probes, not heard in context). Mute test 6 (Observed: every SFX has a visual). Hatch animation 6 (Tested by recording) | 6 | 6 |
 | Scripting & Architecture | 10 | Technical quality 6 (Tested; real saving and 2+ players pending) | 6 | 6 |
 | Performance & Optimization | 10 | Performance 5 (Tested by one probe; no phone frame rate or memory run) | 5 | 5 |
 | Onboarding & First Impressions | 5 | Click appeal 3 (thumbnail 3, icon 4, side by side, 2026-12-05). First 10 seconds 6 (Tested). Funnel pending | 4 (mean 4.5, capped at weakest + 1) | 2 |
 | **Total** | **100** | | | **57.5; gate failed** (Q4, Q5 and Q8 unverified) |
+
+Update, 2026-12-07: the P1 tests changed the evidence for Receipts and Technical quality but not their scores. Real DataStore saving and a 2-player test are still pending, and monetization stays capped at 6 without real players, so the total is unchanged at 57.5.
 
 **How to read it.** 57.5 sits below the pre-launch ceiling of about 66 that the caps allow. The fastest real gains are:
 - the store-page thumbnail and icon (the weakest criterion, 3);
@@ -51,11 +53,13 @@ Fun and retention cannot pass 6 until real players have played.
 
 | # | Improvement | Why | Evidence | Where | Guide |
 |---|---|---|---|---|---|
-| 1 | Add an in-flight guard to `GrantReceipt` (a duplicate call during a save answers "retry"), and replace the whole-data rollback with save retries | A concurrent duplicate can be answered "granted" before the save lands. The rollback also erases coins earned during the save | *Hypothesis* (code reading, not reproduced) | `src/server/Services/PlayerData.luau:278-305` | [[Monetization Master Guide]] §6.1, §8 |
-| 2 | Run the receipt tests not yet done: a concurrent duplicate, an unknown product, leaving mid-purchase, DataStore down, and a real purchase dialog. Done already (2026-12-05): all 10 products grant once and a repeated PurchaseId grants nothing, using made-up receipts through the real handler | Real-money paths are only partly tested | Tested in part · Pending | `ShopService.luau`, `PlayerData.luau` | [[Monetization Master Guide]] §6.4 |
-| 3 | Verify saving in a live test with Studio API access on | Saving fell back to an in-memory store in Studio (scoreboard, 2026-12-05) | Observed | Game Settings → Security | [[Development Checklists]] |
-| 4 | Switch `GetProductInfo` to `GetProductInfoAsync` | The old call is deprecated; prices can differ per player | Source-backed | `UI.luau:1208`, `ShopShowroom.luau:724` | [[Monetization Master Guide]] §2 |
-| 5 | Put the project under git and commit before the next big change | The folder is not a repository, so changes can't be diffed or undone | Observed | Project root | [[Roblox Engineering Guide]] §1 |
+| 1 | Add an in-flight guard to `GrantReceipt` (a duplicate call during a save answers "retry"), and replace the whole-data rollback with save retries | A concurrent duplicate can be answered "granted" before the save lands. The rollback also erases coins earned during the save | **Done 2026-12-07** · *Tested* in Studio on the in-memory store: an overlapping call answered "retry" at 0.0 s, and a failed save kept both the grant and the coins earned meanwhile. It was a *Hypothesis* from code reading | `PlayerData.luau` `GrantReceipt` and `Save` (commit 294d171) | [[Monetization Master Guide]] §6.1, §8 |
+| 2 | Run the receipt tests not yet done: a concurrent duplicate, an unknown product, leaving mid-purchase, DataStore down, and a real purchase dialog. Done already (2026-12-05): all 10 products grant once and a repeated PurchaseId grants nothing, using made-up receipts through the real handler | Real-money paths are only partly tested | **Done 2026-12-07** · *Tested* (in-memory store): every case listed, with "DataStore down" stood in for by forced save failures. Also tested: Server Party effects run once, and a grant survives a rejoin. Each purchase granted once (project log CTP-091) | `ShopService.luau`, `PlayerData.luau` | [[Monetization Master Guide]] §6.4 |
+| 3 | Verify saving in a live test with Studio API access on | Saving fell back to an in-memory store in Studio (scoreboard, 2026-12-05) | **Blocked** · *Observed* again 2026-12-07 ("Studio access to APIs is not allowed"). The owner must turn on Enable Studio Access to API Services | Game Settings → Security | [[Development Checklists]] |
+| 4 | Switch `GetProductInfo` to `GetProductInfoAsync` | The old call is deprecated; prices can differ per player | **Done 2026-12-07** · *Tested*: the R$ Store shows 27 / 117 / 225 / 450 R$ and the Starter 144 → 72 R$, with no "?" placeholders | `UI.luau` `price()`, `ShopShowroom.luau` `productPrice()` | [[Monetization Master Guide]] §2 |
+| 5 | Put the project under git and commit before the next big change | The folder is not a repository, so changes can't be diffed or undone | **Done 2026-12-07** · *Observed*: local repository, baseline commit 8b65382, P1 commit 294d171. No remote; images, screenshots and build output are ignored | Project root | [[Roblox Engineering Guide]] §1 |
+
+Still untested for P1: saving to the real DataStore (item 3), two servers or a session-lock handover, and Roblox's real retry timing for `NotProcessedYet`.
 
 ### P2 · Performance before launch
 

@@ -130,7 +130,7 @@ Rules:
 - **One callback.** Exactly one server script sets `MarketplaceService.ProcessReceipt`, once.
 - **Grant only after saving.** Return `PurchaseGranted` only after the save that contains the grant has reached the DataStore. Otherwise return `NotProcessedYet`; Roblox calls again later, including when the player rejoins.
 - **Deduplicate by `PurchaseId`.** It is unique per purchase and stays the same across retries. Store it in the same save as the grant.
-- **Block concurrent calls for the same purchase.** Never answer twice at once for the same `PurchaseId`. Without an in-flight guard, a second call can see the ID in memory and return `PurchaseGranted` while the first call's save is still pending (*Hypothesis*: rare; found by reading Clean the Party's `PlayerData.luau`, see §8).
+- **Block concurrent calls for the same purchase.** Never answer twice at once for the same `PurchaseId`. Without an in-flight guard, a second call can see the ID in memory and return `PurchaseGranted` while the first call's save is still pending. This was found by reading Clean the Party's `PlayerData.luau`, and how often it happens in live games is unknown. Clean the Party's guard was added on 2026-12-07 and *Tested* in Studio: an overlapping call answered `NotProcessedYet` at 0.0 s (see §8).
 - **Unknown products.** An unknown `ProductId` returns `NotProcessedYet` with a warning, never `PurchaseGranted`.
 - **Grant functions** change `profile.Data` only, do not yield, and must not be able to fail after their first change. A grant that fails halfway would be repeated on retry.
 - **Analytics** are logged after the save is confirmed, outside the grant function.
@@ -348,16 +348,25 @@ This compares Clean the Party's catalog (`src/shared/Config.luau`, read 2026-12-
 | Developer products | Gems 29 / 129 / 249 / 499, boosts 49, server party 99, spins 49, starter pack 79 / 159 | Not visible | Built into the loop, matching the rule |
 | Paid random items | 3 spins. Odds printed on every wheel slice (`UI.luau:1231`) and on each present odds row (`UI.luau:2414`) | Required by policy | Fits. `PolicyService` fails closed (`ShopService.luau:63`, `Runtime.luau:28`) |
 | Starter offer | Half price for 24 hours, never re-armed | Fairness guidance | Fits |
-| Price reads | `GetProductInfo` in `UI.luau:1208` and `ShopShowroom.luau:724` | `GetProductInfoAsync` is current | Switch (small change) |
-| Receipts | Saved before `PurchaseGranted`, with an in-memory dedupe | PurchaseId cache plus in-flight guard | Add the guard (below) |
+| Price reads | `GetProductInfoAsync` since 2026-12-07 (`UI.luau` `price()`, `ShopShowroom.luau` `productPrice()`) | `GetProductInfoAsync` is current | Fits. *Tested*: the store shows live prices |
+| Receipts | Since 2026-12-07: confirmed only from a stored save; each PurchaseId locked while it saves; no rollback; a saved mark runs after-purchase effects once | PurchaseId cache plus in-flight guard | Fits. *Tested* in Studio on the in-memory store; the real DataStore is pending (below) |
 
-Receipt detail in `src/server/Services/PlayerData.luau`, from reading the code only (*Hypothesis*: not reproduced):
+Live prices seen in Studio on 2026-12-07, on the owner's test account (*Observed*, cause unknown):
+
+- gems 27 / 117 / 225 / 450;
+- starter pack 72 / 144.
+
+These are about 10% below the `Config.luau` comment prices in the table, so "all end in 9" may not hold for every player. Either the dashboard prices changed, or Roblox showed this account adjusted prices. Check the Creator Dashboard.
+
+Receipt detail in `src/server/Services/PlayerData.luau` before the 2026-12-07 fix, from reading the code only (*Hypothesis*: not reproduced):
 
 - **Concurrent duplicate.** `GrantReceipt` (line 278) answers `"already"` as soon as the ID is in memory (line 284), even while the first call's save (line 295) is still running. A concurrent duplicate call could return `PurchaseGranted` before the save succeeds. If that save then fails, the purchase is closed but not stored.
 - **Rollback wipes coins.** On a failed save, the rollback (lines 299–304) restores a copy of the data taken before the save started. That would also erase any coins the player earned while the save was running.
-- **Suggested fix:**
-  1. Mark the ID as pending while saving, and have duplicates answer `"retry"`.
-  2. Instead of rolling back, keep the grant and the ID in the data and retry the save until it is confirmed (the §6.1 pattern).
+- **Fix applied 2026-12-07** (project commit 294d171, project log CTP-091). Each step was *Tested* in Studio play through the real handler, on the in-memory store:
+  1. The ID is locked while its save runs, and duplicates answer `"retry"`. *Tested*: an overlapping call answered `NotProcessedYet` at 0.0 s, and the gems were granted once.
+  2. No rollback. The grant and the ID stay in the data, and only a stored save confirms the purchase (`savedIds`, the §6.1 pattern). *Tested*: during a forced save failure, coins earned in the meantime survived. Roblox's next call confirmed the purchase with no second grant.
+  3. A saved `fresh` mark runs the effects that live outside the save (thank-you toast, analytics, Server Party) once, on the first call that finds the purchase stored. *Tested*: the Server Party started once, and a grant stored by the leave save was confirmed once in the next session.
+- **Not tested:** the real DataStore (Studio API access is off), two servers, and Roblox's real retry timing.
 
 The full list of improvements is in [[Clean the Party - Research-Backed Improvements]].
 

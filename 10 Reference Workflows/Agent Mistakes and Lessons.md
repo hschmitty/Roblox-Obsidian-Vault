@@ -523,6 +523,24 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **When to reuse:** Any new research area or project audit.
 - **Limits:** A guide goes stale when its linked notes change. Re-check its numbers against them when you update it.
 
+### P-016: Fault hooks for purchase-safety tests in Studio
+- **What worked:** Two Studio-only switches in the save layer: fail the next N save attempts, and wait S seconds before each attempt. A Studio-only bindable exposes them (Clean the Party!: `ShopDebug` `FailSaves`, `SaveDelay`, `RawReceipt`, `ReceiptState`), next to a real leave-and-rejoin hook (`CTPDebug Rejoin`), as in P-005. Together they ran every `ProcessReceipt` edge case through the real handler without real money:
+  - an overlapping duplicate (two `task.spawn` calls under a slow save);
+  - a failed save while the player kept earning;
+  - after-purchase effects running once;
+  - a grant surviving a rejoin;
+  - a purchase arriving during the leave save;
+  - an unknown product and an absent player.
+
+  To prove an effect ran exactly once, count the analytics console lines and read the effect's attribute.
+- **Why:** Studio's in-memory store never yields, so races and DataStore outages can't happen there on their own. The hooks make them happen on demand.
+- **When to reuse:** Any game with developer products or saves (Roll & Reload, future projects).
+- **Limits:**
+  - Guard the hooks with `RunService:IsStudio()`, and reset them in a `pcall`-wrapped test.
+  - The autosave uses up failure counts too, so keep tests short.
+  - It does not replace a real-DataStore test with Studio API access on, or a 2-server test.
+- **Project standard?** Yes, for Clean the Party! (project log CTP-091)
+
 ## References
 
 - `AGENTS.md` (vault rules) and the game-knowledge skill: folder rules and the note-creation workflow.

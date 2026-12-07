@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.6.1 — Clean the Party purchase safety applied — 2026-12-07
+
+- `14 Clean the Party`: P1 items 1, 2, 4 and 5 of Research-Backed Improvements are done and tested in Studio on the in-memory store. These are the in-flight receipt guard with no whole-save rollback, the receipt edge-case tests, `GetProductInfoAsync`, and git. Item 3 (a real DataStore save) is blocked until Studio API access is on.
+- Scoreboard: purchase-safety re-score. No category moves, and the 100-point total stays 57.5.
+- Monetization Master Guide: the in-flight-guard rule and the §8 Clean the Party rows now record the applied, tested fix. §8 also notes live prices seen at about 10% below the config comments (cause unknown).
+- Agent pattern P-016: fault hooks for purchase-safety tests in Studio.
+
 ## v2.6.0 — Roblox Development Intelligence — 2026-12-07
 
 - New section `16 Roblox Development Intelligence`, with a master index and a README and methodology note. It contains:

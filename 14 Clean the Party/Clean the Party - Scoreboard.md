@@ -164,6 +164,25 @@ Category average: 5.4 before the fixes, 5.8 now (not rounded up). Overall stays 
 
 Ages (my walkthroughs, not real players; fun capped at 6): age 5 **6** (bright, simple, pets and the wheel; can't read the quest and level panels; the one-tap rebirth wipe was the big danger and is fixed), age 10 **5** (the familiar simulator loop works, but there is no trading, codes or leaderboard and the long room grind is solo), age 16 **4** (honest prices and no pop-ups, but a standard clean-and-sell loop with no skill or competition).
 
+## Re-score: purchase safety (2026-12-07)
+
+The P1 items of [[Clean the Party - Research-Backed Improvements]] were applied (project commit 294d171, project log CTP-091). All tests ran through the real handler in Studio play, on the in-memory store, because Studio API access is off:
+
+- A purchase still being saved is locked, so an overlapping call answered "retry" at 0.0 s.
+- A failed save no longer rolls the whole save back: coins earned during the save stayed at 4242, and the grant was kept and confirmed once on Roblox's next call.
+- Server Party effects run once (600 s, not 1200).
+- A grant survives a rejoin, and a purchase arriving during the leave save was granted once in the next session.
+- An unknown product and an absent player both answered "retry".
+- Prices come from `GetProductInfoAsync`: 27 / 117 / 225 / 450 R$, and the Starter 144 → 72 R$.
+- A real Studio test-purchase dialog granted once.
+
+| Category | Previous | Current | Evidence label | Evidence |
+|---|---|---|---|---|
+| Technical quality | 6 | 6 | Tested (purchase paths, in-memory store) · Pending (real save, multiplayer) | Purchase concurrency and failure paths are now tested, but the reasons it was held at 6 remain: no real DataStore save and no 2+ player test |
+| Robux products and passes (feature row) | Reliability 6 | Reliability 6 | Tested · Pending (real DataStore) | It reaches 7 only once a real save confirms a grant and its receipt. Monetization stays capped at 6 without real players |
+
+No category moves; the overall stays **5**, and the 100-point total stays 57.5.
+
 ## History
 
 | Date | Milestone | Overall | What changed |
@@ -175,6 +194,7 @@ Ages (my walkthroughs, not real players; fun capped at 6): age 5 **6** (bright, 
 | 2026-12-06 | Full playthrough, 13 fixes, ages 5/10/16 | 5 (average 5.8) | Gameplay 5→6, Overall polish 5→6; a one-tap rebirth wipe and an overpaying wheel fixed; phone audit gains a thumbstick check |
 | 2026-12-06 (night) | Hatch animation and studs on every surface | 5 (average 5.8) | Two feature rows added (6s, phone cost pending). No category moves: Visuals stays at its cap of 7 until a side-by-side benchmark. Lessons CTP-085 to CTP-087 |
 | 2026-12-06 (late night) | Reduced Motion switch, real present purchases | 5 (average 5.8) | Reduced Motion can now be turned on (Settings, or Roblox's own setting); both hatch paths bought for real; Pets button for mid-tutorial hatches. No category moves. Lessons CTP-088 to CTP-090 |
+| 2026-12-07 | P1 purchase safety | 5 (average 5.8) | In-flight receipt guard, no whole-save rollback, effects once, `GetProductInfoAsync`, project under git; edge cases tested on the in-memory store. No category moves (real save and multiplayer pending). Lesson CTP-091 |
 
 ## References
 
