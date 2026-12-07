@@ -1,5 +1,22 @@
 # Changelog
 
+## v2.6.0 — Roblox Development Intelligence — 2026-12-07
+
+- New section `16 Roblox Development Intelligence`, with a master index and a README and methodology note. It contains:
+  - 18 video notes from full transcripts, ranked on an 8-criterion rubric (2 more slots are blocked by rate limits and marked pending), plus a tutorial-comparison note;
+  - 32 GitHub repos scored /100. 5 were cloned and inspected without running any code, and 31 modules were built with Rojo;
+  - a game-pass market analysis of 52,666 on-sale passes in 6,305 games (observed prices only).
+- Six master guides: Monetization (with secure `ProcessReceipt`, game-pass and policy code, untested as written), UI UX and UFX, Hooks Retention and Replayability, Modeling and Asset Pipeline, Roblox Engineering, and Game Development Workflow.
+- Also added:
+  - a 100-point Roblox Game Quality Scorecard built on the Roblox Quality Standard;
+  - Development Checklists;
+  - 13 discoveries in an 11-field format;
+  - an Original Gameplay Loop Concepts library.
+- `14 Clean the Party`: Research-Backed Improvements, with 29 ordered items (none applied) and a provisional score of 57.5/100.
+- Filled the three `08 Coding` stubs: Open Source Libraries, Project Architecture and Frameworks, and Code Performance and Optimization.
+- Agent lessons M-027 to M-029 and patterns P-013 to P-015. Promoted rule 6: define a data measure before publishing it.
+- Plugins: the new guides are bundled into `roblox-ui`, `roblox-game-design`, `roblox-3d-models` and `roblox-coding`.
+
 ## v2.5.0 — Brainrot Games and Voxel Models — 2026-11-20
 
 - Added Brainrot Games Roundup, comparing Steal a Brainrot, Grow a Garden, Steal An Egg, Escape Tsunami for Brainrots and Plants vs Brainrots. It covers their loops, rarity × mutation systems, timers and lessons.
