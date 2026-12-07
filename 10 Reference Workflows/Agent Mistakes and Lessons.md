@@ -384,6 +384,21 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **Related files:** `14 Clean the Party/Clean the Party - Scoreboard.md`
 - **Status:** Resolved (corrected before commit)
 
+### M-030: Reused a 6.5 s crowd applause as the purchase sound, picked by name without measuring it
+- **Date:** 2026-12-07
+- **Project:** Clean the Party (project log CTP-092)
+- **Category:** sound, monetization
+- **Task:** Choose the sound a player hears when a purchase goes through.
+- **What happened:** After a Studio test purchase, the user said the purchase sound was annoying, not satisfying. Every purchase played the crowd applause also used for a 100% room and a rebirth. Measured, it is 6.47 s long, swells for 0.73 s before it lands, and has a peak of 1.00 and an RMS of 0.31. The two clips that replaced it measure 0.56/0.11 and 0.17/0.08.
+- **Root cause:** The sounds were picked by name and store description; none was listened to or measured (SOUNDS.md said so). Then one celebration clip was reused for a different moment that happens often. [[UI Sounds]] already gave the purchase target (a coin or register layer plus a bright chime, 300-800 ms), and I never checked the pick against it.
+- **Previous assumption / failed approach:** A celebration sound fits every reward moment, and a clip's name says what it sounds like.
+- **Correct understanding / correct approach:** A purchase cue lands at once and is over in under a second. A long swell delays the reward and repeats on every purchase. Measure each candidate's length, attack and level (P-017) and check them against the event's row in [[UI Sounds]] and against [[What Makes a Sound Satisfying]]. The user's ear decides last.
+- **Solution:** A coin clink (0.02 s attack, loud for 0.30 s), then a sparkle ding 60 ms later at pitch 1.05 ±3 %. The applause stays only on a 100% room and a rebirth. A SoundService probe checked two test purchases, and the user approved the result by ear.
+- **Prevention rule:** Before assigning a sound to an event, check its measured length and attack against the event's row in [[UI Sounds]]. Never reuse a long stinger for another moment. This is the first case in the sound category.
+- **Reusable knowledge:** A Pro Sound Effects name describes what was recorded, not how long the clip swells or how loud it is. For example, Cash Register 2 starts 0.53 s late, which rules it out as a purchase cue despite its name.
+- **Related files:** Clean the Party `src/client/Sounds.luau`, `src/client/UI.luau` (the `bought` handler), `SOUNDS.md`
+- **Status:** Resolved (probe in play, and the user's approval by ear)
+
 <!-- Template
 ### M-00X: short title
 - **Date:**
@@ -540,6 +555,22 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
   - The autosave uses up failure counts too, so keep tests short.
   - It does not replace a real-DataStore test with Studio API access on, or a 2-server test.
 - **Project standard?** Yes, for Clean the Party! (project log CTP-091)
+
+### P-017: Measure a sound's envelope to choose it without hearing it
+- **What worked:** Run a play session and work in the Client datamodel. Play each candidate through an `AudioPlayer` wired to an `AudioAnalyzer` that has no output, so nothing is heard. Sample `PeakLevel` and `RmsLevel` every RenderStepped. Report these measures:
+  - attack: the time to half the peak;
+  - loud: how long the RMS stays within 20 dB of its maximum;
+  - gone: the point where it is 40 dB down;
+  - peak and RMS.
+
+  `GetSpectrum` (512 bins) gives a spectral centroid as a brightness measure.
+- **Why:** An agent can't listen, but the envelope shows the faults that annoy players: late starts, long swells, and clips much louder than the rest. It explained why the Clean the Party purchase applause grated (M-030), and it screened out a cash register that starts 0.53 s late.
+- **When to reuse:** Choosing or auditing any sound, such as UI cues, rewards or stingers, in any Roblox project.
+- **Limits:**
+  - It measures timing and level, not taste: the user judges the final pick in play.
+  - Spot-check that `TimeLength` matches the length the library states.
+  - The sampling window was capped at 5 s.
+- **Project standard?** Yes, for Clean the Party! (SOUNDS.md "Purchase sound", CTP-092)
 
 ## References
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.6.2 — Purchase sound lesson — 2026-12-07
+
+- Agent lesson M-030: a purchase played a 6.5 s crowd applause that had been picked by name and never measured. Clean the Party now plays a coin clink and a bright ding; the user approved it by ear.
+- Agent pattern P-017: measure a sound's envelope (attack, length, level) to choose it without hearing it.
+
 ## v2.6.1 — Clean the Party purchase safety applied — 2026-12-07
 
 - `14 Clean the Party`: P1 items 1, 2, 4 and 5 of Research-Backed Improvements are done and tested in Studio on the in-memory store. These are the in-flight receipt guard with no whole-save rollback, the receipt edge-case tests, `GetProductInfoAsync`, and git. Item 3 (a real DataStore save) is blocked until Studio API access is on.
