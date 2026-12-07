@@ -152,6 +152,21 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **Prevention rule:** Derive spawn exclusion from the room's real parts (oriented boxes in a height band), and audit with `GetPartBoundsInBox` from the client: 0 inside props, 0 overlaps, in every room.
 - **Status:** Resolved
 
+### M-016: A remodel replaced a screen's entry point (user correction)
+- **Date:** 2026-12-06
+- **Project:** Clean the Party!
+- **Category:** UI, scope
+- **Task:** "Remodel the upgrades section" into a lit R$ Store for passes and products.
+- **What happened:** The new store went where the Shop tile was, so the tile that opened the 3D shop room was gone. The user: "You needed to keep the previous shop things, not whatever you just replaced it with".
+- **Root cause:** Changed a screen without first listing what each tile and button opened.
+- **Previous assumption / failed approach:** A remodel means rebuilding the entry.
+- **Correct understanding / correct approach:** A remodel adds beside, never replaces. Keep every entry point working, and say where anything moved.
+- **Solution:** Shop tile restored; the Upgrades slot became the R$ Store; the star upgrades moved to the Next Party page.
+- **Prevention rule:** Before changing a screen, list its entry points; afterwards, check that each one still opens.
+- **Reusable knowledge:** A Device Simulator left running made the whole UI look shrunken to the user; stop it after phone checks.
+- **Related files:** Clean the Party! `CLEAN_THE_PARTY_MISTAKE_LOG.md` CTP-073, `mistakes_and_lessons.md`.
+- **Status:** Resolved
+
 <!-- Template
 ### M-00X: short title
 - **Date:**
@@ -225,6 +240,12 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 ### P-008: Measure drawn parts per room before trusting a cull distance
 - **What worked:** Teleport into each room, count rendered parts, and set the cull distance from room geometry. 110 studs drew three rooms (5,100 parts); 35 drew one (760 to 1,860).
 - **When to reuse:** Any client-side culling or streaming radius.
+
+### P-009: Sample timed UI moments in-game instead of screenshotting later
+- **What worked:** Start a client loop with `execute_luau` that writes each change (time and what is on screen) to a PlayerGui attribute, play the moment for real, then read the attribute. It showed a level-up banner at 5.4 s, after a pet reveal closed at 4.7 s.
+- **Why:** MCP tool calls are seconds apart, so a 3 s banner is gone before the next capture. A late capture made a working banner look broken.
+- **When to reuse:** Toasts, banners, tweens and anything else on screen for under about 10 s.
+- **Limits:** A loop started inside execute_luau keeps running after the call returns; give it an end time.
 
 ## References
 
