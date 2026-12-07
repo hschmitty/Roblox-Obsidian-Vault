@@ -17,6 +17,7 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 2. **Roblox clicks come from the GUI, not the image.** Read `AbsolutePosition + AbsoluteSize/2` in the Client datamodel before every user_mouse_input click. A dead click means "wrong coordinates" before "broken feature". (M-004; repeated 3 times)
 3. **Roblox emoji: Unicode 12 or older only.** 🪙 🪶 🛝 🦭 render as boxes. Run an automated check (Clean the Party!: `tools/lint_emoji.py`) before syncing UI text. (M-009; repeated)
 4. **execute_luau `require` returns a separate module copy.** Inspect instances or GUI, or call the real remotes; never read module tables for live state. (M-010; repeated)
+5. **Never judge a Roblox prompt or AlwaysOnTop billboard from an MCP capture.** MCP `screen_capture` leaves them out, and a prompt hides while its anchor is off screen or the camera is Scriptable. Probe the prompt's bubble in PlayerGui (Clean the Party!: `tools/probe_prompt.luau`) or take a real desktop screenshot. (M-015; repeated)
 
 ## Mistakes
 
@@ -152,6 +153,21 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **Prevention rule:** Derive spawn exclusion from the room's real parts (oriented boxes in a height band), and audit with `GetPartBoundsInBox` from the client: 0 inside props, 0 overlaps, in every room.
 - **Status:** Resolved
 
+### M-015: Judged a ProximityPrompt from an MCP capture
+- **Date:** 2026-12-05
+- **Project:** Clean the Party!
+- **Category:** Studio, QA
+- **Task:** Playtest a present prompt and redesign the room gates.
+- **What happened:** A prompt "never showed" in MCP captures, and a prompt bubble covering a door's text went unseen until a real desktop screenshot. The same class of mistake happened before, with a camera left Scriptable after a capture (Clean the Party! CTP-047 and CTP-064).
+- **Root cause:** Treated MCP captures as what the player sees. They leave out AlwaysOnTop billboards, prompt bubbles included, and the test camera put the prompt's anchor off screen.
+- **Previous assumption / failed approach:** No bubble in the capture means no bubble on screen.
+- **Correct understanding / correct approach:** The default prompt UI puts a BillboardGui "Prompt" in `PlayerGui.ProximityPrompts`, adorned to the prompt's part. Probe it, and check Enabled, distance against MaxActivationDistance, the anchor on screen and the camera type. Confirm the look with a real desktop screenshot.
+- **Solution:** A probe script that reports SHOWN or NOT SHOWN with the reason; tested both ways in play.
+- **Prevention rule:** Promoted rule 5 above.
+- **Reusable knowledge:** `ProximityPrompt.UIOffset` is in pixels, and positive Y moves the bubble up. Connections made inside execute_luau keep running after the call returns; disconnect them.
+- **Related files:** Clean the Party! `tools/probe_prompt.luau`, `mistakes_and_lessons.md` rule 9.
+- **Status:** Resolved
+
 ### M-016: A remodel replaced a screen's entry point (user correction)
 - **Date:** 2026-12-06
 - **Project:** Clean the Party!
@@ -165,6 +181,36 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **Prevention rule:** Before changing a screen, list its entry points; afterwards, check that each one still opens.
 - **Reusable knowledge:** A Device Simulator left running made the whole UI look shrunken to the user; stop it after phone checks.
 - **Related files:** Clean the Party! `CLEAN_THE_PARTY_MISTAKE_LOG.md` CTP-073, `mistakes_and_lessons.md`.
+- **Status:** Resolved
+
+### M-017: A bash heredoc ate a backslash in an edit script (repeated)
+- **Date:** 2026-12-06
+- **Project:** Clean the Party!
+- **Category:** Studio, Luau, QA
+- **Task:** Edit a Luau file with a Python script passed through `python - <<'EOF'`.
+- **What happened:** `"\\n"` in the script reached Python as `\n`, which put a raw line break inside a Luau string. The project's rule 11 already warned about heredocs eating backslashes (CTP-068 and two earlier cases).
+- **Root cause:** Trusted a quoted heredoc to pass text unchanged, and the rule had no mechanical check.
+- **Previous assumption / failed approach:** `<<'EOF'` passes backslashes through untouched.
+- **Correct understanding / correct approach:** On this setup, backslashes can change before the shell sees them. Put any edit script that needs a backslash in a file (Write tool), or build it with `chr(92)`.
+- **Solution:** Fixed the line; new `tools/lint_strings.py` flags any Luau short string that runs into a line break (0 false positives on 35 scripts).
+- **Prevention rule:** Seen more than twice: lint before every sync. Studio's `loadstring` compile check in the patch is the second net.
+- **Reusable knowledge:** A string lint is about 80 lines of Python. It must understand `--` comments, `--[[ ]]` blocks, `[[ ]]` / `[=[ ]=]` long strings and escapes.
+- **Related files:** Clean the Party! `tools/lint_strings.py`, `CLEAN_THE_PARTY_MISTAKE_LOG.md` CTP-084, `mistakes_and_lessons.md` rules 11-12.
+- **Status:** Resolved
+
+### M-018: A phone layout fix moved a button onto the thumbstick
+- **Date:** 2026-12-06
+- **Project:** Clean the Party!
+- **Category:** UI, QA
+- **Task:** Fix the Settings button hanging off the bottom of a Galaxy A06 screen.
+- **What happened:** Squeezing the menu put Settings on screen, with the centre of the resting thumbstick circle inside it, so a thumb pressing the stick to walk would open Settings. The phone audit passed: it checked off-screen buttons, not what sits under the stick. The same class of miss as the Party Wheel over CLEAN (CTP-074).
+- **Root cause:** Checked the reported symptom ("off screen") and not what the moved button now covers.
+- **Previous assumption / failed approach:** On screen and not overlapping other game buttons means tappable.
+- **Correct understanding / correct approach:** Roblox's own touch controls take space too. A GUI button over the thumbstick's resting circle takes the touch and the stick never starts.
+- **Solution:** On short phones Settings moves next to Rebirth and the stack pins to the top. The audit gained STICK: a button over the inner 80% of `TouchGui...ThumbstickStart`.
+- **Prevention rule:** Seen twice (CTP-074, CTP-083): after any phone layout change, audit COVER and STICK, and look at what each moved button sits on.
+- **Reusable knowledge:** `PlayerGui:GetGuiObjectsAtPosition(x, y)` at the stick centre lists anything that would take that touch.
+- **Related files:** Clean the Party! `tools/audit_touch.luau`, `CLEAN_THE_PARTY_MISTAKE_LOG.md` CTP-081 and CTP-083.
 - **Status:** Resolved
 
 <!-- Template
@@ -246,6 +292,12 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **Why:** MCP tool calls are seconds apart, so a 3 s banner is gone before the next capture. A late capture made a working banner look broken.
 - **When to reuse:** Toasts, banners, tweens and anything else on screen for under about 10 s.
 - **Limits:** A loop started inside execute_luau keeps running after the call returns; give it an end time.
+
+### P-010: Play the new-player path with no passes and price every reward
+- **What worked:** A full playthrough as a new player with every pass removed (Clean the Party! `CTPDebug NoPasses`). Every coin amount was written down next to what it buys. It found two high-severity bugs every audit had passed: one tap on "Next Party!" wiped 1.3M coins, and the first free spin paid 20-40 bags to a player who had earned 83 coins. Running it again with every pass owned found a tutorial an Infinite Storage owner could never finish.
+- **Why:** Audits check layout and code paths. They don't ask "is this number sane at this moment" or "what does one careless tap cost".
+- **When to reuse:** Before every launch, and after any economy or reward change. Check rewards at the start, middle and late game.
+- **Limits:** It is still me playing, not real players: fun and retention stay capped at 6.
 
 ## References
 

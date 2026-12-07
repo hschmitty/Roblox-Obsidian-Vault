@@ -146,6 +146,22 @@ Scored by the session that owns the UI, world, pets and audio. **Overall: still 
 
 Gate: Q2 (feedback on every action) gains music ducking and click and bounce feedback on every TapArea; Q3 (looks like it belongs) is **Yes** for the world, with the voxel rules now in `ART_DIRECTION.md`.
 
+## Re-score: full playthrough, fixes and ages 5/10/16 (2026-12-06)
+
+A full playthrough as a new player with no passes (tutorial, clean, sell, buy, rooms, hatch, equip, wheel, daily, quests, level tasks, rebirth, buy then leave then rejoin, exploit fuzz), then again with every pass. Thirteen findings were fixed and checked in play, one more was improved, and one regression of my own was caught and fixed: project log CTP-076 to CTP-084. The two serious ones: one tap on "Next Party!" wiped 1.3M coins (now a confirm card with a tap guard), and the first free spin paid 20-40 bags to a player who had earned 83 coins (now three bags at the current room and bag size). Phone recheck on the Galaxy A06 with `audit_touch.luau`: topbar 0, jump 0, screen 0, cover 0, stick 0, tiny 0; 35/35 scripts in Studio match the local files.
+
+| Category | Before fixes (with today's findings) | Current | Evidence label | Evidence |
+|---|---|---|---|---|
+| Gameplay | 5 | 6 | Tested (full loop) · Hypothesis (fun, capped at 6) | Every system played end to end without a blocker after the fixes; better pets now swap in when slots are full (Dump probes) |
+| Progression | 4 | 5 | Tested (systems) · Simulated (pacing) | Wheel prize priced against upgrades (72/360/144 coins in Room 1); rebirth confirm tested; still no real pacing data past Room 1 |
+| UI/UX | 6 | 7 | Tested (desktop, A06) | Panels open at the top and Daily scrolls to what is claimable; "0% clean" replaced by your own count; tutorial title, wheel note and dot icons fixed. Open: AUTO switch 14 px tall; Starter Pack card text about 10 px on the A06 |
+| Overall polish | 5 | 6 | Tested | Captures fix_01 to fix_05 and a06_* (project `CLEAN_THE_PARTY_MISTAKE_LOG.md`); no game-code console errors |
+| Visuals, Audio, Performance, Technical quality, Originality | 7, 6, 5, 6, 5 | unchanged | — | No new evidence; real DataStore saving, 2+ players and real-phone frame rate still untested |
+
+Category average: 5.4 before the fixes, 5.8 now (not rounded up). Overall stays **5**: three categories are at 5, and the gate still has Q4 (understood in 10 s by a real new player), Q5 (low-end phone speed) and Q8 (a benchmark fan's view) unverified.
+
+Ages (my walkthroughs, not real players; fun capped at 6): age 5 **6** (bright, simple, pets and the wheel; can't read the quest and level panels; the one-tap rebirth wipe was the big danger and is fixed), age 10 **5** (the familiar simulator loop works, but there is no trading, codes or leaderboard and the long room grind is solo), age 16 **4** (honest prices and no pop-ups, but a standard clean-and-sell loop with no skill or competition).
+
 ## History
 
 | Date | Milestone | Overall | What changed |
@@ -154,6 +170,7 @@ Gate: Q2 (feedback on every action) gains music ducking and click and bounce fee
 | 2026-12-05 (evening) | Monetization live and phone pass | 5 | Technical quality 5→6; Robux row 1→6; Shop Room fixed for phones; 4 phone UI issues found and handed over |
 | 2026-12-05 (late evening) | Phone fixes re-checked | 5 | UI/UX on phones 5→6: no overlaps, no off-screen buttons and no tiny text on 2 simulated phones; small tap targets in the Store remain |
 | 2026-12-05 (late evening) | Voxel world, tap targets, music | 5 | Visuals 5→7, UI/UX 6→7, Audio 5→6: rooms 4–7 dressed, corridors themed, every small target enlarged, background music with mute; small-part shadows off |
+| 2026-12-06 | Full playthrough, 13 fixes, ages 5/10/16 | 5 (average 5.8) | Gameplay 5→6, Overall polish 5→6; a one-tap rebirth wipe and an overpaying wheel fixed; phone audit gains a thumbstick check |
 
 ## References
 
