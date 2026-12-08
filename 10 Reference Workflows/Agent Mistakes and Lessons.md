@@ -23,7 +23,7 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
    - spot-check it against one case you know.
 
    (M-002, M-026, M-028: three cases of reading a data source at face value)
-7. **Roblox UI is checked on phones and 16:9, not only in the Studio window.** Every new button or card goes through a short Android (Galaxy A06) and an iPhone in the Device Simulator, with the project's touch audit, plus a 16:9 screen. Touch targets must be at least 36 px and text at least 10 px at the phone's UI scale. (M-034; CTP-107, then the CTP-112 batch)
+7. **Roblox UI is checked on phones and 16:9, not only in the Studio window.** Every new button or card goes through a short Android (Galaxy A06) and an iPhone in the Device Simulator, with the project's touch audit, plus a 16:9 screen. Touch targets must be at least 36 px and text at least 10 px at the phone's UI scale. Work them out from the overall scale (the UI scale times every fit scale above): ceil(36 / scale) units for a target, ceil(10 / scale) for text. (M-034; CTP-107, the CTP-112 batch, then the older screens in CTP-113)
 
 ## Mistakes
 
@@ -70,6 +70,7 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **Correct understanding:** Scale by viewportWidth / screenshotWidth (check `workspace.CurrentCamera.ViewportSize`) and subtract the GUI inset for y. user_mouse_input x/y are GUI space, the same space as `AbsolutePosition`: pass `AbsolutePosition + AbsoluteSize/2` as it is and never add the inset to it, because the tool adds the inset itself (Clean the Party! CTP-060, 2026-12-05).
 - **Prevention rule:** Read ViewportSize before the first click in a session.
 - **Status:** Resolved
+- **Recurred 2026-12-08 (Clean the Party CTP-113), caught by the rule:** in the Device Simulator the MCP click lands offset from the GUI by a different amount per device. A click 20 px too high on the iPhone 17 Pro made the shop's Back button look dead. A `UserInputService.InputBegan` probe measured the offsets before any bug was logged: Galaxy A06 x+47; iPhone 17 Pro x+62, y+20; hd_1080 1:1. Measure again after changing the device or the window size.
 
 ### M-006: Blender material cache keyed by name only
 - **Date:** 2026-12-04
@@ -376,6 +377,7 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **Related files:** `C:\Users\Hayde\Roblox-Dev-Research\tools\pass_analysis.py`
 - **Status:** Resolved (recounted with the filter)
 - **Caught 2026-12-07 (the rule worked):** Clean the Party CTP-111. A new colour check (BLEND) was spot-checked on the case it was written for, with the sand set back to the floor's colour, and it reported nothing. It required floor contact, but the sand sits 0.25 studs above the floor inside its frame. It was fixed before any of its numbers were used.
+- **Recurred 2026-12-08 (Clean the Party CTP-113):** a UI audit reported "prompt billboards draw over the menu", and the finding was kept as a judgement call for a day. The audit had read the children of BillboardGuis, which lay out in their own canvas, as screen positions. A spot-check of one flagged case against the prompt's real position would have shown it. The audit now skips BillboardGuis and SurfaceGuis.
 
 ### M-029: Converted a project's score from its first table and missed three later re-scores
 - **Date:** 2026-12-07
@@ -515,6 +517,12 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
   - Neither catches a fixed-width element beside a window. Measure the window's edge and its ✖ against the element.
 - **Related files:** Clean the Party! `src/client/UI.luau` (`placeToasts`, `showOffer`, `bagFullPopup`, the menu loop), `src/shared/Icons.luau` (`buildFlow`), `tools/audit_touch.luau`, `CLEAN_THE_PARTY_MISTAKE_LOG.md` CTP-107 and CTP-112.
 - **Status:** Resolved in the Device Simulator. Real phones and a 1080p desktop are untested.
+- **Recurred 2026-12-08 (Clean the Party CTP-113):** the older screens had the same fault.
+  - The pet inventory, a 1000x620 desktop window shrunk to fit a phone, drew its buttons at 11 to 21 px and its text at 4 to 9 px. No size change inside a shrunk window can reach 36 px. Phones now get their own 1230x490 layout at full scale.
+  - Rows, badges, the wheel and the shop room drew lines at 8 to 9 px, and seven buttons were under 36 px.
+  - The 1080p desktop, untested before, showed the inventory over the FREE SPIN widget and the menu's tiles. Both now step aside while it is open.
+  - New rule: a window that would fit below 1 on a phone gets its own phone layout. Rule 7 now gives the unit formula.
+  - Mechanical check: the project's scroll scan (`tools/scan_touch.luau`) runs the touch audit at each scroll step of every list. It found the 8 to 9 px rows below the fold that the HUD-only runs had missed.
 
 ### M-035: Hit Luau's 200-local limit twice in one task
 - **Date:** 2026-12-07
@@ -724,6 +732,21 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
   - Persona answers are simulated. They cap fun and retention scores at 6 and don't replace real players.
   - A debug hook's write must reach the client the way gameplay writes do (M-024).
 - **Project standard?** Yes, for Clean the Party! (`PLAYTEST_2026-12-07.md`, `mistakes_and_lessons.md` rules 16 and 20-21)
+
+### P-019: A phone pass over every screen, with a scroll scan and per-device click calibration
+- **What worked:**
+  - Install the touch audit and a scroll scan in the Client datamodel during Play only (Clean the Party!: `tools/make_audit_installer.py`), so nothing is saved into the place.
+  - The scan audits each screen as it stands, then at each scroll step of every shown list, so rows below the fold are measured too.
+  - Before any "dead button" verdict, calibrate clicks for each simulated device with a `UserInputService.InputBegan` probe.
+  - A full-screen phone window hides what it would sit on and restores it on close. `GuiService.TouchControlsEnabled = false` removes the jump button and stick. HUD widgets sit in full-screen holder frames, so their own Visible logic stays untouched.
+  - Before closing a pass, list every HUD button under each open window's box at 16:9 as well.
+- **Why:** It found what the HUD-only audit had missed: a window shrunk to 0.36 scale, 8 to 9 px rows in scrolled lists, and a desktop window over two HUD widgets. It also turned a "dead" button into a measured click offset instead of a false bug.
+- **When to reuse:** Any Roblox UI pass that must hold on phones.
+- **Limits:**
+  - The Device Simulator checks layout, not real thumbs or real phone speed.
+  - MCP captures never draw prompts (rule 5).
+  - The scan reads boxes and text sizes, not taste: look at a capture of each screen.
+- **Project standard?** Yes, for Clean the Party! (CTP-113, `mistakes_and_lessons.md` rule 13)
 
 ## References
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## v2.6.5 — Clean the Party phone pass 2 — 2026-12-08
+
+- `14 Clean the Party`: a Scoreboard re-score for the second phone pass (project log CTP-113). Everything the first phone check left open was fixed and seen on a Galaxy A06, an iPhone 17 Pro and a 1080p desktop in the Device Simulator. Overall polish 6→7; the category average is 6.0, and the overall stays 5.
+- Agent lessons:
+  - Recurrence lines on M-034 (the older screens failed on phones too, and a window shrunk to fit shrank its buttons) and M-028 (an audit read billboard canvases as screen positions).
+  - M-004: the per-device click offsets were measured before a "dead" button was logged; the rule held.
+  - Rule 7 gains the unit formula, ceil(36 / overall scale), with the same clause added to the global CLAUDE.md.
+- Agent pattern P-019: a phone pass over every screen, with a scroll scan and per-device click calibration.
+- Capability Self-Assessment: a history row; no score moves (UI/UX design stays 5).
+
 ## v2.6.4 — Clean the Party phone check — 2026-12-07
 
 - `14 Clean the Party`: a Scoreboard re-score for the phone check of the evening's UI. On a Galaxy A06 and an iPhone 17 Pro in the Device Simulator, 10 layout problems were found, fixed and seen (project log CTP-112). The phone touch audits read 0 on both. No category moves.
