@@ -263,6 +263,7 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **Reusable knowledge:** Restore hidden HUD through the code that owns each piece, not from a saved table of Visible values, so its other show/hide rules (open panels, banners) still hold.
 - **Related files:** Clean the Party! `src/client/UI.luau` (hatch reveal, `refreshTutCard`, `bottomHud`), `CLEAN_THE_PARTY_MISTAKE_LOG.md` CTP-075 and CTP-087.
 - **Status:** Resolved
+- **Recurred 2026-12-07 (third and fourth cases):** Clean the Party CTP-107: an offer card covered the room line. CTP-109: with the inventory open, toasts hid under the party banner. Mechanical check added: `tools/audit_ui_overlap.luau` lists every visible text or button that overlaps a new card or toast, and says which one is drawn on top. Spot-checked on CTP-107: the room line at its old spot gave 2 overlaps, and the fix gave 0.
 
 ### M-022: A setting was read everywhere and set nowhere
 - **Date:** 2026-12-06
@@ -308,6 +309,7 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **Reusable knowledge:** Log replicated-state arrival times on the client when testing server-driven settings.
 - **Related files:** Clean the Party! `src/server/Main.server.luau` (CTPDebug), `CLEAN_THE_PARTY_MISTAKE_LOG.md` CTP-090.
 - **Status:** Resolved
+- **Recurred 2026-12-07:** Clean the Party CTP-100. I logged a capture with a pink screen as a camera bug: the camera sat 12.8 studs back, behind a present box. My own test code had placed the camera, so Poppercam never ran. With the player's camera (CameraType Custom), it stayed 3.4 studs from the head with nothing in between. A camera finding needs the player's own camera before it is logged.
 
 ### M-025: Trusted the GitHub API's licence field when choosing a dependency
 - **Date:** 2026-12-06
@@ -368,6 +370,7 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **Reusable knowledge:** In the trend tracker, a pass with no price is off sale, or possibly a fetch gap. Big games keep retired passes listed.
 - **Related files:** `C:\Users\Hayde\Roblox-Dev-Research\tools\pass_analysis.py`
 - **Status:** Resolved (recounted with the filter)
+- **Caught 2026-12-07 (the rule worked):** Clean the Party CTP-111. A new colour check (BLEND) was spot-checked on the case it was written for, with the sand set back to the floor's colour, and it reported nothing. It required floor contact, but the sand sits 0.25 studs above the floor inside its frame. It was fixed before any of its numbers were used.
 
 ### M-029: Converted a project's score from its first table and missed three later re-scores
 - **Date:** 2026-12-07
@@ -398,6 +401,86 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **Reusable knowledge:** A Pro Sound Effects name describes what was recorded, not how long the clip swells or how loud it is. For example, Cash Register 2 starts 0.53 s late, which rules it out as a purchase cue despite its name.
 - **Related files:** Clean the Party `src/client/Sounds.luau`, `src/client/UI.luau` (the `bought` handler), `SOUNDS.md`
 - **Status:** Resolved (probe in play, and the user's approval by ear)
+
+### M-031: Placed props by typed coordinates and judged them by eye from a distance, and 14 floated
+- **Date:** 2026-12-07
+- **Project:** Clean the Party (project log CTP-093, CTP-101)
+- **Category:** world building, QA
+- **Task:** Make every room "fully polished, no oddly placed items" (the user's whole-game playtest request).
+- **What happened:** In 7 rooms, centrepieces, mirror balls and chandeliers hung on ropes that ended in open sky, and the voxel pass had turned round props into plain cubes. After those fixes, a placement audit still found 7 floaters that no capture had shown:
+  - balloon strings that ended in mid-air;
+  - bench planks with no legs, 1.3 studs above the grass;
+  - balls over a thin pit fill;
+  - a bench back 0.15 above its seat;
+  - an LED wall 0.45 off its wall;
+  - windows 0.4 out from the wall.
+- **Root cause:** Positions were typed in per prop and checked in captures from a distance, where a 0.15-1.3 stud gap doesn't show. Nothing asked what a hanging prop hangs from.
+- **Previous assumption / failed approach:** A capture that looks fine means the props are placed right.
+- **Correct understanding / correct approach:** Measure placement, then look:
+  - group the parts that touch, and report any group that touches no structure (floor, walls, beams);
+  - report parts through a wall, parts sunk into the floor, overlapping objects and blocked paths;
+  - then capture each hit before fixing it.
+- **Solution:** Clean the Party `tools/audit_props.luau` reports FLOAT, WALL, CLASH, SUNK, BLEND and PATH for each room. Fixes: a ceiling beam for every hanging prop, plus legs, strings, weights and flush back panels for the rest. Final run: every count was 0 in all 10 rooms (3,386 parts), except one clash that is by design.
+- **Prevention rule:** After any world edit, run the placement audit and get every count to 0, or explain each line, before calling a room done.
+- **Reusable knowledge:**
+  - Union-find over touching world-space boxes (0.15 stud tolerance) finds the floating groups.
+  - A ceiling beam must count as structure, or every hanging prop reports as floating.
+  - `PathfindingService` with agent radius 2 checks that each door, truck and present can be reached.
+- **Related files:** Clean the Party `tools/audit_props.luau`, `src/server/Services/RoomDressing.luau`, `src/server/Services/WorldBuilder.luau`, `PLAYTEST_2026-12-07.md`
+- **Status:** Resolved (audit at 0 in every room, plus captures)
+
+### M-032: Checked colours part by part, so four things vanished into what they sat on
+- **Date:** 2026-12-07
+- **Project:** Clean the Party (CTP-094, CTP-102, CTP-103, CTP-111)
+- **Category:** art, readability
+- **Task:** The same whole-game polish pass.
+- **What happened:** Four times in one playtest, a part took the colour of what it sat on or what lay over it:
+  - The first-step broom was the same orange as its stand.
+  - After that fix, the tutorial's orange highlight turned the new blue stand and yellow broom back into one orange block. Its text still said "orange stand".
+  - The sandbox's sand was the floor's exact colour (240, 210, 150). A full sandbox read as empty, and I first logged it as "no sand".
+  - In the kitchen, a white present pedestal and a white plinth trim vanished into the white floor.
+- **Root cause:** Colours were chosen per part and never compared with the part's neighbour, with the floor in every room a reused part is placed on, or with the states the game draws it in (highlighted, tutorial).
+- **Previous assumption / failed approach:** A part that exists and has a colour can be seen.
+- **Correct understanding / correct approach:** Readability is contrast with neighbours. Measure it as RGB distance where a script can, and capture every state the part is drawn in where it can't.
+- **Solution:**
+  - A blue stand and a yellow broom.
+  - A lighter highlight fill on models.
+  - Golden sand.
+  - Pedestals in their present's colour.
+  - A gold rim under the pink plinth.
+  - The placement audit's BLEND check flags any low, flat part within 0.07 RGB distance of the floor tile under it.
+- **Prevention rule:** After any colour change, run the BLEND check and look at the part in every state the game draws it in. A part reused across rooms takes its colour from what it belongs to.
+- **Reusable knowledge:** The first BLEND version required floor contact, so it missed the very sand it was written for: that sand sits 0.25 above the floor. Spot-check a detector on its known bad case first (M-026, M-028).
+- **Related files:** Clean the Party `tools/audit_props.luau`, `src/client/UI.luau` (`pointAt`), `src/server/Services/RoomDressing.luau`, `src/server/Services/WorldBuilder.luau` (`buildStand`)
+- **Status:** Resolved (BLEND at 0 in every room, plus captures)
+
+### M-033: Pass offers a player without passes could not find, read or trust
+- **Date:** 2026-12-07
+- **Project:** Clean the Party (CTP-096, CTP-097, CTP-105, CTP-108)
+- **Category:** monetization, UI
+- **Task:** Well-timed game pass pop-ups, including an Auto Clean pass. The user's example: a full bag offers Infinite Storage.
+- **What happened:**
+  - Auto Clean's only entries were a 57x14 px switch and the store. Nothing ever offered it.
+  - The bag-full pass button showed a name and a price, but no reason to buy.
+  - Offer cards were text only, with no price before Roblox's prompt.
+  - Their button said "Show me" but opened the purchase prompt.
+  - A pop-up's pass price stayed "…" for good, because the price helper refreshes only open panels.
+- **Root cause:** The offers were judged from the code and on the creator's account, which owns every pass. The screens a player without passes sees were never looked at as a child would see them.
+- **Previous assumption / failed approach:** If the pass exists and a store sells it, players will find it.
+- **Correct understanding / correct approach:** Every pass needs three things:
+  - an entry where players look, beside the action it changes;
+  - one offer at the moment its need is felt, with gates for the session start, the gap between offers and once a session;
+  - a card with a picture, one line, the real price and a button that says it buys.
+- **Solution:**
+  - An "🤖 AUTO 270" button beside CLEAN.
+  - An Auto Clean offer at a sale after 120 pieces cleaned by hand.
+  - "♾️ Never full again!" on the bag-full card.
+  - Picture-first offer cards with the price, and "Get it" on the button.
+  - `setPriced`, which re-sets a priced text until it loads.
+- **Prevention rule:** Play with no passes (P-010) and look at every pass's entry, offer and card on screen. A button that opens a purchase prompt says so.
+- **Reusable knowledge:** A Studio debug action that ages the session (`CTPDebug Session`) tests time-gated offers without waiting minutes.
+- **Related files:** Clean the Party `src/client/UI.luau` (`showOffer`, `bagFullPopup`, `setPriced`, `autoAction`), `src/server/Services/EconomyService.luau`, `src/shared/Config.luau`
+- **Status:** Resolved in play. The real purchase dialogs are untested: there are no real-money purchases, and the prompt can't be hooked.
 
 <!-- Template
 ### M-00X: short title
@@ -571,6 +654,21 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
   - Spot-check that `TimeLength` matches the length the library states.
   - The sampling window was capped at 5 s.
 - **Project standard?** Yes, for Clean the Party! (SOUNDS.md "Purchase sound", CTP-092)
+
+### P-018: A whole-game polish pass driven by audits, debug hooks and crafted remotes
+- **What worked:** The order was audit, then capture, then fix, then audit again:
+  - **World:** `tools/audit_props.luau` (FLOAT, WALL, CLASH, SUNK, BLEND, PATH) runs in the Server datamodel during Play, in all 10 rooms.
+  - **UI layering:** `tools/audit_ui_overlap.luau` runs in the Client datamodel with the new card or toast on screen.
+  - **Timed offers:** a Studio-only `CTPDebug:Invoke("Session", plr, key, value)` ages the session or sets session counters. `Remotes.Notify:FireClient` from the Server datamodel shows offers, toasts and round results on demand.
+  - **Sync:** exact old-to-new text pairs on `m.Source` in Edit, with the result's FNV compared with the local file's hash and `loadstring` checked before writing. A 36-script hash compare closes the pass.
+  - **Players:** walkthroughs as a 5-, 10- and 16-year-old. Each answer to "buy, hooked, play again" names the feature that makes it a yes, or is logged as a gap.
+- **Why:** The audits found 7 floaters and 2 white-on-white spots that the captures had missed. The hooks showed 3- and 5-minute offer gates in seconds. Each detector was first checked on a known bad case (M-028).
+- **When to reuse:** Any "playtest the whole game and polish it" request on a Roblox build with many rooms or areas.
+- **Limits:**
+  - The audits measure boxes and colours, not taste: look at a capture of each hit.
+  - Persona answers are simulated. They cap fun and retention scores at 6 and don't replace real players.
+  - A debug hook's write must reach the client the way gameplay writes do (M-024).
+- **Project standard?** Yes, for Clean the Party! (`PLAYTEST_2026-12-07.md`, `mistakes_and_lessons.md` rules 16 and 20-21)
 
 ## References
 

@@ -183,6 +183,58 @@ The P1 items of [[Clean the Party - Research-Backed Improvements]] were applied 
 
 No category moves; the overall stays **5**, and the 100-point total stays 57.5.
 
+## Re-score: whole-game playtest, timed offers and ages 5/10/16 (2026-12-07, evening)
+
+The user asked for a playtest of the whole game: every area polished with nothing oddly placed, a tested Auto Clean pass, well-timed pass pop-ups, and answers as a 5-, 10- and 16-year-old. The fixes are in project log CTP-093 to CTP-111, and the full results are in the project's `PLAYTEST_2026-12-07.md`.
+
+- **World:** a new placement audit (`tools/audit_props.luau`) ended at float, wall, sunk, blend and path 0 in all 10 rooms (3,386 parts), with one clash that is by design. It fixed:
+  - ropes into open sky, with a ceiling beam in every room;
+  - the voxel cubes that had been a pinata, a beach ball and mirror balls;
+  - floating racing sims;
+  - the bare south halves of Rooms 3–6;
+  - the orange broom on its orange stand;
+  - 7 more floaters;
+  - sand in the floor's colour;
+  - white stands on the white kitchen floor.
+- **Offers:**
+  - an AUTO button with its price beside CLEAN;
+  - an Auto Clean offer at a sale after 120 pieces cleaned by hand;
+  - "♾️ Never full again!" on the bag-full card, whose price now loads;
+  - picture-first offer cards with the real price and a "Get it" button.
+- **Return reasons:** codes (checked by the server, one use each), a party MVP, a best party and a 🏆 Best Party leaderstat. The party bonus now pays at least 1 coin a piece.
+- **UI:**
+  - task text in plain words, and NEEDS badges in Rooms;
+  - toasts that stay visible with the inventory open;
+  - an offer card that no longer covers the room line. A new overlap probe checks this.
+
+| Category | Previous | Current | Evidence label | Evidence |
+|---|---|---|---|---|
+| Gameplay | 6 | 6 | Tested · Hypothesis (fun, capped at 6) | The loop ran end to end again. With the Auto Clean pass, walking alone filled a bag in 8.2 s. Fun stays capped without real players |
+| Progression | 5 | 5 | Tested (systems) · Simulated | The party-bonus floor, codes and the best-party record were tested in play. There is still no real pacing data past Room 1 |
+| UI/UX | 7 | 7 | Tested (desktop only in this pass) | The 2026-12-06 open item "AUTO switch 14 px tall" is closed by the AUTO button, and the overlap probe gives 0 on the offer card. Capped at 7 without a side-by-side. Phones were not re-run |
+| Visuals | 7 | 7 | Tested (audit and captures) | The placement and colour audits are at 0 in every room. Capped at 7 until a side-by-side benchmark |
+| Overall polish | 6 | 6 | Tested (desktop) · Pending (phones) | 17 of the 19 logged findings were fixed and seen in captures. CTP-100 was my own test camera, and CTP-110 lists the persona answers still open. It reaches 7 ("no visible defects") once the phone pass is re-run and the open items are closed (the Room 9 close-up, a possible toast clip) |
+| Audio, Performance, Technical quality, Originality | 6, 5, 6, 5 | unchanged | — | No new evidence. Props were added with no new performance measurement. The codes and MVP run on the server, but the MVP path needs 2 or more players |
+
+| Feature | Func | Visual | UX | Perf | Rel | Cons | Pres | Evidence |
+|---|---|---|---|---|---|---|---|---|
+| Rooms (all 10 audited; was "1 and 8 seen") | 6 | 6 | 6 | p | p | 6 | 6 | Audit at 0 in every room, with captures of each fix. The Room 9 sims are checked by the audit only |
+| Timed pass offers (bag-full, Auto Clean) | 6 | 6 | 6 | n/a | p | 6 | 6 | The bag-full card showed on a real fill. The Auto Clean offer showed after 120 hand-cleaned pieces and a sale, with the session aged by a debug hook. The real purchase dialogs are untested |
+| Codes, party MVP and best party | 6 | 5 | 6 | n/a | p | 6 | 5 | PARTY, typed with real keys, was redeemed once and refused the second time. The NEW BEST PARTY toast and leaderstat were seen. The MVP needs 2 or more players, and codes are not yet saved to a real DataStore |
+
+**Gate: still FAIL, and no answer changes.**
+- Q3 (style) stays No: the all-black avatar and the old promo art remain.
+- Q8 (a benchmark fan's view) stays No: there is no side-by-side yet.
+- Q2, Q4 and Q5 stay Unverified.
+- Q6 (fair) is still Yes, and stronger: offers wait 180 s, come 5 minutes apart and once a session, and every card shows the real price and says "Get it".
+
+**Ages** (my walkthroughs, not real players; capped at 6):
+- Age 5: **6**. They follow the arrows, the glowing stand and the badges, but the written goals are lost on them.
+- Age 10: **6**, up from 5. Codes, the wheel, pets, the daily reward and a best to beat; the offers come at the right moment.
+- Age 16: **4**. Nothing carries across servers, and every pass is convenience.
+
+The open "no" answers are logged as CTP-110. The category average stays 5.8 (53/9, not rounded up), and the overall stays **5**.
+
 ## History
 
 | Date | Milestone | Overall | What changed |
@@ -195,6 +247,7 @@ No category moves; the overall stays **5**, and the 100-point total stays 57.5.
 | 2026-12-06 (night) | Hatch animation and studs on every surface | 5 (average 5.8) | Two feature rows added (6s, phone cost pending). No category moves: Visuals stays at its cap of 7 until a side-by-side benchmark. Lessons CTP-085 to CTP-087 |
 | 2026-12-06 (late night) | Reduced Motion switch, real present purchases | 5 (average 5.8) | Reduced Motion can now be turned on (Settings, or Roblox's own setting); both hatch paths bought for real; Pets button for mid-tutorial hatches. No category moves. Lessons CTP-088 to CTP-090 |
 | 2026-12-07 | P1 purchase safety | 5 (average 5.8) | In-flight receipt guard, no whole-save rollback, effects once, `GetProductInfoAsync`, project under git; edge cases tested on the in-memory store. No category moves (real save and multiplayer pending). Lesson CTP-091 |
+| 2026-12-07 (evening) | Whole-game playtest, timed offers, ages 5/10/16 | 5 (average 5.8) | 17 findings fixed and seen (CTP-093 to CTP-111; CTP-110 open). Placement and colour audits at 0 in all 10 rooms. Auto Clean offer, AUTO button, picture-first offer cards, codes, party MVP and best party. Three feature rows added. No category moves: phones were not re-run, and the gate still fails on Q3 and Q8 |
 
 ## References
 

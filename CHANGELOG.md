@@ -1,5 +1,16 @@
 # Changelog
 
+## v2.6.3 — Clean the Party whole-game playtest — 2026-12-07
+
+- `14 Clean the Party`: a Scoreboard re-score for the whole-game playtest, with timed pass offers and ages 5/10/16. 17 findings were fixed and seen (project log CTP-093 to CTP-111). The placement and colour audits read 0 in all 10 rooms, and three feature rows were added. No category moves: phones were not re-run, and the gate still fails on Q3 and Q8.
+- Agent lessons:
+  - M-031: 14 props floated, found by a placement audit, not by captures.
+  - M-032: colours were checked part by part, and four things vanished into what they sat on.
+  - M-033: pass offers a player without passes could not find, read or trust.
+  - Recurrence lines on M-021 (on-screen overlap, now with a mechanical probe), M-024 (a test camera made a false bug) and M-028 (a detector's spot-check caught its own miss).
+- Agent pattern P-018: a whole-game polish pass driven by audits, debug hooks and crafted remotes.
+- Capability Self-Assessment: environment design 4→5; average 5.3.
+
 ## v2.6.2 — Purchase sound lesson — 2026-12-07
 
 - Agent lesson M-030: a purchase played a 6.5 s crowd applause that had been picked by name and never measured. Clean the Party now plays a coin clink and a bright ding; the user approved it by ear.
