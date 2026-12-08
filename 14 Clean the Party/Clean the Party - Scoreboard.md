@@ -235,6 +235,22 @@ The user asked for a playtest of the whole game: every area polished with nothin
 
 The open "no" answers are logged as CTP-110. The category average stays 5.8 (53/9, not rounded up), and the overall stays **5**.
 
+## Re-score: phone check of the evening's UI (2026-12-07, night)
+
+The evening's new UI was checked in the Device Simulator: Galaxy A06 (705x280 px under the top bar) and iPhone 17 Pro (750x323), both at UI scale 0.55, plus the desktop window. It failed in 10 ways, and all 10 were fixed and seen (project CTP-112):
+- tap targets of 22 to 30 px;
+- 8 to 9 px text;
+- the offer card over the bag bar, which also happens on a 16:9 desktop;
+- toasts over the ✖ of an open window, and a toast whose text overflowed its box;
+- Settings on the iPhone's thumbstick.
+
+| Category | Previous | Current | Evidence label | Evidence |
+|---|---|---|---|---|
+| UI/UX | 7 | 7 | Tested (Device Simulator, both phones, Play) | HUD audit at 0 for topbar, jump, screen, cover and stick on both phones. Offer and bag-full cards have 0 overlaps and tap areas of at least 36 px. Toasts are 6 to 7 px clear of every window's ✖. Capped at 7 without a side-by-side |
+| Overall polish | 6 | 6 | Tested (phones in the simulator) | The phone pass is done, but visible small defects remain, so it is not 7 yet: the Auto switch is 57x14 px, some lines are 8 to 9 px, the Party Wheel runs 17 px off the A06 screen, and three toasts over a window reach the top of CLEAN for a few seconds |
+
+No category moves; the overall stays **5**. Real phones, a 1080p desktop and a tap through a toast are untested.
+
 ## History
 
 | Date | Milestone | Overall | What changed |
@@ -248,6 +264,7 @@ The open "no" answers are logged as CTP-110. The category average stays 5.8 (53/
 | 2026-12-06 (late night) | Reduced Motion switch, real present purchases | 5 (average 5.8) | Reduced Motion can now be turned on (Settings, or Roblox's own setting); both hatch paths bought for real; Pets button for mid-tutorial hatches. No category moves. Lessons CTP-088 to CTP-090 |
 | 2026-12-07 | P1 purchase safety | 5 (average 5.8) | In-flight receipt guard, no whole-save rollback, effects once, `GetProductInfoAsync`, project under git; edge cases tested on the in-memory store. No category moves (real save and multiplayer pending). Lesson CTP-091 |
 | 2026-12-07 (evening) | Whole-game playtest, timed offers, ages 5/10/16 | 5 (average 5.8) | 17 findings fixed and seen (CTP-093 to CTP-111; CTP-110 open). Placement and colour audits at 0 in all 10 rooms. Auto Clean offer, AUTO button, picture-first offer cards, codes, party MVP and best party. Three feature rows added. No category moves: phones were not re-run, and the gate still fails on Q3 and Q8 |
+| 2026-12-07 (night) | Phone check of the evening's UI | 5 (average 5.8) | 10 layout problems found on the Galaxy A06 and iPhone 17 Pro, all fixed and seen (CTP-112). Phone audits at 0 on both. No category moves: UI/UX is capped at 7, and small visible defects keep Overall polish at 6 |
 
 ## References
 

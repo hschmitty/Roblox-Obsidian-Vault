@@ -23,6 +23,7 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
    - spot-check it against one case you know.
 
    (M-002, M-026, M-028: three cases of reading a data source at face value)
+7. **Roblox UI is checked on phones and 16:9, not only in the Studio window.** Every new button or card goes through a short Android (Galaxy A06) and an iPhone in the Device Simulator, with the project's touch audit, plus a 16:9 screen. Touch targets must be at least 36 px and text at least 10 px at the phone's UI scale. (M-034; CTP-107, then the CTP-112 batch)
 
 ## Mistakes
 
@@ -218,6 +219,9 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **Reusable knowledge:** `PlayerGui:GetGuiObjectsAtPosition(x, y)` at the stick centre lists anything that would take that touch.
 - **Related files:** Clean the Party! `tools/audit_touch.luau`, `CLEAN_THE_PARTY_MISTAKE_LOG.md` CTP-081 and CTP-083.
 - **Status:** Resolved
+- **Recurred 2026-12-07 (twice, CTP-112):**
+  - The AUTO button, moved beside CLEAN, drew over the Rooms panel. Only the capture showed it, and AUTO now hides while a window is up.
+  - On the iPhone 17 Pro, the menu skipped its compact layout because four rows fit. But its lift is capped, so Settings sat on the stick, 0 px from its centre. The menu now goes compact whenever it can't be lifted clear. Run the audit on each phone, not only the shortest one.
 
 ### M-019: Fixed a tool bug in the one tool that failed, not in its siblings
 - **Date:** 2026-12-06
@@ -233,6 +237,7 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **Reusable knowledge:** Setting `Script.Source` stops at 200,000 characters; `UpdateSourceAsync` from plugin context takes larger sources.
 - **Related files:** Clean the Party! `tools/make_patch.py`, `tools/patch_studio.py`, `tools/sync_full.py`, `CLEAN_THE_PARTY_MISTAKE_LOG.md` CTP-085.
 - **Status:** Resolved
+- **Recurred 2026-12-07 (CTP-112):** a new fourth tool, `tools/sync_pairs.py`, was written without the fallback and failed on the same limit. Nothing was written. Rule extension: a new tool copies the existing tools' safeguards before its first run. It now has the fallback and also hashes the source after writing.
 
 ### M-020: Debugged a black world that was a minimized Studio window
 - **Date:** 2026-12-06
@@ -481,6 +486,56 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **Reusable knowledge:** A Studio debug action that ages the session (`CTPDebug Session`) tests time-gated offers without waiting minutes.
 - **Related files:** Clean the Party `src/client/UI.luau` (`showOffer`, `bagFullPopup`, `setPriced`, `autoAction`), `src/server/Services/EconomyService.luau`, `src/shared/Config.luau`
 - **Status:** Resolved in play. The real purchase dialogs are untested: there are no real-money purchases, and the prompt can't be hooked.
+
+### M-034: Checked new UI in the desktop Studio window only, and it failed on phones in 10 ways
+- **Date:** 2026-12-07
+- **Project:** Clean the Party!
+- **Category:** UI, QA
+- **Task:** Check the evening's new buttons and cards (an AUTO button, offer cards, a bag-full card, toasts beside a window, a codes row, badges) on phones.
+- **What happened:** All of it had been verified in a 965x396 Studio window. In the Device Simulator (Galaxy A06 and iPhone 17 Pro, UI scale 0.55) it failed in 10 ways:
+  - tap targets of 22 to 30 px, and 8 to 9 px text;
+  - the offer card over the bag bar, which also happens on a 16:9 desktop;
+  - toasts over an open window's ✖, and a toast with icons whose text overflowed its box;
+  - a second copy of the toast placement code that undid the first;
+  - Settings on the iPhone's thumbstick.
+- **Root cause:** Sizes were picked in layout units for a mouse, and the check ran in one viewport. Things placed beside a window used fixed widths.
+- **Previous assumption / failed approach:** If it looks right in the Studio window, which runs at the same 0.55 scale, it looks right on phones.
+- **Correct understanding / correct approach:** Phones add things the Studio window lacks:
+  - Roblox's jump button and thumbstick, which take space and touches;
+  - safe-area insets;
+  - screens only 280 to 323 px tall;
+  - fingers, which need 36 px targets.
+
+  At scale 0.55, that means at least 66 units for a tap target and 18 units for 10 px text.
+- **Solution:** Tap areas (`growTap`); touch-only sizes for the badge and the AUTO button; the toast column sized from the open window's measured room; the menu going compact when it can't be lifted clear of the stick; and icon rows that grow their label.
+- **Prevention rule:** Seen twice: the offer card fix (CTP-107) passed at 965x396 and failed at 16:9 and on phones, and now this batch. Every new Roblox button or card goes through a short Android (Galaxy A06), an iPhone and 16:9 before it is done. Promoted to CLAUDE.md.
+- **Reusable knowledge:**
+  - The touch audit (`tools/audit_touch.luau`) catches size, top bar, jump, screen edges, covering and thumbstick problems.
+  - An overlap probe (`tools/audit_ui_overlap.luau`) catches cards drawn over HUD.
+  - Neither catches a fixed-width element beside a window. Measure the window's edge and its ✖ against the element.
+- **Related files:** Clean the Party! `src/client/UI.luau` (`placeToasts`, `showOffer`, `bagFullPopup`, the menu loop), `src/shared/Icons.luau` (`buildFlow`), `tools/audit_touch.luau`, `CLEAN_THE_PARTY_MISTAKE_LOG.md` CTP-107 and CTP-112.
+- **Status:** Resolved in the Device Simulator. Real phones and a 1080p desktop are untested.
+
+### M-035: Hit Luau's 200-local limit twice in one task
+- **Date:** 2026-12-07
+- **Project:** Clean the Party!
+- **Category:** Luau, Studio
+- **Task:** Small UI fixes in a 290k-character client script (`UI.luau`).
+- **What happened:**
+  - First, two new script-wide locals failed the compile: "Out of local registers ... exceeded limit 200".
+  - Second, the error came with no new local at all, from a closure that captured an existing top-level local function.
+  - Both times the sync compiled with `loadstring` before writing, so Studio never got a broken script.
+- **Root cause:** Treated the limit as "count your `local` lines". Luau seems to give a local function no register while nothing captures it (Probable). Tests in one call: a new `local zz = 1` compiled; a closure capturing `placeToasts` failed; closures capturing locals that were already captured compiled.
+- **Previous assumption / failed approach:** Removing one local frees room for another. In fact, removing an uncaptured local function freed nothing.
+- **Correct understanding / correct approach:** In a script at the limit:
+  - keep new state in block scopes, attributes or instance names;
+  - connect existing functions directly (`signal:Connect(fn)`) instead of wrapping them;
+  - when a compile fails, bisect it by edit pair, compiling after each pair.
+- **Solution:** Toast placement listens through direct connections plus a "Fit" attribute that the inventory sets. The tutorial's duplicate function was removed.
+- **Prevention rule:** Seen twice in one task: the rule is now in the project's `mistakes_and_lessons.md` (rule 23). The mechanical check is the sync's compile step.
+- **Reusable knowledge:** The limit applies per function, and the main chunk counts every top-level local still in scope. A `do ... end` block frees its locals at `end`. Splitting a big script into modules is the lasting fix.
+- **Related files:** Clean the Party! `src/client/UI.luau`, `tools/sync_pairs.py`, `CLEAN_THE_PARTY_MISTAKE_LOG.md` CTP-112.
+- **Status:** Resolved (the reason a capture costs a slot is Probable)
 
 <!-- Template
 ### M-00X: short title

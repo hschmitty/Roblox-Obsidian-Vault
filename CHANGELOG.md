@@ -1,5 +1,13 @@
 # Changelog
 
+## v2.6.4 — Clean the Party phone check — 2026-12-07
+
+- `14 Clean the Party`: a Scoreboard re-score for the phone check of the evening's UI. On a Galaxy A06 and an iPhone 17 Pro in the Device Simulator, 10 layout problems were found, fixed and seen (project log CTP-112). The phone touch audits read 0 on both. No category moves.
+- Agent lessons:
+  - M-034: new UI was checked in the desktop Studio window only, and failed on phones in 10 ways. Promoted as rule 7 and into CLAUDE.md.
+  - M-035: hit Luau's 200-local limit twice in one task, the second time from a closure capture with no new local.
+  - Recurrence lines on M-018 (a moved button sat on something: twice more) and M-019 (a new tool lacked the old tools' 200k-character fallback).
+
 ## v2.6.3 — Clean the Party whole-game playtest — 2026-12-07
 
 - `14 Clean the Party`: a Scoreboard re-score for the whole-game playtest, with timed pass offers and ages 5/10/16. 17 findings were fixed and seen (project log CTP-093 to CTP-111). The placement and colour audits read 0 in all 10 rooms, and three feature rows were added. No category moves: phones were not re-run, and the gate still fails on Q3 and Q8.
