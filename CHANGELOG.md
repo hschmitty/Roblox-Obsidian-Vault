@@ -1,5 +1,16 @@
 # Changelog
 
+## v2.6.8 — Clean the Party store art re-rendered with the new models — 2026-12-08
+
+- `14 Clean the Party`: a Scoreboard re-score for the v2 store art (project log CTP-119).
+  - The icon and three thumbnails were re-rendered as `_v2` files beside the first set, which showed the old pets, broom and bags.
+  - T2 is now a daylight sale with no passes (+1.4B coins), and T3 shows the new pets.
+  - Gate Q3 stays Unverified (the avatar clause) and Q8 stays No. No score moves; the overall stays 5 (average 6.0). Nothing is uploaded to Roblox.
+  - A finding for the models: the new pets' white Neon eye highlights glare at close range.
+- Agent lessons:
+  - M-038: a moving effect shot from along its path; five flying bags stacked into one black blob.
+  - P-020 gains two lines: rebuild an effect's frame from its own code at a chosen time, and redo the art when any model it shows changes.
+
 ## v2.6.7 — Clean the Party models, no climbing, STATS tab — 2026-12-08
 
 - `14 Clean the Party`: a Scoreboard re-score with three feature rows (project log CTP-115 to CTP-118).

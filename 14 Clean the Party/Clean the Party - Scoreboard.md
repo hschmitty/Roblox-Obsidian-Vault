@@ -318,6 +318,28 @@ No category moves. Visuals and Overall polish are at their cap of 7 without a si
 
 Not tested: pets and back items on a real phone; a second player; the countdown sound while a window hides the banner.
 
+## Re-score: store art re-rendered with the new models (2026-12-08, late night)
+
+The models pass (CTP-115) changed every pet, tool and back item hours after the store art was made, so all four pieces showed models the game no longer has. They were re-rendered in Play mode as `_v2` files beside the first set (project CTP-119):
+- the icon: the avatar vacuuming real clean ghosts with the Confetti Vac, in front of Room 1's PARTY TIME TV;
+- T1: the same moment, wider, with the truck;
+- T2: a real sale at Room 8's truck in daylight, with no passes and 0 rebirths ("+1.4B coins"), and the game's own bag throw rebuilt at 0.6 s;
+- T3: three of the new pets, the Confetti Bunny large in front, with the avatar and the two presents.
+
+| Feature | Func | Visual | UX | Perf | Rel | Cons | Pres | Evidence |
+|---|---|---|---|---|---|---|---|---|
+| Store-page icon (v2; was 5/7/5) | n/a | 5 | n/a | n/a | n/a | 7 | 5 | Tested side by side: `promo_v2_icon_vs_grow_a_garden`, `promo_v2_icon_vs_squishy_pet_sim`, and ten hits at 150 px (`promo_v2_icon_150px_10hits`). A bigger subject than the first icon, and it reads at 150 px. Still a busy in-game scene next to the hits' one custom-rendered subject |
+| Store-page thumbnails (v2; was 6/7/6) | n/a | 6 | n/a | n/a | n/a | 7 | 6 | Tested side by side: `promo_v2_thumb1_vs_grow_a_garden`, `promo_v2_thumb2_vs_steal_a_brainrot`, `promo_v2_thumb3_vs_squishy_pet_sim`, and `promo_v2_vs_v1`. T1 now has one focal point, T2 is daylight and shows the bags flying into the truck, and T3's hero pet fills a third of the frame. Still in-engine captures beside custom key art, and the new pets' white Neon eyes glare at close range |
+
+| # | Question | Previous | Now | Evidence label | Evidence |
+|---|---|---|---|---|---|
+| 3 | Belongs to the style | Unverified (one clause left) | Unverified (one clause left) | Tested (store art); Probable (avatar) | The store-art clause went stale with the models pass and is fixed again: all four v2 pieces show the current models (`promo_v2_vs_v1`). The avatar clause is unchanged; not checked with a second account |
+| 8 | A benchmark fan would call it well made | No | No | Tested (store art side by side) | Clearer than the first set, and T2's number now comes from a sale with no passes. Still in-engine captures next to custom key art, and the pets' glaring eyes would not pass a pet-sim fan. No side-by-side of gameplay yet |
+
+No category moves, and the store-art scores stay where the first set put them. The overall stays **5** (average 6.0): the gate still fails on Q8.
+
+Not tested: the upload; click-through; the icon tile on the real site; whether a real player can tell the game from these images. If the pets' eyes change, T3 needs another render.
+
 ## History
 
 | Date | Milestone | Overall | What changed |
@@ -335,6 +357,7 @@ Not tested: pets and back items on a real phone; a second player; the countdown 
 | 2026-12-08 | Phone pass 2: older screens, phone inventory, 1080p | 5 (average 6.0) | Overall polish 6→7: the four defects that held it are fixed and seen (CTP-113). The pet inventory gets a phone layout at full scale; every audited screen is at 0 on the A06 and the iPhone 17 Pro, empty inventory included; the menu steps aside under windows (any window on phones, the inventory at 1080p). Real phones untested |
 | 2026-12-08 | Store-page icon and thumbnails from the voxel game | 5 (average 6.0) | Icon 4→5 and thumbnails 3→6 (Visual): real in-game renders, compared side by side with four hits (CTP-114). On Q3, the store-art clause is fixed and the avatar clause is Unverified. Q8 is still No. Nothing uploaded |
 | 2026-12-08 (night) | Every item a voxel model, no climbing, STATS tab | 5 (average 6.0) | Three feature rows added (6s): 56 pet recipes, 8 unique tools and 8 polished back items, seen in captures; per-prop columns, wall tops, lids and a server bounds guard, checked static and live; the party stats moved to a top-bar STATS tab. No category moves: no side-by-side for the models, Q8 still No (CTP-115 to CTP-118) |
+| 2026-12-08 (late night) | Store art re-rendered with the new models | 5 (average 6.0) | The icon and three thumbnails re-rendered as `_v2` beside the first set, which showed the old pets, broom and bags (CTP-119). T2 is now a daylight sale with no passes (+1.4B coins), with the bag throw rebuilt from the game's code; T3 shows the new pets. No score moves; Q8 still No. Finding for the models: the pets' white Neon eye highlights glare at close range. Nothing uploaded |
 
 ## References
 

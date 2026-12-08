@@ -589,6 +589,21 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **Related files:** Clean the Party! `src/client/ToolAnimator.luau`, `src/client/CleanController.luau`, `CLEAN_THE_PARTY_MISTAKE_LOG.md` CTP-114.
 - **Status:** Resolved
 
+### M-038: Shot a moving effect from along its path, and five flying bags stacked into one black blob
+- **Date:** 2026-12-08
+- **Project:** Clean the Party!
+- **Category:** Studio, 3D, QA
+- **Task:** Re-render a store thumbnail of a sale: trash bags thrown from the player into the truck, under the real sold banner.
+- **What happened:** The camera looked along the throw (13 to 29 degrees off its line), so the bags in flight overlapped into one dark shape that read as a rock. Moving the camera closer made it bigger, not clearer.
+- **Root cause:** I framed the subjects (the avatar and the truck) and never checked the camera's angle to the path the effect travels. Seen end-on, an arc collapses to a vertical line and its pieces overlap.
+- **Previous assumption / failed approach:** Any frozen moment of a real effect reads in a still.
+- **Correct understanding / correct approach:** Project the path's points to the screen for the candidate camera (its CFrame and field of view) before capturing. Keep the camera well off the path's line, and pick a freeze time that spaces the pieces along the path.
+- **Solution:** The throw was rebuilt from the game's own code at 0.6 s (5 bags in the air) and the camera moved about 60 degrees off the throw's line. The arc now reads from the player to the truck (`thumb_2_sell_v2.jpg`).
+- **Prevention rule:** In the project's `mistakes_and_lessons.md` as a once-so-far rule (CTP-119).
+- **Reusable knowledge:** The same holds for any still or trailer frame of a thrown, flying or falling effect, and for in-game cameras that show one.
+- **Related files:** Clean the Party! `src/client/UI.luau` (truck throw), `CLEAN_THE_PARTY_MISTAKE_LOG.md` CTP-119.
+- **Status:** Resolved
+
 <!-- Template
 ### M-00X: short title
 - **Date:**
@@ -796,6 +811,8 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **What worked:**
   - Render at 4K: a 3840x2160 Device Simulator device at ActualResolution. `screen_capture` scales it down to 1920x1080, supersampled.
   - Use real moments, frozen: play the moment for real (a sale through the real remote), then clone its effects mid-flight (thrown bags, cleaned pieces) and set emitter TimeScale to 0. The number on screen comes from the real payload.
+  - To choose the frame instead of catching it, rebuild the effect from its own code at a chosen time, with the same sizes, colours and spin (the truck throw at 0.6 s, CTP-119). Shoot it from well off its path's line (M-038).
+  - Redo the art when any model it shows changes, not only the style: the first set went stale within hours of a models pass (CTP-119).
   - For big UI text at 4K, put the game's own label on a camera-facing SurfaceGui card, because TextScaled stops at 100 px.
   - Keep a generic avatar with no name on screen, and stage it in Play only, so nothing is saved.
   - Judge the result side by side with hit icons at the size the home page shows (150 px, rounded tiles).
