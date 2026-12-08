@@ -4,9 +4,10 @@
 
 - `14 Clean the Party`: a Scoreboard re-score for the second phone pass (project log CTP-113). Everything the first phone check left open was fixed and seen on a Galaxy A06, an iPhone 17 Pro and a 1080p desktop in the Device Simulator. Overall polish 6→7; the category average is 6.0, and the overall stays 5.
 - Agent lessons:
-  - Recurrence lines on M-034 (the older screens failed on phones too, and a window shrunk to fit shrank its buttons) and M-028 (an audit read billboard canvases as screen positions).
+  - Recurrence lines on M-034 (the older screens failed on phones too, a window shrunk to fit shrank its buttons, and the empty state went unmeasured), M-028 (an audit read billboard canvases as screen positions) and M-021 (window edges cut HUD buttons twice; the overlap probe was never run with a window open).
   - M-004: the per-device click offsets were measured before a "dead" button was logged; the rule held.
   - Rule 7 gains the unit formula, ceil(36 / overall scale), with the same clause added to the global CLAUDE.md.
+  - New promoted rule 8 (M-021, six cases): run the overlap probe with each new card, toast or open window on screen, on each phone and at 16:9. It is also in the global CLAUDE.md.
 - Agent pattern P-019: a phone pass over every screen, with a scroll scan and per-device click calibration.
 - Capability Self-Assessment: a history row; no score moves (UI/UX design stays 5).
 

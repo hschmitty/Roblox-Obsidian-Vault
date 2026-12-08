@@ -257,17 +257,18 @@ Everything the phone check left open was fixed and seen in the Device Simulator,
 - The pet inventory has its own phone layout at full scale. Shrunk to fit, its buttons had been 11 to 21 px.
 - Lines of 8 to 9 px in rows, badges, the wheel and the shop room were fixed, and so were seven buttons under 36 px, the Auto switch's 17 px tap box among them.
 - The Party Wheel now fits the A06. Toasts no longer cover FREE SPIN and CLEAN, the offer card goes when the player walks, and the room line no longer sits mid-screen.
-- On a 1080p desktop, the inventory no longer covers FREE SPIN or the menu's tiles.
+- On a 1080p desktop, the inventory no longer covers FREE SPIN or the menu's tiles. On phones the menu steps aside under any window: an A06 panel had covered most of the compact menu's Settings tile.
+- The empty inventory's line, a new player's first view, drew at 9 px on the A06; it is now two rows at 16 px.
 - "Prompt billboards over the menu" was the audit's own mistake.
 
 | Category | Previous | Current | Evidence label | Evidence |
 |---|---|---|---|---|
 | UI/UX | 7 | 7 | Tested (Device Simulator: A06, iPhone 17 Pro, 1080p; Play) | Touch audit at 0 on every screen run, scrolled lists included (the table in the project's `PLAYTEST_2026-12-07.md`). At 1080p no HUD button lies under the open inventory. Capped at 7 without a side-by-side |
-| Overall polish | 6 | 7 | Tested (Device Simulator) | All four defects that held it at 6 are fixed and seen: the Auto switch's tap box is 36 px on both phones, every line on the screens run is 10 px or more, the wheel fits the A06, and no toast covers CLEAN. Gaps: Rooms and Settings were not re-run on the A06's final build (both pass on the iPhone at the same 0.55 scale), and no real phone was used. At its cap of 7 without a side-by-side |
+| Overall polish | 6 | 7 | Tested (Device Simulator) | All four defects that held it at 6 are fixed and seen: the Auto switch's tap box is 36 px on both phones, every line on the screens run is 10 px or more, the wheel fits the A06, and no toast covers CLEAN. On the A06's last build, the bare HUD, the empty inventory, Rooms, Settings, the shop room and the wheel are all at 0. Gaps: the iPhone was not re-run after the last two changes, and no real phone was used. At its cap of 7 without a side-by-side |
 
 | Feature | Func | Visual | UX | Perf | Rel | Cons | Pres | Evidence |
 |---|---|---|---|---|---|---|---|---|
-| Pet inventory on phones (new layout) | 6 | 6 | 6 | p | p | 6 | 6 | A06 and iPhone audits at 0 with the window at full scale (a06_inventory_final, iphone_inventory_final). The golden views were checked on the A06. Touch controls, the menu and the side HUD step aside while it is open. Real phones untested |
+| Pet inventory on phones (new layout) | 6 | 6 | 6 | p | p | 6 | 6 | A06 and iPhone audits at 0 with the window at full scale (a06_inventory_final, iphone_inventory_final). The golden views and the empty view (a06_inventory_empty) were checked on the A06. Touch controls, the menu and the side HUD step aside while it is open. Real phones untested |
 
 The category average rises to 6.0 (54/9). The overall stays **5**: the gate still fails on Q3 and Q8, and Progression, Performance and Originality are at 5. Still untested: real phones, 16:9 phones (36 px by calculation), and whether prompts draw over the menu on a real screen.
 
@@ -285,7 +286,7 @@ The category average rises to 6.0 (54/9). The overall stays **5**: the gate stil
 | 2026-12-07 | P1 purchase safety | 5 (average 5.8) | In-flight receipt guard, no whole-save rollback, effects once, `GetProductInfoAsync`, project under git; edge cases tested on the in-memory store. No category moves (real save and multiplayer pending). Lesson CTP-091 |
 | 2026-12-07 (evening) | Whole-game playtest, timed offers, ages 5/10/16 | 5 (average 5.8) | 17 findings fixed and seen (CTP-093 to CTP-111; CTP-110 open). Placement and colour audits at 0 in all 10 rooms. Auto Clean offer, AUTO button, picture-first offer cards, codes, party MVP and best party. Three feature rows added. No category moves: phones were not re-run, and the gate still fails on Q3 and Q8 |
 | 2026-12-07 (night) | Phone check of the evening's UI | 5 (average 5.8) | 10 layout problems found on the Galaxy A06 and iPhone 17 Pro, all fixed and seen (CTP-112). Phone audits at 0 on both. No category moves: UI/UX is capped at 7, and small visible defects keep Overall polish at 6 |
-| 2026-12-08 | Phone pass 2: older screens, phone inventory, 1080p | 5 (average 6.0) | Overall polish 6→7: the four defects that held it are fixed and seen (CTP-113). The pet inventory gets a phone layout at full scale; every audited screen is at 0 on the A06 and the iPhone 17 Pro; at 1080p FREE SPIN and the menu step aside under the inventory. Real phones untested |
+| 2026-12-08 | Phone pass 2: older screens, phone inventory, 1080p | 5 (average 6.0) | Overall polish 6→7: the four defects that held it are fixed and seen (CTP-113). The pet inventory gets a phone layout at full scale; every audited screen is at 0 on the A06 and the iPhone 17 Pro, empty inventory included; the menu steps aside under windows (any window on phones, the inventory at 1080p). Real phones untested |
 
 ## References
 

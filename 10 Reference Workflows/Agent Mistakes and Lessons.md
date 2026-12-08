@@ -24,6 +24,7 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 
    (M-002, M-026, M-028: three cases of reading a data source at face value)
 7. **Roblox UI is checked on phones and 16:9, not only in the Studio window.** Every new button or card goes through a short Android (Galaxy A06) and an iPhone in the Device Simulator, with the project's touch audit, plus a 16:9 screen. Touch targets must be at least 36 px and text at least 10 px at the phone's UI scale. Work them out from the overall scale (the UI scale times every fit scale above): ceil(36 / scale) units for a target, ceil(10 / scale) for text. (M-034; CTP-107, the CTP-112 batch, then the older screens in CTP-113)
+8. **Check what a new on-screen moment or an open window covers.** With the new card, toast, banner or window on screen, run the project's overlap probe (Clean the Party!: `tools/audit_ui_overlap.luau`) on each phone and at 16:9. Hold the new thing, or hide what it would cut and bring it back on close. (M-021: six cases, the last two windows whose edges cut HUD buttons)
 
 ## Mistakes
 
@@ -270,6 +271,7 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **Related files:** Clean the Party! `src/client/UI.luau` (hatch reveal, `refreshTutCard`, `bottomHud`), `CLEAN_THE_PARTY_MISTAKE_LOG.md` CTP-075 and CTP-087.
 - **Status:** Resolved
 - **Recurred 2026-12-07 (third and fourth cases):** Clean the Party CTP-107: an offer card covered the room line. CTP-109: with the inventory open, toasts hid under the party banner. Mechanical check added: `tools/audit_ui_overlap.luau` lists every visible text or button that overlaps a new card or toast, and says which one is drawn on top. Spot-checked on CTP-107: the room line at its old spot gave 2 overlaps, and the fix gave 0.
+- **Recurred 2026-12-08 (fifth and sixth cases, by windows):** Clean the Party CTP-113. The 1080p inventory's edge cut 65 px off the FREE SPIN widget and about 10 px off the menu tiles. An A06 panel covered 43 of the 50 px of the compact menu's Settings tile, leaving a sliver beside it. Only captures showed them: the mechanical check existed, but I ran it for new cards only, never with a window open. Windows count as on-screen moments: run the overlap probe with each window open, on each phone and at 16:9. The fix pattern is to hide what a window would cut, and bring it back on close.
 
 ### M-022: A setting was read everywhere and set nowhere
 - **Date:** 2026-12-06
@@ -523,6 +525,7 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
   - The 1080p desktop, untested before, showed the inventory over the FREE SPIN widget and the menu's tiles. Both now step aside while it is open.
   - New rule: a window that would fit below 1 on a phone gets its own phone layout. Rule 7 now gives the unit formula.
   - Mechanical check: the project's scroll scan (`tools/scan_touch.luau`) runs the touch audit at each scroll step of every list. It found the 8 to 9 px rows below the fold that the HUD-only runs had missed.
+  - The test player had pets, so the empty inventory, every new player's first view, went unmeasured until the last run; its line drew at 9 px. Measure each screen's empty state too.
 
 ### M-035: Hit Luau's 200-local limit twice in one task
 - **Date:** 2026-12-07
@@ -739,7 +742,7 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
   - The scan audits each screen as it stands, then at each scroll step of every shown list, so rows below the fold are measured too.
   - Before any "dead button" verdict, calibrate clicks for each simulated device with a `UserInputService.InputBegan` probe.
   - A full-screen phone window hides what it would sit on and restores it on close. `GuiService.TouchControlsEnabled = false` removes the jump button and stick. HUD widgets sit in full-screen holder frames, so their own Visible logic stays untouched.
-  - Before closing a pass, list every HUD button under each open window's box at 16:9 as well.
+  - Before closing a pass, run the overlap probe with each window open, on each phone and at 16:9, and measure each window's empty state (a new player's first view).
 - **Why:** It found what the HUD-only audit had missed: a window shrunk to 0.36 scale, 8 to 9 px rows in scrolled lists, and a desktop window over two HUD widgets. It also turned a "dead" button into a measured click offset instead of a false bug.
 - **When to reuse:** Any Roblox UI pass that must hold on phones.
 - **Limits:**
