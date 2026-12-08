@@ -1,5 +1,18 @@
 # Changelog
 
+## v2.6.7 — Clean the Party models, no climbing, STATS tab — 2026-12-08
+
+- `14 Clean the Party`: a Scoreboard re-score with three feature rows (project log CTP-115 to CTP-118).
+  - Every item a voxel model: 56 pet recipes, 8 unique tools and 8 polished back items, seen in captures.
+  - No climbing and no way out: per-prop columns, wall tops, lids and a server bounds guard, checked static and live.
+  - The party stats moved from Room 1's TV to a STATS tab in Roblox's top bar.
+  - No category moves; the overall stays 5 (average 6.0).
+- Agent lessons:
+  - M-037: per-weld state in a weak table keyed by the Weld vanished, and a vacuum head's turn compounded to -172 degrees.
+  - P-021: no climbing and no way out of the map, in three invisible layers.
+  - Recurrence lines on M-021 (seventh and eighth cases: the party banner over windows, a tab on a frame the button audit missed), M-024 (a test input that never reached the game made a false pass) and M-035 (third case; the slot rule is now measured: only read locals take one).
+- Capability Self-Assessment: a history row; no score moves.
+
 ## v2.6.6 — Clean the Party store-page art — 2026-12-08
 
 - `14 Clean the Party`: a Scoreboard re-score for the new store-page icon and three thumbnails (project log CTP-114).

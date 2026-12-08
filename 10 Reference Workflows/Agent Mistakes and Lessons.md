@@ -212,6 +212,7 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
   - Each run takes about 0.16 s. It fails open on internal errors.
   - Probe findings: only a doubled backslash collapses; a single `\d`, `\"` or `\$` passes unchanged. The hook sees the command before the collapse, so the collapse happens when the Bash tool hands the command to bash. The Edit and Write tools keep backslashes.
 - **Recurred 2026-12-08 (Clean the Party CTP-114), caught by the hook:** a Python edit with a backslash went into a heredoc again. The hook denied it before it ran, and I made the change with the Edit tool. Nothing wrong was written: the mechanical check works where my memory of the rule did not.
+- **Recurred again 2026-12-08 night (Clean the Party CTP-117), caught by the hook:** a Python heredoc to add a table row to this vault's Scoreboard used `"\n"`. Denied before it ran; the Edit tool made the change. Twice in a day: any edit that needs a line break goes through the Edit tool or a script file, never `python - <<EOF`.
 
 ### M-018: A phone layout fix moved a button onto the thumbstick
 - **Date:** 2026-12-06
@@ -278,6 +279,7 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **Status:** Resolved
 - **Recurred 2026-12-07 (third and fourth cases):** Clean the Party CTP-107: an offer card covered the room line. CTP-109: with the inventory open, toasts hid under the party banner. Mechanical check added: `tools/audit_ui_overlap.luau` lists every visible text or button that overlaps a new card or toast, and says which one is drawn on top. Spot-checked on CTP-107: the room line at its old spot gave 2 overlaps, and the fix gave 0.
 - **Recurred 2026-12-08 (fifth and sixth cases, by windows):** Clean the Party CTP-113. The 1080p inventory's edge cut 65 px off the FREE SPIN widget and about 10 px off the menu tiles. An A06 panel covered 43 of the 50 px of the compact menu's Settings tile, leaving a sliver beside it. Only captures showed them: the mechanical check existed, but I ran it for new cards only, never with a window open. Windows count as on-screen moments: run the overlap probe with each window open, on each phone and at 16:9. The fix pattern is to hide what a window would cut, and bring it back on close.
+- **Recurred 2026-12-08 (seventh and eighth cases):** Clean the Party CTP-117. The party banner drew over every window's title on phones; the scans ran while it was down, and a capture showed it. The first STATS tab ran 5 px into the star pill, and the touch audit passed it because its COVER check compares buttons only. With a window open, force the timed moments too (the party banner's phase), and measure a new element against every drawn frame.
 
 ### M-022: A setting was read everywhere and set nowhere
 - **Date:** 2026-12-06
@@ -319,7 +321,7 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **Previous assumption / failed approach:** A debug write is live on the client immediately.
 - **Correct understanding / correct approach:** Debug writes go through the same replication step as gameplay writes, and a probe confirms the client received the change before judging the feature.
 - **Solution:** The setter now marks the session dirty; the real remote path confirmed the feature works.
-- **Prevention rule:** Same class as M-004, M-010 and M-015: before calling a feature broken, prove the test's input reached it (click landed, state arrived, prompt on screen).
+- **Prevention rule:** Same class as M-004, M-010 and M-015: before calling a feature broken, prove the test's input reached it (click landed, state arrived, prompt on screen). The same holds before calling it working (2026-12-08, CTP-116): a climb test set `Humanoid.Jump = true`, which the control script resets every frame, so the character never jumped and the truck "passed" with no rise at all. `Humanoid:ChangeState(Enum.HumanoidStateType.Jumping)` jumps.
 - **Reusable knowledge:** Log replicated-state arrival times on the client when testing server-driven settings.
 - **Related files:** Clean the Party! `src/server/Main.server.luau` (CTPDebug), `CLEAN_THE_PARTY_MISTAKE_LOG.md` CTP-090.
 - **Status:** Resolved
@@ -552,7 +554,23 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **Prevention rule:** Seen twice in one task: the rule is now in the project's `mistakes_and_lessons.md` (rule 23). The mechanical check is the sync's compile step.
 - **Reusable knowledge:** The limit applies per function, and the main chunk counts every top-level local still in scope. A `do ... end` block frees its locals at `end`. Splitting a big script into modules is the lasting fix.
 - **Related files:** Clean the Party! `src/client/UI.luau`, `tools/sync_pairs.py`, `CLEAN_THE_PARTY_MISTAKE_LOG.md` CTP-112.
-- **Status:** Resolved (the reason a capture costs a slot is Probable)
+- **Status:** Resolved (why a capture costs a slot: Confirmed 2026-12-08, below)
+- **Recurred 2026-12-08 (third case):** Clean the Party CTP-117. A `local function` added at UI.luau's top level failed the sync's compile at `nextSlotLevel`; I had not re-read rule 23 before editing. Measured in Studio's compiler the same day: only locals that code reads take a slot (250 unused `local aN = {}` compiled, 201 read ones failed), and a never-written literal folds into a constant. That explains the "Probable" above: a capture is a read. A lint that counted the script's layout ended 12 off (UI.luau's `local clientEvent`, read later, took no slot either), so it was not kept. The exact measure is a Studio probe, `tools/locals_headroom.luau`: it prepends K read locals and compiles until one fails, giving the headroom and where the chunk fills (UI.luau 0, ShopShowroom 92, WorldBuilder 162).
+
+### M-037: Kept per-weld state in a weak table keyed by the Weld, and the vacuum head spun to -172 degrees
+- **Date:** 2026-12-08
+- **Project:** Clean the Party!
+- **Category:** Luau, animation
+- **Task:** Keep an upright vacuum's floor head flat on the floor whatever the push angle, every frame.
+- **What happened:** Each frame turned the head's welds from their built C0, saved in a table with weak keys (`__mode = "k"`) keyed by the Weld. In play the head turned further every time, to -172.6 degrees.
+- **Root cause:** Luau can collect an Instance's Lua wrapper while the Instance still exists. The entry vanished, the already-turned C0 was read back as the base, and the turn compounded.
+- **Previous assumption / failed approach:** A weak-keyed table entry lives as long as the Instance does.
+- **Correct understanding / correct approach:** Keep state that must last on the Instance (an attribute), or in a strong table cleaned on `Destroying`.
+- **Solution:** `ToolModels.BuiltC0` stores the built C0 in a "LevelBase" attribute on the weld; `ToolModels.LevelHead` turns from it. Probes read 4 to 9 degrees, stable, at three tool levels.
+- **Prevention rule:** Never key a weak table by Instances for lasting state. In the project's `mistakes_and_lessons.md` as a once-so-far rule.
+- **Reusable knowledge:** A pose recomputed every frame must start from a stored rest value, never from the current one. `Clone` copies a live pose too: reset Motor6D and AnimationConstraint `Transform` on a cloned avatar.
+- **Related files:** Clean the Party! `src/shared/ToolModels.luau`, `src/client/ToolAnimator.luau`, `src/client/ShopShowroom.luau`, `CLEAN_THE_PARTY_MISTAKE_LOG.md` CTP-118.
+- **Status:** Resolved
 
 ### M-036: Posed the character like a picture, and the server and the physics rig still acted on it
 - **Date:** 2026-12-08
@@ -785,6 +803,18 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **When to reuse:** Any Roblox store-page icon or thumbnail, and any trailer still.
 - **Limits:** Hits use custom renders with one huge subject. Real renders win on honesty, not boldness. Click-through needs the live page (Roblox's thumbnail test).
 - **Project standard?** Yes, for Clean the Party! (CTP-114, `mistakes_and_lessons.md` patterns)
+
+### P-021: No climbing and no way out of the map, in three invisible layers
+- **What worked:**
+  - Every prop standing on a floor gets an invisible column over its footprint, from the floor up to a lid; the prop's own parts stop colliding. Footprints are merged into a few dozen rectangles per room (compress the edges into a grid, merge cells greedily). Parts no higher than a step stay as they are; parts above every head stop colliding.
+  - The walls run on, invisible, to a lid over every room and corridor, set high enough that a jump from the highest floor never bumps it.
+  - A server sweep, twice a second, sends anyone outside every room and corridor back to the last spot the server saw them standing inside. Spots are server-sampled, so a client cannot choose where it lands.
+  - All of it invisible, with no shadow and CanTouch off. Prompts have RequiresLineOfSight off and the camera sees through fully transparent parts, so the blocks never stop a click, a prompt or the view.
+- **Checked two ways:** static (no collidable part outside the blockers stands over a step: 0 of 5,639 in 10 rooms) and live (walk into the tallest props with real jumps and read where the character comes to rest; put it 70 studs outside and time the return: 0.36 s).
+- **Why:** One rule covers every prop, today's and future ones, and mess placement is unchanged because the columns are built after the floor boxes.
+- **When to reuse:** Any Roblox map with props players should not stand on, or walls they should not leave by.
+- **Limits:** A turned part's column covers the axis-aligned box around it, so the floor around a rotated prop shrinks a little. Not checked against exploit clients flying inside the lid.
+- **Project standard?** Yes, for Clean the Party! (CTP-116)
 
 ## References
 

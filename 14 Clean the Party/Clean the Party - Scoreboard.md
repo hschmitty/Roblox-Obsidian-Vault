@@ -304,6 +304,20 @@ Not tested:
 - the rounded icon tile on the real site, seen only in a 150 px mock;
 - whether a real player can tell what the game is from these images.
 
+## Re-score: every item a voxel model, no climbing, STATS tab (2026-12-08, night)
+
+The user asked for a polished pixel model for every item, no prop a player can stand on, no way out of the map, and the party stats moved from Room 1's TV to a tab at the top right (project log CTP-115 to CTP-118).
+
+| Feature | Func | Visual | UX | Perf | Rel | Cons | Pres | Evidence |
+|---|---|---|---|---|---|---|---|---|
+| Pets, tools and back items as voxel models | 6 | 6 | n/a | p | p | 6 | 6 | Tested (captures): all 56 pets on five pages, all 8 tools in hand, bags 1–8, the presents and the Shop Room. 40 pets had been one recoloured body and 16 had none. Pets cost 45–148 parts and 2–8 ms each, cached. No side-by-side with hit games' pets; phone frame time untested |
+| No climbing, no way out | 6 | n/a | 6 | p | 6 | 6 | n/a | Tested (Play): 0 of 5,639 room parts can be stood on outside the blockers; real jumps at the trucks of three rooms end on the floor; a player put 70 studs outside is back in 0.36 s. Not checked on a phone or against exploit clients |
+| STATS tab and Party Stats page | 6 | 6 | 6 | n/a | p | 6 | 6 | Tested (Device Simulator): the pill sits in Roblox's top bar with 0 overlaps on the A06, the iPhone 17 Pro and 1080p; a tap opens the page; scans at 0. The party banner now waits while it would cover a window (phones) and stays at 1080p |
+
+No category moves. Visuals and Overall polish are at their cap of 7 without a side-by-side benchmark, and the new models have none yet. Technical quality stays 6: the server now returns anyone outside the map, but saving and multiplayer are still untested. The overall stays **5** (average 6.0): the gate still fails on Q8.
+
+Not tested: pets and back items on a real phone; a second player; the countdown sound while a window hides the banner.
+
 ## History
 
 | Date | Milestone | Overall | What changed |
@@ -320,6 +334,7 @@ Not tested:
 | 2026-12-07 (night) | Phone check of the evening's UI | 5 (average 5.8) | 10 layout problems found on the Galaxy A06 and iPhone 17 Pro, all fixed and seen (CTP-112). Phone audits at 0 on both. No category moves: UI/UX is capped at 7, and small visible defects keep Overall polish at 6 |
 | 2026-12-08 | Phone pass 2: older screens, phone inventory, 1080p | 5 (average 6.0) | Overall polish 6→7: the four defects that held it are fixed and seen (CTP-113). The pet inventory gets a phone layout at full scale; every audited screen is at 0 on the A06 and the iPhone 17 Pro, empty inventory included; the menu steps aside under windows (any window on phones, the inventory at 1080p). Real phones untested |
 | 2026-12-08 | Store-page icon and thumbnails from the voxel game | 5 (average 6.0) | Icon 4→5 and thumbnails 3→6 (Visual): real in-game renders, compared side by side with four hits (CTP-114). On Q3, the store-art clause is fixed and the avatar clause is Unverified. Q8 is still No. Nothing uploaded |
+| 2026-12-08 (night) | Every item a voxel model, no climbing, STATS tab | 5 (average 6.0) | Three feature rows added (6s): 56 pet recipes, 8 unique tools and 8 polished back items, seen in captures; per-prop columns, wall tops, lids and a server bounds guard, checked static and live; the party stats moved to a top-bar STATS tab. No category moves: no side-by-side for the models, Q8 still No (CTP-115 to CTP-118) |
 
 ## References
 
