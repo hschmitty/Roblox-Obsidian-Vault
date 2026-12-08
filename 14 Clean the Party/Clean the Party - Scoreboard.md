@@ -272,6 +272,38 @@ Everything the phone check left open was fixed and seen in the Device Simulator,
 
 The category average rises to 6.0 (54/9). The overall stays **5**: the gate still fails on Q3 and Q8, and Progression, Performance and Originality are at 5. Still untested: real phones, 16:9 phones (36 px by calculation), and whether prompts draw over the menu on a real screen.
 
+## Re-score: store-page icon and thumbnails (2026-12-08)
+
+The project has a new 512 icon and three 1920x1080 thumbnails, all real Play-mode renders of the voxel game (project CTP-114):
+- the icon: a sweep of confetti with the golden duck;
+- T1: Room 1 being cleaned;
+- T2: a real sale at the Neon Disco truck;
+- T3: a line-up of six pets.
+
+Every effect in them is the game's own, frozen mid-flight. The one number is the real sold banner of a real sale. No text was added.
+
+The old `icon.png` and `thumbnail.png` stay in `assets/promo/` beside the new files. Nothing is uploaded: that waits for the user's OK.
+
+| Feature | Func | Visual | UX | Perf | Rel | Cons | Pres | Evidence |
+|---|---|---|---|---|---|---|---|---|
+| Store-page icon (was 4/4/4) | n/a | 5 | n/a | n/a | n/a | 7 | 5 | Tested side by side: `promo_icon_vs_squishy_pet_sim`, `promo_icon_vs_grow_a_garden`, and four hits at 150 px on rounded tiles (`promo_icon_150px_row`). Bright and in the game's own style, and it reads at 150 px. Busier, with a smaller subject, than the hits' one custom-rendered subject on a plain saturated ground |
+| Store-page thumbnails (was 3/3/3) | n/a | 6 | n/a | n/a | n/a | 7 | 6 | Tested side by side: `promo_thumb1_vs_grow_a_garden`, `promo_thumb2_vs_steal_a_brainrot`, `promo_thumb3_vs_squishy_pet_sim`. Each shows action and the voxel world, with one short line of text in all three. Weaker than the hits: T1 has more clutter and no single focal point, T2 is a night scene, and T3's pets are small next to a giant custom render |
+
+The side-by-sides are in the project's `screenshots/2026-12-08/promo_*.png`, with old against new for the icon and the thumbnail.
+
+| # | Question | Previous | Now | Evidence label | Evidence |
+|---|---|---|---|---|---|
+| 3 | Belongs to the style | No (the all-black avatar and the old promo art) | Unverified (one clause left) | Tested (store art); Probable (avatar) | The store-art clause is fixed: all four new pieces are renders of the voxel game, and the old ones were not (`promo_icon_old_vs_new`, `promo_thumb_old_vs_new`). The world was already Yes (2026-12-05). A classic HumanoidDescription renders in full colour in this game, so the all-black avatar is probably the tester's own outfit. Not checked with a second account |
+| 8 | A benchmark fan would call it well made | No | No | Tested (store art side by side) | The store art is honest but less bold than the hits: busier scenes and smaller subjects than their custom renders. No side-by-side of gameplay yet |
+
+No category moves. Visuals and Overall polish are already at their cap of 7, and the store art was one of several things behind them. The overall stays **5** (average 6.0): the gate still fails on Q8, Q3 is not a full Yes, and Progression, Performance and Originality are at 5.
+
+Not tested:
+- the upload;
+- click-through, since Roblox's thumbnail test needs the live page;
+- the rounded icon tile on the real site, seen only in a 150 px mock;
+- whether a real player can tell what the game is from these images.
+
 ## History
 
 | Date | Milestone | Overall | What changed |
@@ -287,6 +319,7 @@ The category average rises to 6.0 (54/9). The overall stays **5**: the gate stil
 | 2026-12-07 (evening) | Whole-game playtest, timed offers, ages 5/10/16 | 5 (average 5.8) | 17 findings fixed and seen (CTP-093 to CTP-111; CTP-110 open). Placement and colour audits at 0 in all 10 rooms. Auto Clean offer, AUTO button, picture-first offer cards, codes, party MVP and best party. Three feature rows added. No category moves: phones were not re-run, and the gate still fails on Q3 and Q8 |
 | 2026-12-07 (night) | Phone check of the evening's UI | 5 (average 5.8) | 10 layout problems found on the Galaxy A06 and iPhone 17 Pro, all fixed and seen (CTP-112). Phone audits at 0 on both. No category moves: UI/UX is capped at 7, and small visible defects keep Overall polish at 6 |
 | 2026-12-08 | Phone pass 2: older screens, phone inventory, 1080p | 5 (average 6.0) | Overall polish 6→7: the four defects that held it are fixed and seen (CTP-113). The pet inventory gets a phone layout at full scale; every audited screen is at 0 on the A06 and the iPhone 17 Pro, empty inventory included; the menu steps aside under windows (any window on phones, the inventory at 1080p). Real phones untested |
+| 2026-12-08 | Store-page icon and thumbnails from the voxel game | 5 (average 6.0) | Icon 4→5 and thumbnails 3→6 (Visual): real in-game renders, compared side by side with four hits (CTP-114). On Q3, the store-art clause is fixed and the avatar clause is Unverified. Q8 is still No. Nothing uploaded |
 
 ## References
 

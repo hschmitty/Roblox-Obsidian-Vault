@@ -205,7 +205,13 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **Reusable knowledge:** A string lint is about 80 lines of Python. It must understand `--` comments, `--[[ ]]` blocks, `[[ ]]` / `[=[ ]=]` long strings and escapes.
 - **Related files:** Clean the Party! `tools/lint_strings.py`, `CLEAN_THE_PARTY_MISTAKE_LOG.md` CTP-084, `mistakes_and_lessons.md` rules 11-12.
 - **Status:** Resolved
-- **Recurred 2026-12-07:** VideoIntelligence VI-L018. A Windows path in a Markdown patch lost its doubled backslashes; the output was right only because the path had no `\n` or `\t`. Per-project lints don't cover new projects, so the general guard is a Claude Code PreToolUse hook that rejects Bash commands combining `python`, a heredoc and a backslash. Proposed to the user, not installed.
+- **Recurred 2026-12-07:** VideoIntelligence VI-L018. A Windows path in a Markdown patch lost its doubled backslashes; the output was right only because the path had no `\n` or `\t`. Per-project lints don't cover new projects, so the general guard is a Claude Code PreToolUse hook that rejects Bash commands combining `python`, a heredoc and a backslash.
+- **Hook installed 2026-12-07 (user approved):** `~/.claude/hooks/block_python_heredoc_backslash.py`, registered under PreToolUse/Bash in `~/.claude/settings.json`.
+  - Its self-test (`--self-test`) covers 10 block and 8 allow cases.
+  - Verified live: a heredoc with a backslash was denied with the fix in the message, and a clean heredoc ran.
+  - Each run takes about 0.16 s. It fails open on internal errors.
+  - Probe findings: only a doubled backslash collapses; a single `\d`, `\"` or `\$` passes unchanged. The hook sees the command before the collapse, so the collapse happens when the Bash tool hands the command to bash. The Edit and Write tools keep backslashes.
+- **Recurred 2026-12-08 (Clean the Party CTP-114), caught by the hook:** a Python edit with a backslash went into a heredoc again. The hook denied it before it ran, and I made the change with the Edit tool. Nothing wrong was written: the mechanical check works where my memory of the rule did not.
 
 ### M-018: A phone layout fix moved a button onto the thumbstick
 - **Date:** 2026-12-06
@@ -548,6 +554,23 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **Related files:** Clean the Party! `src/client/UI.luau`, `tools/sync_pairs.py`, `CLEAN_THE_PARTY_MISTAKE_LOG.md` CTP-112.
 - **Status:** Resolved (the reason a capture costs a slot is Probable)
 
+### M-036: Posed the character like a picture, and the server and the physics rig still acted on it
+- **Date:** 2026-12-08
+- **Project:** Clean the Party!
+- **Category:** Studio, animation, QA
+- **Task:** Stage store-page shots (icon and thumbnails) from real gameplay moments in Play mode.
+- **What happened:**
+  - With the HumanoidRootPart anchored on the client for posing, holding E cleaned 0 pieces at 25 spots, and a new room loaded 0 mess pieces.
+  - A pose written in RenderStepped, PreRender or PostSimulation never showed on the avatar.
+- **Root cause:** I treated a posed character as a still picture. An anchored root does not replicate, so the server kept its old position: it refused cleans on reach and sent mess for the old room. The avatar's joints are AnimationConstraints, so physics drives them, and the game's animator wrote Transform in PreSimulation, after my writes in the other events.
+- **Previous assumption / failed approach:** Anchoring only freezes the body, and any per-frame event can override a joint.
+- **Correct understanding / correct approach:** Move the root for real (unanchored) whenever the server must see the player, and anchor only for shots that stay on the client. Find the joint type and the event the game's animator writes in first, then write in that event, connected after it.
+- **Solution:** Unanchor and move before cleaning or loading a room, then anchor for the shot. Poses are written in a PreSimulation connection made after the animator's.
+- **Prevention rule:** In the project's `mistakes_and_lessons.md` as two once-so-far rules (CTP-114).
+- **Reusable knowledge:** An InputBegan probe that proves the key arrived points the search at the server side. A client-anchored root is invisible to every server position check: reach, streaming and region triggers.
+- **Related files:** Clean the Party! `src/client/ToolAnimator.luau`, `src/client/CleanController.luau`, `CLEAN_THE_PARTY_MISTAKE_LOG.md` CTP-114.
+- **Status:** Resolved
+
 <!-- Template
 ### M-00X: short title
 - **Date:**
@@ -750,6 +773,18 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
   - MCP captures never draw prompts (rule 5).
   - The scan reads boxes and text sizes, not taste: look at a capture of each screen.
 - **Project standard?** Yes, for Clean the Party! (CTP-113, `mistakes_and_lessons.md` rule 13)
+
+### P-020: Store-page art from real gameplay renders, frozen at the right moment
+- **What worked:**
+  - Render at 4K: a 3840x2160 Device Simulator device at ActualResolution. `screen_capture` scales it down to 1920x1080, supersampled.
+  - Use real moments, frozen: play the moment for real (a sale through the real remote), then clone its effects mid-flight (thrown bags, cleaned pieces) and set emitter TimeScale to 0. The number on screen comes from the real payload.
+  - For big UI text at 4K, put the game's own label on a camera-facing SurfaceGui card, because TextScaled stops at 100 px.
+  - Keep a generic avatar with no name on screen, and stage it in Play only, so nothing is saved.
+  - Judge the result side by side with hit icons at the size the home page shows (150 px, rounded tiles).
+- **Why:** It fixed a "style" gate failure honestly: every pixel is the real game, and the side-by-side showed exactly where it still trails the hits (smaller subjects, busier scenes than custom renders).
+- **When to reuse:** Any Roblox store-page icon or thumbnail, and any trailer still.
+- **Limits:** Hits use custom renders with one huge subject. Real renders win on honesty, not boldness. Click-through needs the live page (Roblox's thumbnail test).
+- **Project standard?** Yes, for Clean the Party! (CTP-114, `mistakes_and_lessons.md` patterns)
 
 ## References
 

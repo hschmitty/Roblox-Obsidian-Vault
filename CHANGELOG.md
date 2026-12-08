@@ -1,5 +1,17 @@
 # Changelog
 
+## v2.6.6 — Clean the Party store-page art — 2026-12-08
+
+- `14 Clean the Party`: a Scoreboard re-score for the new store-page icon and three thumbnails (project log CTP-114).
+  - All four are real Play-mode renders of the voxel game, compared side by side with four hits.
+  - Visual scores: the icon goes from 4 to 5 and the thumbnails from 3 to 6.
+  - Gate Q3: the store-art clause is fixed, and the avatar clause is Unverified. Q8 stays No.
+  - The overall stays 5, with an average of 6.0. Nothing is uploaded to Roblox.
+- Agent lessons:
+  - M-036: a posed character was treated as a picture. A root anchored on the client does not replicate, and AnimationConstraint poses need PreSimulation.
+  - Recurrence line on M-017: a heredoc with a backslash again, caught by the hook.
+- Agent pattern P-020: store-page art from real gameplay renders, frozen at the right moment, judged at 150 px.
+
 ## v2.6.5 — Clean the Party phone pass 2 — 2026-12-08
 
 - `14 Clean the Party`: a Scoreboard re-score for the second phone pass (project log CTP-113). Everything the first phone check left open was fixed and seen on a Galaxy A06, an iPhone 17 Pro and a 1080p desktop in the Device Simulator. Overall polish 6→7; the category average is 6.0, and the overall stays 5.
