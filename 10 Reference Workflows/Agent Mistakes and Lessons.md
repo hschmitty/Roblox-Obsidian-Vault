@@ -664,6 +664,39 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **Related files:** Clean the Party! `src/client/UI.luau` (tutorial block), `tools/audit_ui_overlap.luau` (GUIDES), `CLEAN_THE_PARTY_MISTAKE_LOG.md` (CTP-122's correction, CTP-127).
 - **Status:** Resolved in the Device Simulator; a real phone pending
 
+### M-043: Dressed a cleaning game's floor with static litter, and players swept at it
+- **Date:** 2026-12-09
+- **Project:** Clean the Party!
+- **Category:** 3D, environment, gameplay
+- **Task:** Make the party houses look lived-in after a party.
+- **What happened:** Static popped balloons, party hats, gift wrap and confetti lay on the floors as decor. They looked exactly like the cleanable mess, so the player tried to clean them and nothing happened ("What is left behind? I'm not able to clean it up").
+- **Root cause:** I dressed the scene for mood without asking what a player reads as interactive. In a game whose verb acts on the floor, the floor is gameplay space.
+- **Previous assumption / failed approach:** Flavour litter is harmless set dressing.
+- **Correct understanding / correct approach:** Anything that looks like the game's targets must be a target. Flavour goes where the verb does not reach (tables, shelves, walls, ceilings).
+- **Solution:** Removed all floor litter from the house builders; the only litter is real mess.
+- **Prevention rule:** Before placing decor, name the game's verbs and keep look-alikes of their targets out of the space the verbs act on.
+- **Reusable knowledge:** Any game with pickups, collectables, enemies or cleanables: decor that resembles them creates false targets (the same goes for coin-coloured props in a coin game).
+- **Related files:** Clean the Party! `src/server/Services/HouseBuilder.luau`, `HousePlans.luau`, `CLEAN_THE_PARTY_MISTAKE_LOG.md` (CTP-128).
+- **Status:** Resolved
+
+### M-044: Checked "text doesn't overlap" on ScreenGui text only, and world signs drew under the HUD
+- **Date:** 2026-12-09
+- **Project:** Clean the Party!
+- **Category:** UI, QA
+- **Task:** "Make sure all the text on the screen doesn't overlap each other" (with a shop restyle and a present window redesign), on the Galaxy A06, iPhone 17 Pro and 1080p.
+- **What happened:** The text probe found and I fixed five ScreenGui problems (a window title over the HUD's day lines on short screens, a grid's short last row off-centre, a ribbon clearance box that shrank a column to 10 px text, a 10 px bonus label, a tab marker the same yellow as the 3D sign behind it). The probe then passed, but from the spawn camera a present's name billboard sat behind the tutorial card and the guide arrow, cut to "...kle Present".
+- **Root cause:** "Text on the screen" meant ScreenGui text to my probe, while the player reads world billboards too. Promoted rule 8's lesson (know what a probe measures) applied again.
+- **Previous assumption / failed approach:** A text probe over PlayerGui covers all the text a player sees.
+- **Correct understanding / correct approach:** Project every billboard the camera shows to a viewport box (its StudsOffset in camera axes, its scale size times pixels per stud at its depth) and check it with the ScreenGui text, from the spawn camera on each device. In the game, a sign hides itself while its box meets the HUD or the guide arrow's projected bounding box.
+- **Solution:** The present-sign loop hides a sign under the currency bar, day lines, tutorial card or guide arrow; `tools/probe_text_signs.luau` counts signs as text.
+- **Prevention rule:** An overlap check names what it measures (ScreenGui text, billboards, 3D guides) and covers all three from the spawn camera before it is quoted as "no overlap".
+- **Reusable knowledge:**
+  - `WorldToViewportPoint` is in viewport pixels; add the GUI inset to an AbsolutePosition to compare (or use `WorldToScreenPoint`).
+  - UIGridLayout centres the block of cells, never a short last row: place such grids by hand with centre anchors.
+  - A clearance box must use the element's own drawn size, not a neighbour's.
+- **Related files:** Clean the Party! `src/client/UI.luau` (`dayLines`, the present-sign loop, `builders.Present`), `src/client/ShopShowroom.luau`, `tools/probe_text_signs.luau`, `CLEAN_THE_PARTY_MISTAKE_LOG.md` (CTP-129).
+- **Status:** Resolved in the Device Simulator; a real phone pending
+
 <!-- Template
 ### M-00X: short title
 - **Date:**
