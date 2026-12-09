@@ -14,7 +14,7 @@ Status labels: **Confirmed** (tested or reliable evidence), **Probable**, **Unco
 Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, which is loaded every session, because a rule that lives only in a log was not read at the moment it mattered (M-008).
 
 1. **Done means seen.** Tick a task only with named playtest evidence (screenshot, video, remote probe). Untested items are listed as untested. (M-003; repeated across the Clean the Party! passes)
-2. **Roblox clicks come from the GUI, not the image.** Read `AbsolutePosition + AbsoluteSize/2` in the Client datamodel before every user_mouse_input click. A dead click means "wrong coordinates" before "broken feature". (M-004; repeated 3 times)
+2. **Roblox clicks come from the GUI, not the image.** Read `AbsolutePosition + AbsoluteSize/2` in the Client datamodel before every user_mouse_input click. A dead click means "wrong coordinates" before "broken feature". (M-004; repeated 4 times, the last in Clean the Party! CTP-126: a click read off a screenshot landed on the wrong button, because screen y is GUI y plus the 58 px top bar)
 3. **Roblox emoji: Unicode 12 or older only.** 🪙 🪶 🛝 🦭 render as boxes. Run an automated check (Clean the Party!: `tools/lint_emoji.py`) before syncing UI text. (M-009; repeated)
 4. **execute_luau `require` returns a separate module copy.** Inspect instances or GUI, or call the real remotes; never read module tables for live state. (M-010; repeated)
 5. **Never judge a Roblox prompt or AlwaysOnTop billboard from an MCP capture.** MCP `screen_capture` leaves them out, and a prompt hides while its anchor is off screen or the camera is Scriptable. Probe the prompt's bubble in PlayerGui (Clean the Party!: `tools/probe_prompt.luau`) or take a real desktop screenshot. (M-015; repeated)
@@ -602,6 +602,51 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **Prevention rule:** In the project's `mistakes_and_lessons.md` as a once-so-far rule (CTP-119).
 - **Reusable knowledge:** The same holds for any still or trailer frame of a thrown, flying or falling effect, and for in-game cameras that show one.
 - **Related files:** Clean the Party! `src/client/UI.luau` (truck throw), `CLEAN_THE_PARTY_MISTAKE_LOG.md` CTP-119.
+- **Status:** Resolved
+
+### M-039: Filled a pet icon's disc with the pet's own colour, and the pet vanished into it
+- **Date:** 2026-12-08
+- **Project:** Clean the Party!
+- **Category:** UI
+- **Task:** Replace the AI-drawn pet icons, which looked nothing like the pets, with each pet's real voxel model.
+- **What happened:** The inventory slot kept its old orb, filled with the pet's colour. That is also the model's body colour, so on the iPhone 17 Pro a 42 px Balloon Dog was a pink shape on a pink disc, and every white pet would have been white on white.
+- **Root cause:** I swapped the subject inside a frame and never re-read the frame against the new subject. The orb was designed for an emoji drawn in other colours.
+- **Previous assumption / failed approach:** The model reads on any background because it has shading.
+- **Correct understanding / correct approach:** An icon on a disc needs contrast with the disc. Keep the subject's hue at the other end of lightness: a deep shade behind light subjects, a pale tint behind dark ones.
+- **Solution:** Luminance 0.4 or more: the hue 60% toward black (golden pets: deep gold). Under 0.4: 70% toward white. Seen with light, dark, white and golden pets on the iPhone and at 1080p (`iphone_orbs_after`, `hd1080_pet_inventory`).
+- **Prevention rule:** In the project's `mistakes_and_lessons.md` as a once-so-far rule (CTP-126).
+- **Reusable knowledge:** Any portrait, avatar or item icon on a coloured badge, tile or rarity disc.
+- **Related files:** Clean the Party! `src/client/UI.luau` (inventory grid), `CLEAN_THE_PARTY_MISTAKE_LOG.md` CTP-126.
+- **Status:** Resolved
+
+### M-040: A light with its shadows off lit the room behind the wall
+- **Date:** 2026-12-08
+- **Project:** Clean the Party!
+- **Category:** environment
+- **Task:** Turn each party room into a house, with a hallway behind its north wall.
+- **What happened:** The new hallway glowed pink. The party room's corner PointLights had shadows off, so their light went straight through the wall.
+- **Root cause:** I treated walls as blocking light. In Roblox a light without shadows ignores geometry; it was harmless only while nothing stood behind the walls.
+- **Previous assumption / failed approach:** Lights that looked right before the change stay right after it.
+- **Correct understanding / correct approach:** A shadowless light reaches everything in its range, behind walls included. When geometry is added beside a lit space, re-check every light in range of it.
+- **Solution:** Aimed SpotLights (Angle 180) on Attachments in the corners, facing into the room. Seen in Play: the hallway is no longer pink and the corners still glow.
+- **Prevention rule:** In the project's `mistakes_and_lessons.md` as a once-so-far rule (CTP-123).
+- **Reusable knowledge:** Shadows off is a performance choice that only holds while the light has nothing to leak into.
+- **Related files:** Clean the Party! `src/server/Services/WorldBuilder.luau`, `src/client/WorldFX.luau`, CTP-123.
+- **Status:** Resolved
+
+### M-041: Put ceilings on rooms before probing their tallest props, and probed them first with Size.Y
+- **Date:** 2026-12-08
+- **Project:** Clean the Party!
+- **Category:** environment, 3D, QA
+- **Task:** Ceilings for 10 party rooms.
+- **What happened:** The ceilings cut a ferris wheel's top, a castle's turrets and flags, and a tree. My first probe read each part's `Size.Y` and flagged rotated parts (a chandelier disc, a carousel roof) that were not tall at all. A skylight slot, tried first, still hid the wheel's top from across the room.
+- **Root cause:** Two shortcuts: a ceiling height taken from the walls instead of from what stands in the room, and a probe that read a size along the part's own axis instead of its world box.
+- **Previous assumption / failed approach:** One ceiling height fits every room; a part's height is its `Size.Y`.
+- **Correct understanding / correct approach:** Probe every prop's rotated (world) bounding box against the planned ceiling. Where a prop is taller than the walls, raise that room's ceiling and carry the walls up.
+- **Solution:** Taller great rooms in three rooms (25 to 28 studs). Their brick bands are one piece per wall piece and a multiple of the 8-stud tile high: a Roblox `Texture` starts its tiling at each part's face edge, so neighbouring parts line up only if their extents do.
+- **Prevention rule:** In the project's `mistakes_and_lessons.md` as a once-so-far rule (CTP-123).
+- **Reusable knowledge:** Any enclosing change (a ceiling, a roof, a lid, a camera box) gets a world-box probe of what it encloses first.
+- **Related files:** Clean the Party! `src/server/Services/HouseBuilder.luau`, `src/shared/Studs.luau`, CTP-123.
 - **Status:** Resolved
 
 <!-- Template

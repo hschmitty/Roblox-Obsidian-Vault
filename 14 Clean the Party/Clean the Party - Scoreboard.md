@@ -340,6 +340,27 @@ No category moves, and the store-art scores stay where the first set put them. T
 
 Not tested: the upload; click-through; the icon tile on the real site; whether a real player can tell the game from these images. If the pets' eyes change, T3 needs another render.
 
+## Re-score: houses, room codes, real pet icons, tutorial card (2026-12-08, overnight)
+
+The user asked for each party room to become a house with hallways and a door to the next one, ceilings, windows onto a different scene per room, a different size per room, a code or easter egg in each room, pet icons that match the pets, and a playtest and rating (project log CTP-122 to CTP-126; CTP-122 is the UI session's tutorial card, tested in this pass).
+
+| Feature | Func | Visual | UX | Perf | Rel | Cons | Pres | Evidence |
+|---|---|---|---|---|---|---|---|---|
+| Houses: hallway, back rooms, windows, ceilings, a door to the next house | 6 | 6 | 6 | p | p | 6 | 6 | Tested (Play captures and probes): the hallway's light leak fixed, brick around the windows, the band seam checked with PIL, no prop through any of the 10 ceilings, Rooms 3, 4 and 7 raised for the tree, the castle and the wheel. Perf: the client holds 12,550 parts and 31,117 stud textures at spawn, 4.2 ms a frame on the dev PC only |
+| A secret code in each house | 6 | 6 | p | n/a | 6 | 6 | 6 | Tested (the real remote): paid once (+150 coins, +5 gems), refused the second time, locked houses named, unknown codes refused; all 10 notes are in the world. Whether players find the notes is untested |
+| Pet icons are the real models | 6 | 6 | 6 | p | p | 6 | 6 | Tested (Device Simulator, A06, iPhone 17 Pro, 1080p): odds rows, hatch card, inventory; audits 0. The orb colour was fixed after the pets vanished into it on the iPhone. 75 pets: 5.0 ms against 4.2 ms on the dev PC; phone untested |
+| Tutorial card (UI session, CTP-122) | 6 | 6 | 6 | n/a | p | 6 | 6 | Tested: audit and overlap 0 on 3 screens at step 1; steps 3 to 5 on the A06; step 5 and its new arrow on all 3; SKIP on all 3. Step 2 not seen |
+| Solid props you could walk into (CTP-124) | 6 | n/a | n/a | n/a | 6 | n/a | n/a | Tested: three walks into Room 1's TV stand stop at its face |
+
+- Visuals, UI/UX and Overall polish stay at 7, their cap without a side-by-side. The phone pass found two defects and fixed both (the pets hidden in their orbs; 33 px Open buttons on the A06).
+- Performance stays 5 (Observed) with a new risk: the client holds 31,117 stud textures (16,021 before the houses), and a full inventory draws 76 pet viewports. Neither has been measured on a phone.
+- Progression stays 5: the codes add a small reward for exploring, but there is still no pacing data past Room 1.
+- Gameplay 6, Audio 6, Technical quality 6 and Originality 5: no new evidence moves them.
+
+No gate answer changes. Q5 (a low-end phone within budget) stays Unverified and now carries the texture count above. The overall stays **5** (average 6.0): the gate still fails on Q8.
+
+Not tested: a real phone; the houses with a second player; whether a new player finds a code note; step 2 of the tutorial card.
+
 ## History
 
 | Date | Milestone | Overall | What changed |
@@ -358,6 +379,7 @@ Not tested: the upload; click-through; the icon tile on the real site; whether a
 | 2026-12-08 | Store-page icon and thumbnails from the voxel game | 5 (average 6.0) | Icon 4→5 and thumbnails 3→6 (Visual): real in-game renders, compared side by side with four hits (CTP-114). On Q3, the store-art clause is fixed and the avatar clause is Unverified. Q8 is still No. Nothing uploaded |
 | 2026-12-08 (night) | Every item a voxel model, no climbing, STATS tab | 5 (average 6.0) | Three feature rows added (6s): 56 pet recipes, 8 unique tools and 8 polished back items, seen in captures; per-prop columns, wall tops, lids and a server bounds guard, checked static and live; the party stats moved to a top-bar STATS tab. No category moves: no side-by-side for the models, Q8 still No (CTP-115 to CTP-118) |
 | 2026-12-08 (late night) | Store art re-rendered with the new models | 5 (average 6.0) | The icon and three thumbnails re-rendered as `_v2` beside the first set, which showed the old pets, broom and bags (CTP-119). T2 is now a daylight sale with no passes (+1.4B coins), with the bag throw rebuilt from the game's code; T3 shows the new pets. No score moves; Q8 still No. Finding for the models: the pets' white Neon eye highlights glare at close range. Nothing uploaded |
+| 2026-12-08 (overnight) | Houses, room codes, real pet icons, tutorial card | 5 (average 6.0) | Every party room is a house with a hallway, back rooms, windows, ceilings and a door to the next (CTP-123); a code in each house; pet icons are the real models (CTP-126); the UI session's tutorial card checked on 3 screens (CTP-122). The phone pass found and fixed two defects. No category moves; the performance risk grows (31,117 textures, 76 pet viewports), unmeasured on phones |
 
 ## References
 

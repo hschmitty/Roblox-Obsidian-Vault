@@ -1,5 +1,18 @@
 # Changelog
 
+## v2.6.9 — Clean the Party houses, room codes and real pet icons — 2026-12-08
+
+- `14 Clean the Party`: a Scoreboard re-score with five feature rows (project log CTP-122 to CTP-126).
+  - Every party room is a house: a hallway, back rooms, windows, ceilings and a door to the next house; a secret code in each house.
+  - Pet icons are the real voxel models; the inventory orbs now contrast with their pet.
+  - The UI session's tutorial card checked on the Galaxy A06, the iPhone 17 Pro and 1080p.
+  - No category moves; the overall stays 5 (average 6.0). The performance risk grows (31,117 stud textures, 76 pet viewports) and is unmeasured on phones.
+- Agent lessons:
+  - M-039: a pet icon on a disc of its own colour vanished.
+  - M-040: a light with its shadows off lit the room behind the wall.
+  - M-041: ceilings went on before the tallest props were probed, and the first probe read `Size.Y`.
+  - Promoted rule 2 (clicks from the GUI) recorded its fourth repeat.
+
 ## v2.6.8 — Clean the Party store art re-rendered with the new models — 2026-12-08
 
 - `14 Clean the Party`: a Scoreboard re-score for the v2 store art (project log CTP-119).
