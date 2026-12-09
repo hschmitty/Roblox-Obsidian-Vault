@@ -1,5 +1,15 @@
 # Changelog
 
+## v2.6.10 — Clean the Party tutorial card clears the 3D guides — 2026-12-08
+
+- `14 Clean the Party`: a Scoreboard addendum for project CTP-127.
+  - From the spawn camera on the Galaxy A06, the CTP-122 tutorial card hid the 3D guide arrow and the character's head. The overnight check had moved the camera first.
+  - Phones now get a short card that slides clear of the guides, and the overlap probe has a GUIDES section. Steps 0 to 5 clear on three screens.
+  - The overnight row is flagged; no category moves; the overall stays 5 (average 6.0).
+- Agent lessons:
+  - M-042: a 3D guide checked from a moved camera; a card hid it on phones.
+  - Promoted rule 8 covers the 3D guides as the spawn camera shows them (its seventh case).
+
 ## v2.6.9 — Clean the Party houses, room codes and real pet icons — 2026-12-08
 
 - `14 Clean the Party`: a Scoreboard re-score with five feature rows (project log CTP-122 to CTP-126).

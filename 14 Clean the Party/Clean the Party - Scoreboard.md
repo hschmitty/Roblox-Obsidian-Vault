@@ -349,7 +349,7 @@ The user asked for each party room to become a house with hallways and a door to
 | Houses: hallway, back rooms, windows, ceilings, a door to the next house | 6 | 6 | 6 | p | p | 6 | 6 | Tested (Play captures and probes): the hallway's light leak fixed, brick around the windows, the band seam checked with PIL, no prop through any of the 10 ceilings, Rooms 3, 4 and 7 raised for the tree, the castle and the wheel. Perf: the client holds 12,550 parts and 31,117 stud textures at spawn, 4.2 ms a frame on the dev PC only |
 | A secret code in each house | 6 | 6 | p | n/a | 6 | 6 | 6 | Tested (the real remote): paid once (+150 coins, +5 gems), refused the second time, locked houses named, unknown codes refused; all 10 notes are in the world. Whether players find the notes is untested |
 | Pet icons are the real models | 6 | 6 | 6 | p | p | 6 | 6 | Tested (Device Simulator, A06, iPhone 17 Pro, 1080p): odds rows, hatch card, inventory; audits 0. The orb colour was fixed after the pets vanished into it on the iPhone. 75 pets: 5.0 ms against 4.2 ms on the dev PC; phone untested |
-| Tutorial card (UI session, CTP-122) | 6 | 6 | 6 | n/a | p | 6 | 6 | Tested: audit and overlap 0 on 3 screens at step 1; steps 3 to 5 on the A06; step 5 and its new arrow on all 3; SKIP on all 3. Step 2 not seen |
+| Tutorial card (UI session, CTP-122) | 6 | 6 | 6 | n/a | p | 6 | 6 | Tested: audit and overlap 0 on 3 screens at step 1; steps 3 to 5 on the A06; step 5 and its new arrow on all 3; SKIP on all 3. Step 2 not seen. Later found: from the spawn camera the card hid the 3D guides on the A06, because this check had moved the camera (fixed in CTP-127, next re-score) |
 | Solid props you could walk into (CTP-124) | 6 | n/a | n/a | n/a | 6 | n/a | n/a | Tested: three walks into Room 1's TV stand stop at its face |
 
 - Visuals, UI/UX and Overall polish stay at 7, their cap without a side-by-side. The phone pass found two defects and fixed both (the pets hidden in their orbs; 33 px Open buttons on the A06).
@@ -360,6 +360,18 @@ The user asked for each party room to become a house with hallways and a door to
 No gate answer changes. Q5 (a low-end phone within budget) stays Unverified and now carries the texture count above. The overall stays **5** (average 6.0): the gate still fails on Q8.
 
 Not tested: a real phone; the houses with a second player; whether a new player finds a code note; step 2 of the tutorial card.
+
+## Re-score: the tutorial card clears the 3D guides on phones (2026-12-08, late)
+
+The UI session found that from the spawn camera on the Galaxy A06 the CTP-122 card hid the 3D guide arrow at step 4, part of it at steps 1 and 2, and the top of the character's head. The overnight re-score's step-4 check had moved the camera first (agent lesson M-042). Fixed in project CTP-127.
+
+| Feature | Func | Visual | UX | Perf | Rel | Cons | Pres | Evidence |
+|---|---|---|---|---|---|---|---|---|
+| Tutorial card and its guides (CTP-122, CTP-127) | 6 | 6 | 6 | p | p | 6 | 6 | Tested by the UI session (Device Simulator, spawn camera, no camera moves): steps 0 to 5 on the A06 and at 1080p, steps 1 to 5 on the iPhone 17 Pro. The probe's new GUIDES section finds no guide covered (smallest gaps: arrow 9 px, ribbon 7, head 19); touch audit 0, overlap 0; phone text 11 to 14 px. Studio's 38 scripts hash the same as the commit (checked by this session). Untested: the card's slide after the player turns the camera, Reduced Motion, its cost on a phone |
+
+- Phones get a short card (520 x 84 units) that slides sideways out of the guides' way; 16:9 screens keep the big card.
+- Found, not fixed: at 1080p step 2, when the nearest confetti lies straight past the player, the arrow's outline draws through the head. The fix would change which piece the tutorial points at.
+- No category moves and no gate answer changes. The overall stays **5** (average 6.0).
 
 ## History
 
@@ -380,6 +392,7 @@ Not tested: a real phone; the houses with a second player; whether a new player 
 | 2026-12-08 (night) | Every item a voxel model, no climbing, STATS tab | 5 (average 6.0) | Three feature rows added (6s): 56 pet recipes, 8 unique tools and 8 polished back items, seen in captures; per-prop columns, wall tops, lids and a server bounds guard, checked static and live; the party stats moved to a top-bar STATS tab. No category moves: no side-by-side for the models, Q8 still No (CTP-115 to CTP-118) |
 | 2026-12-08 (late night) | Store art re-rendered with the new models | 5 (average 6.0) | The icon and three thumbnails re-rendered as `_v2` beside the first set, which showed the old pets, broom and bags (CTP-119). T2 is now a daylight sale with no passes (+1.4B coins), with the bag throw rebuilt from the game's code; T3 shows the new pets. No score moves; Q8 still No. Finding for the models: the pets' white Neon eye highlights glare at close range. Nothing uploaded |
 | 2026-12-08 (overnight) | Houses, room codes, real pet icons, tutorial card | 5 (average 6.0) | Every party room is a house with a hallway, back rooms, windows, ceilings and a door to the next (CTP-123); a code in each house; pet icons are the real models (CTP-126); the UI session's tutorial card checked on 3 screens (CTP-122). The phone pass found and fixed two defects. No category moves; the performance risk grows (31,117 textures, 76 pet viewports), unmeasured on phones |
+| 2026-12-08 (late) | Tutorial card clears the 3D guides on phones | 5 (average 6.0) | The UI session found that the CTP-122 card hid step 4's guide arrow and the head on the A06 from the spawn view; the overnight check had moved the camera (M-042). CTP-127 gives phones a short card that slides clear of the guides, and the overlap probe a GUIDES section. No category moves |
 
 ## References
 

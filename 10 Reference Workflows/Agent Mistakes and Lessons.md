@@ -24,7 +24,7 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 
    (M-002, M-026, M-028: three cases of reading a data source at face value)
 7. **Roblox UI is checked on phones and 16:9, not only in the Studio window.** Every new button or card goes through a short Android (Galaxy A06) and an iPhone in the Device Simulator, with the project's touch audit, plus a 16:9 screen. Touch targets must be at least 36 px and text at least 10 px at the phone's UI scale. Work them out from the overall scale (the UI scale times every fit scale above): ceil(36 / scale) units for a target, ceil(10 / scale) for text. (M-034; CTP-107, the CTP-112 batch, then the older screens in CTP-113)
-8. **Check what a new on-screen moment or an open window covers.** With the new card, toast, banner or window on screen, run the project's overlap probe (Clean the Party!: `tools/audit_ui_overlap.luau`) on each phone and at 16:9. Hold the new thing, or hide what it would cut and bring it back on close. (M-021: six cases, the last two windows whose edges cut HUD buttons)
+8. **Check what a new on-screen moment or an open window covers.** With the new card, toast, banner or window on screen, run the project's overlap probe (Clean the Party!: `tools/audit_ui_overlap.luau`, whose GUIDES section also projects the 3D guides) on each phone and at 16:9. A card over the 3D view is checked against the guides and the character as the spawn camera shows them, with no camera moves. Hold the new thing, or hide what it would cut and bring it back on close. (M-021: six cases, the last two windows whose edges cut HUD buttons; M-042: a tutorial card hid the 3D guide arrow on phones, missed because the check moved the camera)
 
 ## Mistakes
 
@@ -648,6 +648,21 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **Reusable knowledge:** Any enclosing change (a ceiling, a roof, a lid, a camera box) gets a world-box probe of what it encloses first.
 - **Related files:** Clean the Party! `src/server/Services/HouseBuilder.luau`, `src/shared/Studs.luau`, CTP-123.
 - **Status:** Resolved
+
+### M-042: Checked a 3D guide from a camera I had moved, and missed a card hiding it on phones
+- **Date:** 2026-12-08
+- **Project:** Clean the Party!
+- **Category:** UI, QA
+- **Task:** Test the redesigned tutorial card (project CTP-122) on the Galaxy A06, the iPhone 17 Pro and 1080p.
+- **What happened:** At step 4 on the A06 the ribbon to the truck looked missing. I blamed the camera, moved it twice (above the new ceiling, then facing away) until the ribbon showed, and logged step 4 as checked with that capture. The overlap probe said 0. From the spawn camera the card hid the whole arrow over the truck, part of the arrows at steps 1 and 2, and the top of the character's head at every step. Another session found it.
+- **Root cause:** I explained away a missing guide instead of asking what hid it, and took my evidence from a view no new player has. The overlap probe compared GUI text boxes only, so its 0 said nothing about 3D guides, and I read it as if it did.
+- **Previous assumption / failed approach:** A capture that shows the guide proves the player sees it; overlap 0 means nothing is covered.
+- **Correct understanding / correct approach:** Check a guide from the player's own camera at that moment (spawn, default zoom, no moves). When something looks missing, find what hides it before moving the camera. Know what a probe measures before quoting its number (promoted rule 6, applied to probes).
+- **Solution:** The other session gave phones a short card that slides clear of the guides ten times a second, and added a GUIDES section to the overlap probe. It projects the arrow's whole bob-and-spin space, the ribbon, the head and the outlined target against the card. Steps 0 to 5 on the three screens: no guide covered (project CTP-127).
+- **Prevention rule:** Promoted rule 8 now covers 3D guides seen from the spawn camera; this is its seventh case.
+- **Reusable knowledge:** Any tutorial arrow, waypoint beam, quest marker or nameplate under a HUD card on a short landscape phone. `Camera:WorldToScreenPoint` returns AbsolutePosition's space, so a projected point compares directly with a GuiObject's box.
+- **Related files:** Clean the Party! `src/client/UI.luau` (tutorial block), `tools/audit_ui_overlap.luau` (GUIDES), `CLEAN_THE_PARTY_MISTAKE_LOG.md` (CTP-122's correction, CTP-127).
+- **Status:** Resolved in the Device Simulator; a real phone pending
 
 <!-- Template
 ### M-00X: short title
