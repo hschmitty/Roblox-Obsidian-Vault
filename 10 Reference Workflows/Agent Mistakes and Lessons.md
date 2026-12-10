@@ -744,6 +744,34 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **Related files:** Clean the Party! `mistakes_and_lessons.md`, `CLEAN_THE_PARTY_MISTAKE_LOG.md` (CTP-141).
 - **Status:** Resolved
 
+### M-047: A floor-following arm passed straight-line tests, then clipped stairs on turns and at 60 fps
+- **Date:** 2026-12-10
+- **Project:** Clean the Party!
+- **Category:** animation, QA
+- **Task:** Held brooms and mops ride the floor and stairs smoothly with no clipping, for every tool ("no mistakes").
+- **What happened:** A per-frame solve lifted the arm so the tool's head cleared the floor under and ahead of it. It passed every straight approach at Studio's 160 to 240 fps. Then I tested at an emulated 60 fps, walking along a flight's foot and turning beside it, and the head went up to 2 studs into the steps:
+  - The turn's look-ahead sampled only where the turn ends, not what the head swept through on the way.
+  - Once the look-ahead saw the step, the arm lifted at 300 degrees a second and arrived 50 degrees late.
+  - A fast lift applied to everything ahead threw the arm over the head, for steps 9 studs away.
+- **Root cause:** I tested the cases I had designed for: straight walking, at the desktop's frame rate. Players also turn, come in from the side and play on phones at 60 fps. At 240 fps each frame shows only a quarter of a 60 fps frame's error.
+- **Previous assumption / failed approach:** A look-ahead along the walking direction plus a capped turn rate is enough, and Studio's frame rate stands in for a player's.
+- **Correct understanding / correct approach:**
+  - Probes emulate 60 fps (each Heartbeat busy-waits to 1/60 s).
+  - Test every state and approach: idle, walking, the action itself, jumps, landings, turns and reversals, and side approaches.
+  - A look-ahead samples the path the moving part sweeps (a turn's arc). The movement it asks for must arrive before the part does. A fast catch-up covers only what is about to be hit.
+  - A/B each heuristic in one session through a runtime tune hook, several runs per variant, with the frame cost (P-022).
+- **Solution:** The head's lines are sampled at up to 3 headings round the turn, the short way. The humanoid turned the short way in 22 of 24 reversals. The arm lifts at 1200 degrees a second over that sweep only, and holds until the turn ends. Result at 60 fps:
+  - Clipped runs: 0 of 12, against 6 of 8 before.
+  - Frame cost: 1.7 ms at most.
+- **Prevention rule:** A motion change is done only when 60 fps probes have covered every movement state and approach, and each variant was A/B'd in one session over several runs. Promoted in the project after its second time (Clean the Party! `mistakes_and_lessons.md` rule 26).
+- **Reusable knowledge:**
+  - A Roblox humanoid turns at up to about 22 radians a second: about 21 degrees a frame at 60 fps.
+  - With Studio on screen, the default control script zeroes `Move` and resets `Jump` every render step. Drive `Move` from a render-step binding just after input, and jump with `ChangeState`. `MoveTo` still walks, but it leaves `MoveDirection` at zero.
+  - A clearance check on a long part samples along its edges, not only its corners: a stick crossing a step's nose dips between its corners.
+  - A ray that starts inside a part misses that part. Set `RespectCanCollide` when only solid floors count.
+- **Related files:** Clean the Party! `CLEAN_THE_PARTY_MISTAKE_LOG.md` (CTP-146), `mistakes_and_lessons.md` (rule 26).
+- **Status:** Resolved on desktop at 60 fps; phones and other players' view unconfirmed
+
 <!-- Template
 ### M-00X: short title
 - **Date:**
@@ -972,6 +1000,21 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **When to reuse:** Any Roblox map with props players should not stand on, or walls they should not leave by.
 - **Limits:** A turned part's column covers the axis-aligned box around it, so the floor around a rotated prop shrinks a little. Not checked against exploit clients flying inside the lid.
 - **Project standard?** Yes, for Clean the Party! (CTP-116)
+
+### P-022: A/B a motion heuristic in one play session through a tune hook
+- **What worked:**
+  - A Studio-only hook on the animator takes new values for the heuristic's constants: the turn look-ahead's step and number of headings, and the lift and drop rates. Another action starts a per-frame cost log and returns it.
+  - One probe call per variant runs the same scripted walk several times at an emulated 60 fps. For each variant it reports:
+    - the runs that clipped and the deepest frame;
+    - the biggest single-frame steps;
+    - the frame cost at p50, p99 and max.
+  - The old behaviour stays one set of values away, so "before" is measured in the same session as "after".
+- **Why:** There is no re-sync between variants, so the comparison uses the same build, place and session. Several runs per variant beat the spread between runs, which flipped single-run answers.
+- **When to reuse:** Tuning any motion, camera or physics heuristic in Roblox Studio, and any change claimed to fix something that needs a before and after.
+- **Limits:**
+  - Keep the hook Studio-only, and set the shipped values back after the test.
+  - An emulated 60 fps on a desktop stands in for a phone, but does not replace one.
+- **Project standard?** Yes, for Clean the Party! (CTP-146)
 
 ## References
 
