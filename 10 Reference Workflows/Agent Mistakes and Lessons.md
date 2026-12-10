@@ -697,6 +697,38 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **Related files:** Clean the Party! `src/client/UI.luau` (`dayLines`, the present-sign loop, `builders.Present`), `src/client/ShopShowroom.luau`, `tools/probe_text_signs.luau`, `CLEAN_THE_PARTY_MISTAKE_LOG.md` (CTP-129).
 - **Status:** Resolved in the Device Simulator; a real phone pending
 
+### M-045: Reviewed an anti-cheat against honest lag, and a cheat beat it three times
+- **Date:** 2026-12-09
+- **Project:** Clean the Party!
+- **Category:** multiplayer, QA
+- **Task:** "Make sure it's not able to be cheated", on the server, and stop teleports into rooms the player has not unlocked.
+- **What happened:** A server movement guard passed my review three times and failed a play test each time. It looks at each player twice a second against a distance budget and sends them back to the last legal spot.
+  - Round 1: the pull-back went through the server-move helper, which refilled the budget and granted its grace. A cheat teleporting every frame got through every other look.
+  - Round 2: each catch forgave the debt, and the return spot followed the cheat, because the server sees the client about 0.1 s late. A 60 studs/s speed hack kept 48.6 studs/s.
+  - Round 3: a 92-stud teleport passed in two looks, because the server sees a client's jump part-way. Cleaning also went through in the half-second before the first look.
+- **Root cause:** I sized the check for a laggy honest player and reasoned about the cheat on paper. I never ran what a cheat does right after it is caught.
+- **Previous assumption / failed approach:** A distance budget with a lag allowance, reviewed by reading the code, stops teleports and speed hacks.
+- **Correct understanding / correct approach:**
+  - A pull-back is not a server move. It refunds nothing, grants no grace and keeps the debt. The return spot stays put while the player keeps being caught.
+  - Size the limit for two looks, since the server can see one jump split in two.
+  - Deny the action that gains something (here, cleaning) whenever the check would fire now or fired in the last few seconds, because the check only samples.
+  - After every change, run the cheats themselves, then walk honestly under the network simulator and look for false catches.
+- **Solution:**
+  - Settings: 1.4x walk speed, 1.5 s saved up, 8 studs lent. The debt is kept, the spot is frozen for 3 s after a catch, and the clean handler asks `Suspect` live.
+  - Locked rooms: undone in 0.32 to 0.42 s.
+  - Single jumps: 111, 92 and 60 studs undone; 40 studs kept.
+  - Speed hack at 60 studs/s: pinned from 2.1 s.
+  - Teleporting every frame: 0 cleans.
+  - Honest walks: 509 studs under 3G and at the simulator's cap, with 0 pull-backs.
+- **Prevention rule:** An anti-cheat change is done only when the cheats themselves were run against it in play, and an honest walk under a bad-network profile gets 0 pull-backs.
+- **Reusable knowledge:**
+  - The Roblox server smooths a client-owned character's jump over a frame or two. A sampled check can see a teleport part-way: one sample here saw 79 studs of a 115-stud teleport.
+  - A sampled position check measures net distance between samples, so a zig-zag inside one interval is invisible. Cap what that can gain somewhere else (reach checks, rate limits).
+  - The network simulator's `settings().Network` values persist across Studio restarts and places. Record them before a test and write them back after.
+  - Roblox's Server Authority (`Workspace.AuthorityMode`) is the platform's stronger answer to movement cheats.
+- **Related files:** Clean the Party! `src/server/Services/WorldBuilder.luau` (`GuardBounds`, `Teleport`, `Suspect`), `src/server/Services/EconomyService.luau` (the clean handler), `CLEAN_THE_PARTY_MISTAKE_LOG.md` (CTP-138).
+- **Status:** Resolved for the cheats tested; a real phone on a real bad connection pending
+
 <!-- Template
 ### M-00X: short title
 - **Date:**
