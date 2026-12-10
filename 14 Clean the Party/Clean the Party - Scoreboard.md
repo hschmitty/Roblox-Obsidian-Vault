@@ -373,6 +373,21 @@ The UI session found that from the spawn camera on the Galaxy A06 the CTP-122 ca
 - Found, not fixed: at 1080p step 2, when the nearest confetti lies straight past the player, the arrow's outline draws through the head. The fix would change which piece the tutorial points at.
 - No category moves and no gate answer changes. The overall stays **5** (average 6.0).
 
+## Re-score: windows, ceiling lights, pool-yard fence, whole-game playtest (2026-12-09)
+
+The user asked that no window show the next house while windows stay see-through, for better lighting, for the Backyard Pool Party's white wall to become an invisible barrier, and for a playtest with every category rated in a spreadsheet (project log CTP-137). The ratings are also in a private Claude Sheet, "Clean the Party! Quality Ratings (2026-12-09)".
+
+| Feature | Func | Visual | UX | Perf | Rel | Cons | Pres | Evidence |
+|---|---|---|---|---|---|---|---|---|
+| Windows: scenery, never the next house | 6 | 6 | n/a | p | p | 6 | 6 | Tested: ray probe (`tools/probe_windows.luau`) out of every pane in all 10 rooms, 0 rays into the void, 23 of about 10,000 reaching a hallway, a door frame or the next house down the hallway; captures at night. Side windows face a garden 14 studs away. The first garden, a tall flat hedge, passed the probe and still read as a green wall from inside (project rule 6). 1,272 garden parts, phone untested |
+| Ceiling lights and softer ambient | 6 | 6 | n/a | p | p | 6 | 6 | Tested: 602 SurfaceLights, the nearest 18 on; Rooms 1 and 2 lit by day and at night. Dev PC 5.29 ms CPU, 1.45 ms GPU; phone untested |
+| Pool yard: invisible barrier | 6 | 6 | 6 | n/a | 6 | 6 | 6 | Tested: three Humanoid walks stop 1.5 to 2 studs short of the back and side lines. Risk: no cue where the yard ends |
+| Tutorial from a fresh join, steps 1 to 5 | 6 | 6 | 6 | n/a | p | 6 | 6 | Tested with real key presses, desktop: every step advanced, the first sale paid +22 coins, the Mop bought with two taps; funnel logged through FirstUpgrade. Step 2 seen for the first time since CTP-122 |
+
+- No category moves: Visuals, UI/UX and Overall polish stay at their cap of 7 without a side-by-side. Performance stays 5, with a new unmeasured risk on phones (shadowed lights and the garden parts).
+- Technical quality stays 6: all 44 Studio scripts hash-match the commit, and the user's save, backed up and written back, survived a Play restart. Multiplayer is still untested.
+- No gate answer changes. The overall stays **5** (average 6.0): Q8 is still No.
+
 ## History
 
 | Date | Milestone | Overall | What changed |
@@ -393,6 +408,7 @@ The UI session found that from the spawn camera on the Galaxy A06 the CTP-122 ca
 | 2026-12-08 (late night) | Store art re-rendered with the new models | 5 (average 6.0) | The icon and three thumbnails re-rendered as `_v2` beside the first set, which showed the old pets, broom and bags (CTP-119). T2 is now a daylight sale with no passes (+1.4B coins), with the bag throw rebuilt from the game's code; T3 shows the new pets. No score moves; Q8 still No. Finding for the models: the pets' white Neon eye highlights glare at close range. Nothing uploaded |
 | 2026-12-08 (overnight) | Houses, room codes, real pet icons, tutorial card | 5 (average 6.0) | Every party room is a house with a hallway, back rooms, windows, ceilings and a door to the next (CTP-123); a code in each house; pet icons are the real models (CTP-126); the UI session's tutorial card checked on 3 screens (CTP-122). The phone pass found and fixed two defects. No category moves; the performance risk grows (31,117 textures, 76 pet viewports), unmeasured on phones |
 | 2026-12-08 (late) | Tutorial card clears the 3D guides on phones | 5 (average 6.0) | The UI session found that the CTP-122 card hid step 4's guide arrow and the head on the A06 from the spawn view; the overnight check had moved the camera (M-042). CTP-127 gives phones a short card that slides clear of the guides, and the overlap probe a GUIDES section. No category moves |
+| 2026-12-09 | Windows, ceiling lights, pool-yard fence, whole-game playtest | 5 (average 6.0) | Gardens between the houses so no window shows the next house; warm ceiling lights; the Room 3 yard fence made invisible but solid; a fresh player ran the tutorial end to end with real keys (CTP-137). No category moves; phone cost of the lights and gardens unmeasured |
 
 ## References
 
