@@ -729,6 +729,21 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **Related files:** Clean the Party! `src/server/Services/WorldBuilder.luau` (`GuardBounds`, `Teleport`, `Suspect`), `src/server/Services/EconomyService.luau` (the clean handler), `CLEAN_THE_PARTY_MISTAKE_LOG.md` (CTP-138).
 - **Status:** Resolved for the cheats tested; a real phone on a real bad connection pending
 
+### M-046: Nearly restored a save to an old backup that predated the user's own play
+- **Date:** 2026-12-09
+- **Project:** Clean the Party!
+- **Category:** Studio, QA
+- **Task:** Restore the user's real save after a Play test in Studio (Studio's DataStore is the real one, so every test changes it).
+- **What happened:** The plan was to restore the backup taken at CTP-138. A dump before the test showed a rebirth, a wheel spin and 1 room where the backup had 0 rebirths and 5 rooms. I had sent no game input then: the user had played in the same Studio (and then asked for a better rebirth screen). Restoring the CTP-138 backup would have wiped their own rebirth.
+- **Root cause:** I treated the newest backup as "the user's save". But the user plays between my tests, so a backup only stays true until they next play.
+- **Previous assumption / failed approach:** One backup taken at the start of the session is the state to restore after every test.
+- **Correct understanding / correct approach:** Take a fresh dump at the start of each test session, diff it against the last backup, and match every change to my own actions in the transcript. Keep what I did not do, and restore to the fresh dump.
+- **Solution:** Dumped the save before the test, restored to that dump through the Studio-only debug hook, and verified in Edit with `GetAsync`. The only difference was 2 seconds of play time.
+- **Prevention rule:** No restore without a dump taken at the start of that same test. Before restoring, report any change I can't account for.
+- **Reusable knowledge:** In any project whose Studio tests use the real DataStore, the user's save is live data: back it up per test, not per session.
+- **Related files:** Clean the Party! `mistakes_and_lessons.md`, `CLEAN_THE_PARTY_MISTAKE_LOG.md` (CTP-141).
+- **Status:** Resolved
+
 <!-- Template
 ### M-00X: short title
 - **Date:**
