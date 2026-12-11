@@ -772,6 +772,29 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
 - **Related files:** Clean the Party! `CLEAN_THE_PARTY_MISTAKE_LOG.md` (CTP-146), `mistakes_and_lessons.md` (rule 26).
 - **Status:** Resolved on desktop at 60 fps; phones and other players' view unconfirmed
 
+### M-048: Fixed one clipping spot at a time, and each fix pushed the tool into the wall beside it
+- **Date:** 2026-12-10
+- **Project:** Clean the Party!
+- **Category:** animation, QA
+- **Task:** Walk every held tool into a real room's furniture, walls and deck stairs, and fix what clips.
+- **What happened:** A swing of the tool arm out of the way cut clipping from 72 to 88% of pushing frames to 15 to 27%. Then I chased the spots left over with four targeted fixes, each A/B'd on its own spot. Three cleared that spot and made the next one worse:
+  - A lower furniture threshold for vacuums removed a pop at a cooler, but with a wall on the other side no heading was left: 1% to 100% of frames in the cooler.
+  - A cap on how far a vacuum swings out: walls went from 1 to 5% to 94 to 96%.
+  - Keeping the working end in front of you moved the clipping from the way down a stair to the way back.
+  - A waist twist cleared nothing (24% against 23%) and raised the worst jump.
+- **Root cause:** I judged each fix by the spot it was written for. The swing picks from a fixed set of headings, so taking headings away for one obstacle leaves another with none.
+- **Previous assumption / failed approach:** A fix that clears its target spot is a net gain.
+- **Correct understanding / correct approach:** Run every obstacle kind in each A/B, in the same session, and compare the whole room's numbers and the worst jump. Where both sides are blocked (a bed with a nightstand beside it, a wall on the tool side), some clipping is the geometry's, and the arm itself hangs outside the collision box.
+- **Solution:** Kept only the changes that won across the whole room: the swing, low furniture ridden over like a step, and rays that go on past low things. The cooler pop and the both-sides-blocked spots are reported as remaining.
+- **Prevention rule:** A spot fix is A/B'd over the whole room before it stays.
+- **Reusable knowledge:**
+  - A probe that counts what you can see must use effective visibility (`Transparency` and `LocalTransparencyModifier`): a locally hidden stand was counted as 25 to 62% of one obstacle's clips.
+  - A clearance ray that stops at the first low hit misses what stands behind it: a 1-stud base slab hid the present on it, and the tool went 1.4 to 2.2 studs into it.
+  - Keep one long probe run per Studio call, and define its helpers in the same call: a call over about 3 minutes timed out, and `_G` helpers are gone after a Play restart.
+  - The Bash hook blocked a Python heredoc with a backslash again (M-017): write such scripts with the Write tool, or edit with the Edit tool.
+- **Related files:** Clean the Party! `CLEAN_THE_PARTY_MISTAKE_LOG.md` (CTP-147), `mistakes_and_lessons.md`.
+- **Status:** Resolved on desktop at 60 fps for the kept changes; the listed spots remain
+
 <!-- Template
 ### M-00X: short title
 - **Date:**
@@ -1015,6 +1038,15 @@ Rules from mistakes seen more than once. Each is also in the global CLAUDE.md, w
   - Keep the hook Studio-only, and set the shipped values back after the test.
   - An emulated 60 fps on a desktop stands in for a phone, but does not replace one.
 - **Project standard?** Yes, for Clean the Party! (CTP-146)
+
+### P-023: Measure held-item clipping in the real rooms, not only on a test flight
+- **What worked:** A play-mode probe finds the room's furniture columns, wall faces and deck. For each tool it walks the character into each obstacle, slides along it and walks out, and runs the deck up and down, at an emulated 60 fps. Per stretch it reports the share of frames with a tool part inside a visible part, the depth, the hand and arms apart, and the biggest one-frame jump.
+- **Why:** The test flight passed with 0 clipping frames, while the real rooms showed 72 to 88% against furniture and walls. Real furniture combinations (a bed beside a nightstand, a wall beside a cooler) made the cases worth fixing.
+- **When to reuse:** Any held item, pet or follower that moves near level geometry.
+- **Limits:**
+  - A full room takes about 45 s per tool. Run one variant per call.
+  - The R15 arms hang outside the collision box, so some arm clipping against walls on that side is the rig's, not the animation's.
+- **Project standard?** Yes, for Clean the Party! (CTP-147)
 
 ## References
 
